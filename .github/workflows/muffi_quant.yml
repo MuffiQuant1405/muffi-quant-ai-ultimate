@@ -3,7 +3,7 @@ name: MUFFI QUANT AI ULTIMATE
 on:
   workflow_dispatch:
   schedule:
-    - cron: "2/5 * * * *"
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
@@ -11,11 +11,10 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: main
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -23,51 +22,19 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Test Telegram connection
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python - <<'PY'
-          import os
-          import requests
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-          token = os.getenv("TELEGRAM_BOT_TOKEN")
-          chat_id = os.getenv("TELEGRAM_CHAT_ID")
-
-          if not token or not chat_id:
-              raise SystemExit("Telegram secrets are missing")
-
-          url = f"https://api.telegram.org/bot{token}/sendMessage"
-          response = requests.post(
-              url,
-              data={
-                  "chat_id": chat_id,
-                  "text": "MUFFI QUANT: Telegram connection test successful."
-              },
-              timeout=20
-          )
-
-          result = response.json()
-          print("Telegram API:", result.get("ok"))
-          if not result.get("ok"):
-              raise SystemExit(str(result))
-
-          print("Telegram test message sent successfully.")
-          PY
-
-      - name: Run scanner
+      - name: Run MUFFI QUANT scanner
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py
 
-      - name: Save data
+      - name: Save updated data
         run: |
-          git config user.name "MUFFI QUANT"
-          git config user.email "actions@github.com"
-          git add data/state.json data/signals.csv
-          git diff --cached --quiet || git commit -m "Update MUFFI QUANT data"
-          git push
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || (git commit -m "Update scanner data" && git push)
