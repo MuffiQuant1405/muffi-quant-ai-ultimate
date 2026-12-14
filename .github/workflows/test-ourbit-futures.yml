@@ -1,0 +1,36 @@
+
+name: Ourbit Futures Connectivity Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Ourbit Futures endpoints
+        run: |
+          python - <<'PY'
+          import requests
+          import socket
+
+          urls = [
+              "https://contract.ourbit.com/api/v1/contract/ticker",
+              "https://www.ourbit.com/api/v1/contract/ticker",
+          ]
+
+          for url in urls:
+              print("\nTEST:", url)
+              host = url.split("/")[2]
+              try:
+                  print("DNS:", socket.gethostbyname(host))
+                  r = requests.get(url, timeout=20)
+                  print("HTTP:", r.status_code)
+                  print("CONTENT:", r.headers.get("content-type"))
+                  print("RESPONSE:", r.text[:700])
+              except Exception as e:
+                  print("ERROR:", repr(e))
+          PY
