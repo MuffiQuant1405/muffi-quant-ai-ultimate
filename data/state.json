@@ -15,7 +15,11 @@
     "LINK_USDT:SHORT": "2026-12-14T20:23:28.056123+00:00",
     "ETH_USDT:SHORT": "2026-12-14T20:23:24.108257+00:00",
     "NVDA_USDT:SHORT": "2026-12-14T20:23:27.337867+00:00",
-    "SUI_USDT:SHORT": "2026-12-14T20:26:07.323657+00:00"
+    "SUI_USDT:SHORT": "2026-12-14T20:26:07.323657+00:00",
+    "QQQ_USDT:SHORT": "2026-12-14T21:32:55.740805+00:00",
+    "SOXL_USDT:SHORT": "2026-12-14T21:32:54.467740+00:00",
+    "BTC_USDT:SHORT": "2026-12-14T21:32:54.484736+00:00",
+    "DOGE_USDT:SHORT": "2026-12-14T21:32:54.893360+00:00"
   },
   "signals": [
     {
@@ -330,6 +334,66 @@
       "tp2": 0.5585857142857142,
       "tp3": 0.5563785714285714,
       "risk_pct": 0.3920324790662282,
+      "status": "SENT",
+      "model": "CONFLUENCE_V2"
+    },
+    {
+      "created_at": "2026-12-14T21:32:55.740805+00:00",
+      "symbol": "QQQ_USDT",
+      "side": "SHORT",
+      "score": 72.1,
+      "class": "STANDARD",
+      "entry": 635.93,
+      "stop_loss": 637.8377899999999,
+      "tp1": 634.02221,
+      "tp2": 632.11442,
+      "tp3": 630.20663,
+      "risk_pct": 0.3,
+      "status": "SENT",
+      "model": "CONFLUENCE_V2"
+    },
+    {
+      "created_at": "2026-12-14T21:32:54.467740+00:00",
+      "symbol": "SOXL_USDT",
+      "side": "SHORT",
+      "score": 70.0,
+      "class": "STANDARD",
+      "entry": 31.71,
+      "stop_loss": 32.26392857142857,
+      "tp1": 31.15607142857143,
+      "tp2": 30.60214285714286,
+      "tp3": 30.048214285714288,
+      "risk_pct": 1.7468576834707361,
+      "status": "SENT",
+      "model": "CONFLUENCE_V2"
+    },
+    {
+      "created_at": "2026-12-14T21:32:54.484736+00:00",
+      "symbol": "BTC_USDT",
+      "side": "SHORT",
+      "score": 70.0,
+      "class": "STANDARD",
+      "entry": 46452.4,
+      "stop_loss": 46628.09285714286,
+      "tp1": 46276.70714285714,
+      "tp2": 46101.014285714286,
+      "tp3": 45925.32142857143,
+      "risk_pct": 0.37822126982213505,
+      "status": "SENT",
+      "model": "CONFLUENCE_V2"
+    },
+    {
+      "created_at": "2026-12-14T21:32:54.893360+00:00",
+      "symbol": "DOGE_USDT",
+      "side": "SHORT",
+      "score": 70.0,
+      "class": "STANDARD",
+      "entry": 0.04656,
+      "stop_loss": 0.04677964285714285,
+      "tp1": 0.04634035714285714,
+      "tp2": 0.046120714285714286,
+      "tp3": 0.04590107142857143,
+      "risk_pct": 0.4717415316642113,
       "status": "SENT",
       "model": "CONFLUENCE_V2"
     }
