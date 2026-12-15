@@ -1,0 +1,258 @@
+{
+  "version": "V5.4",
+  "generated_at": "2026-12-15T19:58:50.055741+00:00",
+  "method": "Bayesian-smoothed historical win-rate adjustment",
+  "minimum_context_samples": 8,
+  "prior_strength": 8,
+  "global_resolved_samples": 53,
+  "global_win_rate": 37.74,
+  "contexts": {
+    "SIDE:LONG": {
+      "samples": 8,
+      "wins": 3,
+      "losses": 5,
+      "observed_win_rate": 37.5,
+      "smoothed_win_rate": 37.62,
+      "score_adjustment": -0.02,
+      "usable_for_future_scoring": true
+    },
+    "SIDE:SHORT": {
+      "samples": 45,
+      "wins": 17,
+      "losses": 28,
+      "observed_win_rate": 37.78,
+      "smoothed_win_rate": 37.77,
+      "score_adjustment": 0.01,
+      "usable_for_future_scoring": true
+    },
+    "SIDE_SCORE:LONG:60_69": {
+      "samples": 3,
+      "wins": 2,
+      "losses": 1,
+      "observed_win_rate": 66.67,
+      "smoothed_win_rate": 45.63,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE:LONG:70_79": {
+      "samples": 4,
+      "wins": 1,
+      "losses": 3,
+      "observed_win_rate": 25.0,
+      "smoothed_win_rate": 33.49,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE:LONG:80_89": {
+      "samples": 1,
+      "wins": 0,
+      "losses": 1,
+      "observed_win_rate": 0.0,
+      "smoothed_win_rate": 33.54,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE:SHORT:60_69": {
+      "samples": 10,
+      "wins": 3,
+      "losses": 7,
+      "observed_win_rate": 30.0,
+      "smoothed_win_rate": 33.44,
+      "score_adjustment": -0.86,
+      "usable_for_future_scoring": true
+    },
+    "SIDE_SCORE:SHORT:70_79": {
+      "samples": 35,
+      "wins": 14,
+      "losses": 21,
+      "observed_win_rate": 40.0,
+      "smoothed_win_rate": 39.58,
+      "score_adjustment": 0.37,
+      "usable_for_future_scoring": true
+    },
+    "SIDE_SCORE_VOLUME:LONG:60_69:HIGH": {
+      "samples": 2,
+      "wins": 1,
+      "losses": 1,
+      "observed_win_rate": 50.0,
+      "smoothed_win_rate": 40.19,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:LONG:60_69:LOW": {
+      "samples": 1,
+      "wins": 1,
+      "losses": 0,
+      "observed_win_rate": 100.0,
+      "smoothed_win_rate": 44.65,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:LONG:70_79:HIGH": {
+      "samples": 1,
+      "wins": 0,
+      "losses": 1,
+      "observed_win_rate": 0.0,
+      "smoothed_win_rate": 33.54,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:LONG:70_79:NORMAL": {
+      "samples": 1,
+      "wins": 0,
+      "losses": 1,
+      "observed_win_rate": 0.0,
+      "smoothed_win_rate": 33.54,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:LONG:70_79:VERY_HIGH": {
+      "samples": 2,
+      "wins": 1,
+      "losses": 1,
+      "observed_win_rate": 50.0,
+      "smoothed_win_rate": 40.19,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:LONG:80_89:VERY_HIGH": {
+      "samples": 1,
+      "wins": 0,
+      "losses": 1,
+      "observed_win_rate": 0.0,
+      "smoothed_win_rate": 33.54,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:SHORT:60_69:HIGH": {
+      "samples": 3,
+      "wins": 0,
+      "losses": 3,
+      "observed_win_rate": 0.0,
+      "smoothed_win_rate": 27.44,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:SHORT:60_69:LOW": {
+      "samples": 2,
+      "wins": 2,
+      "losses": 0,
+      "observed_win_rate": 100.0,
+      "smoothed_win_rate": 50.19,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:SHORT:60_69:NORMAL": {
+      "samples": 3,
+      "wins": 0,
+      "losses": 3,
+      "observed_win_rate": 0.0,
+      "smoothed_win_rate": 27.44,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:SHORT:60_69:VERY_HIGH": {
+      "samples": 2,
+      "wins": 1,
+      "losses": 1,
+      "observed_win_rate": 50.0,
+      "smoothed_win_rate": 40.19,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:SHORT:70_79:HIGH": {
+      "samples": 5,
+      "wins": 3,
+      "losses": 2,
+      "observed_win_rate": 60.0,
+      "smoothed_win_rate": 46.3,
+      "score_adjustment": 0,
+      "usable_for_future_scoring": false
+    },
+    "SIDE_SCORE_VOLUME:SHORT:70_79:LOW": {
+      "samples": 9,
+      "wins": 5,
+      "losses": 4,
+      "observed_win_rate": 55.56,
+      "smoothed_win_rate": 47.17,
+      "score_adjustment": 1.89,
+      "usable_for_future_scoring": true
+    },
+    "SIDE_SCORE_VOLUME:SHORT:70_79:NORMAL": {
+      "samples": 10,
+      "wins": 4,
+      "losses": 6,
+      "observed_win_rate": 40.0,
+      "smoothed_win_rate": 38.99,
+      "score_adjustment": 0.25,
+      "usable_for_future_scoring": true
+    },
+    "SIDE_SCORE_VOLUME:SHORT:70_79:VERY_HIGH": {
+      "samples": 11,
+      "wins": 2,
+      "losses": 9,
+      "observed_win_rate": 18.18,
+      "smoothed_win_rate": 26.42,
+      "score_adjustment": -2.26,
+      "usable_for_future_scoring": true
+    }
+  },
+  "rules": [
+    {
+      "context": "SIDE:LONG",
+      "direction": "NEUTRAL",
+      "score_adjustment": -0.02,
+      "samples": 8,
+      "smoothed_win_rate": 37.62
+    },
+    {
+      "context": "SIDE:SHORT",
+      "direction": "NEUTRAL",
+      "score_adjustment": 0.01,
+      "samples": 45,
+      "smoothed_win_rate": 37.77
+    },
+    {
+      "context": "SIDE_SCORE:SHORT:60_69",
+      "direction": "NEUTRAL",
+      "score_adjustment": -0.86,
+      "samples": 10,
+      "smoothed_win_rate": 33.44
+    },
+    {
+      "context": "SIDE_SCORE:SHORT:70_79",
+      "direction": "NEUTRAL",
+      "score_adjustment": 0.37,
+      "samples": 35,
+      "smoothed_win_rate": 39.58
+    },
+    {
+      "context": "SIDE_SCORE_VOLUME:SHORT:70_79:LOW",
+      "direction": "POSITIVE",
+      "score_adjustment": 1.89,
+      "samples": 9,
+      "smoothed_win_rate": 47.17
+    },
+    {
+      "context": "SIDE_SCORE_VOLUME:SHORT:70_79:NORMAL",
+      "direction": "NEUTRAL",
+      "score_adjustment": 0.25,
+      "samples": 10,
+      "smoothed_win_rate": 38.99
+    },
+    {
+      "context": "SIDE_SCORE_VOLUME:SHORT:70_79:VERY_HIGH",
+      "direction": "NEGATIVE",
+      "score_adjustment": -2.26,
+      "samples": 11,
+      "smoothed_win_rate": 26.42
+    }
+  ],
+  "limitations": [
+    "Historical outcomes do not guarantee future performance.",
+    "Small samples are not used to create score adjustments.",
+    "Score adjustment is advisory until separately validated.",
+    "Win rate is not the same as net account profitability.",
+    "No automatic scanner parameter changes are performed."
+  ]
+}
