@@ -500,7 +500,7 @@
     }
   },
   "performance_by_class": {
-    "UNKNOWN": {
+    "": {
       "samples": 52,
       "tp1_hits": 31,
       "tp2_hits": 20,
@@ -539,5 +539,5 @@
   },
   "learning_status": "COLLECTING_DATA",
   "automatic_parameter_changes": false,
-  "last_updated": "2026-12-15T19:07:32.253055+00:00"
+  "last_updated": "2026-12-15T19:11:47.411407+00:00"
 }
