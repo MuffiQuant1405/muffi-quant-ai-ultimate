@@ -1,3 +1,4 @@
+
 name: MUFFI QUANT AI ULTIMATE
 
 on:
@@ -32,9 +33,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py
 
+      - name: Evaluate signal outcomes
+        run: python evaluate.py
+
       - name: Save updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || (git commit -m "Update scanner data" && git push)
+          git diff --cached --quiet || (git commit -m "Update scanner and V5 learning data" && git push)
