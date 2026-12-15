@@ -3,9 +3,20 @@
 # -*- coding: utf-8 -*-
 
 """
-MUFFI QUANT V5 - SMART OUTCOME EVALUATOR
-Gate.io USDT Futures | Signal Only
-No real orders are submitted.
+MUFFI QUANT V5.1 - ADAPTIVE LEARNING DATA ENGINE
+
+Gate.io USDT Futures
+Signal only - NO REAL ORDERS
+
+Features:
+- Incremental 5m candle evaluation
+- TP / SL outcome tracking
+- Maximum Favorable Excursion (MFE)
+- Maximum Adverse Excursion (MAE)
+- R-multiple analysis
+- Performance by symbol, side, class and score
+- Persistent learning statistics
+- No automatic parameter changes
 """
 
 import os
@@ -17,7 +28,8 @@ import logging
 import requests
 
 from datetime import datetime, timezone, timedelta
-from collections import defaultdict
+from collections import Counter, defaultdict
+
 
 # =====================================================
 # CONFIGURATION
@@ -26,22 +38,34 @@ from collections import defaultdict
 BASE_URL = "https://api.gateio.ws/api/v4"
 SETTLE = "usdt"
 INTERVAL = "5m"
+
 CANDLE_SECONDS = 300
+CHUNK_HOURS = 24
+MAX_AGE_HOURS = 168
+
+REQUEST_TIMEOUT = 20
+MAX_RETRIES = 3
 
 SIGNALS_FILE = "data/signals.csv"
 RESULTS_FILE = "data/evaluation_results.csv"
 LEARNING_FILE = "data/learning.json"
 
-MAX_AGE_HOURS = 168
-CHUNK_HOURS = 24
-REQUEST_TIMEOUT = 20
-MAX_RETRIES = 3
+MIN_ANALYSIS_SAMPLES = 100
 
 FIELDS = [
     "signal_id",
     "created_at",
     "symbol",
     "side",
+    "model",
+    "signal_class",
+    "score",
+    "reasons",
+    "risk_pct",
+    "volume_ratio",
+    "change_24h",
+    "funding_rate",
+    "open_interest_usd",
     "entry",
     "stop_loss",
     "tp1",
@@ -52,6 +76,9 @@ FIELDS = [
     "tp3_hit",
     "stop_hit",
     "outcome",
+    "max_favorable_r",
+    "max_adverse_r",
+    "realized_r",
     "evaluated_at",
     "last_checked_ts",
     "candles_checked"
@@ -62,7 +89,6 @@ FINAL_STATES = {
     "SL",
     "SL_AFTER_TP1",
     "SL_AFTER_TP2",
-    "SL_AFTER_TP3",
     "EXPIRED"
 }
 
@@ -74,12 +100,12 @@ logging.basicConfig(
 session = requests.Session()
 session.headers.update({
     "Accept": "application/json",
-    "User-Agent": "MUFFI-QUANT-V5"
+    "User-Agent": "MUFFI-QUANT-V5.1"
 })
 
 
 # =====================================================
-# TIME AND FILE HELPERS
+# HELPERS
 # =====================================================
 
 def now_utc():
@@ -100,15 +126,23 @@ def parse_time(value):
     return dt.astimezone(timezone.utc)
 
 
-def to_float(value):
+def to_float(value, default=None):
     try:
-        return float(value)
+        result = float(value)
+
+        if result != result:
+            return default
+
+        return result
+
     except (TypeError, ValueError):
-        return None
+        return default
 
 
 def floor_candle(timestamp):
-    return (int(timestamp) // CANDLE_SECONDS) * CANDLE_SECONDS
+    return (
+        int(timestamp) // CANDLE_SECONDS
+    ) * CANDLE_SECONDS
 
 
 def ceil_next_candle(timestamp):
@@ -180,7 +214,12 @@ def save_learning(data):
         "w",
         encoding="utf-8"
     ) as f:
-        json.dump(data, f, indent=2)
+        json.dump(
+            data,
+            f,
+            indent=2,
+            ensure_ascii=False
+        )
 
     os.replace(temp, LEARNING_FILE)
 
@@ -193,17 +232,29 @@ def ensure_files():
 
     if not os.path.exists(LEARNING_FILE):
         save_learning({
-            "version": "V5",
+            "version": "V5.1",
             "total_evaluated": 0,
-            "tp1_hits": 0,
-            "tp2_hits": 0,
-            "tp3_hits": 0,
-            "stop_hits": 0,
-            "expired": 0,
             "learning_status": "COLLECTING_DATA",
-            "automatic_parameter_changes": False,
-            "last_updated": None
+            "automatic_parameter_changes": False
         })
+
+
+def score_band(value):
+    score = to_float(value)
+
+    if score is None:
+        return "UNKNOWN"
+
+    if score < 60:
+        return "BELOW_60"
+
+    if score < 70:
+        return "60_69"
+
+    if score < 80:
+        return "70_79"
+
+    return "80_PLUS"
 
 
 # =====================================================
@@ -211,12 +262,6 @@ def ensure_files():
 # =====================================================
 
 def fetch_candles(contract, start_ts, end_ts):
-    """
-    Download only the required time range.
-    Requests are split into 24-hour chunks.
-    Failed chunks return None; they are not treated
-    as empty market data.
-    """
 
     if start_ts >= end_ts:
         return []
@@ -230,9 +275,11 @@ def fetch_candles(contract, start_ts, end_ts):
 
     all_candles = []
     cursor = int(start_ts)
+
     chunk_seconds = CHUNK_HOURS * 3600
 
     while cursor < end_ts:
+
         chunk_end = min(
             cursor + chunk_seconds,
             int(end_ts)
@@ -248,6 +295,7 @@ def fetch_candles(contract, start_ts, end_ts):
         success = False
 
         for attempt in range(MAX_RETRIES):
+
             try:
                 response = session.get(
                     url,
@@ -256,6 +304,7 @@ def fetch_candles(contract, start_ts, end_ts):
                 )
 
                 response.raise_for_status()
+
                 data = response.json()
 
                 if not isinstance(data, list):
@@ -268,13 +317,17 @@ def fetch_candles(contract, start_ts, end_ts):
                 break
 
             except Exception as exc:
+
                 logging.warning(
-                    "%s request attempt %s failed: %s",
+                    "%s attempt %s failed: %s",
                     contract,
                     attempt + 1,
                     exc
                 )
-                time.sleep(1.5 * (attempt + 1))
+
+                time.sleep(
+                    1.5 * (attempt + 1)
+                )
 
         if not success:
             return None
@@ -285,10 +338,12 @@ def fetch_candles(contract, start_ts, end_ts):
     unique = {}
 
     for candle in all_candles:
+
         try:
             timestamp = int(candle["t"])
 
             if start_ts <= timestamp < end_ts:
+
                 unique[timestamp] = {
                     "time": timestamp,
                     "high": float(candle["h"]),
@@ -296,7 +351,11 @@ def fetch_candles(contract, start_ts, end_ts):
                     "close": float(candle["c"])
                 }
 
-        except (KeyError, TypeError, ValueError):
+        except (
+            KeyError,
+            TypeError,
+            ValueError
+        ):
             continue
 
     return [
@@ -306,43 +365,46 @@ def fetch_candles(contract, start_ts, end_ts):
 
 
 # =====================================================
-# SIGNAL CURSOR
+# CURSOR
 # =====================================================
 
 def get_start_cursor(signal, previous, created):
-    """
-    Resume from the last checked candle.
-    For older evaluator records without a cursor,
-    recheck one candle to avoid missing a boundary.
-    """
 
     initial = ceil_next_candle(
         created.timestamp()
     )
 
     if previous:
+
         stored = to_float(
             previous.get("last_checked_ts")
         )
 
         if stored is not None and stored > 0:
+
             return max(
                 initial,
                 int(stored) + CANDLE_SECONDS
             )
 
-        old_evaluated = previous.get("evaluated_at")
+        old_evaluated = previous.get(
+            "evaluated_at"
+        )
 
         if old_evaluated:
+
             try:
                 old_ts = floor_candle(
-                    parse_time(old_evaluated).timestamp()
+                    parse_time(
+                        old_evaluated
+                    ).timestamp()
                 )
 
                 return max(
                     initial,
                     old_ts - CANDLE_SECONDS
                 )
+
             except Exception:
                 pass
 
@@ -359,7 +421,10 @@ def evaluate_with_candles(
     candles,
     current_time
 ):
-    created = parse_time(signal["created_at"])
+
+    created = parse_time(
+        signal["created_at"]
+    )
 
     side = str(
         signal["side"]
@@ -369,27 +434,55 @@ def evaluate_with_candles(
         signal["symbol"]
     ).strip()
 
-    entry = to_float(signal.get("entry"))
-    stop = to_float(signal.get("stop_loss"))
+    entry = to_float(
+        signal.get("entry")
+    )
+
+    stop = to_float(
+        signal.get("stop_loss")
+    )
+
     tp1 = to_float(signal.get("tp1"))
     tp2 = to_float(signal.get("tp2"))
     tp3 = to_float(signal.get("tp3"))
 
     if not all(
         x is not None and x > 0
-        for x in [entry, stop, tp1, tp2, tp3]
+        for x in [
+            entry,
+            stop,
+            tp1,
+            tp2,
+            tp3
+        ]
     ):
-        raise ValueError("Invalid signal prices")
+        raise ValueError(
+            "Invalid signal prices"
+        )
 
     if side not in ("LONG", "SHORT"):
-        raise ValueError("Invalid signal side")
+        raise ValueError(
+            "Invalid signal side"
+        )
 
     if side == "LONG":
+
         if not stop < entry < tp1 <= tp2 <= tp3:
-            raise ValueError("Invalid LONG price levels")
+            raise ValueError(
+                "Invalid LONG levels"
+            )
+
     else:
+
         if not stop > entry > tp1 >= tp2 >= tp3:
-            raise ValueError("Invalid SHORT price levels")
+            raise ValueError(
+                "Invalid SHORT levels"
+            )
+
+    risk = abs(entry - stop)
+
+    if risk <= 0:
+        raise ValueError("Invalid risk distance")
 
     tp1_hit = (
         previous.get("tp1_hit") == "true"
@@ -422,13 +515,26 @@ def evaluate_with_candles(
         ) or 0
     ) if previous else 0
 
+    last_checked = int(
+        to_float(
+            previous.get("last_checked_ts")
+        ) or 0
+    ) if previous else 0
+
+    mfe = to_float(
+        previous.get("max_favorable_r"),
+        0.0
+    ) if previous else 0.0
+
+    mae = to_float(
+        previous.get("max_adverse_r"),
+        0.0
+    ) if previous else 0.0
+
     checked_now = 0
-    last_checked = (
-        int(to_float(previous.get("last_checked_ts")) or 0)
-        if previous else 0
-    )
 
     for candle in candles:
+
         high = candle["high"]
         low = candle["low"]
 
@@ -436,28 +542,42 @@ def evaluate_with_candles(
         last_checked = candle["time"]
 
         if side == "LONG":
+
+            favorable = (high - entry) / risk
+            adverse = (entry - low) / risk
+
             sl_touched = low <= stop
             hit1 = high >= tp1
             hit2 = high >= tp2
             hit3 = high >= tp3
+
         else:
+
+            favorable = (entry - low) / risk
+            adverse = (high - entry) / risk
+
             sl_touched = high >= stop
             hit1 = low <= tp1
             hit2 = low <= tp2
             hit3 = low <= tp3
 
-        # Conservative handling:
-        # SL takes priority if SL and TP occur
-        # inside the same 5-minute candle.
+        mfe = max(mfe, favorable, 0.0)
+        mae = max(mae, adverse, 0.0)
+
+        # Conservative rule:
+        # If SL and TP are touched in the same candle,
+        # SL has priority.
+
         if sl_touched:
+
             stop_hit = True
 
-            if tp3_hit:
-                outcome = "SL_AFTER_TP3"
-            elif tp2_hit:
+            if tp2_hit:
                 outcome = "SL_AFTER_TP2"
+
             elif tp1_hit:
                 outcome = "SL_AFTER_TP1"
+
             else:
                 outcome = "SL"
 
@@ -471,89 +591,301 @@ def evaluate_with_candles(
             tp1_hit = True
 
         if hit3:
+
             tp3_hit = True
             tp2_hit = True
             tp1_hit = True
+
             outcome = "TP3"
             break
 
     if outcome == "OPEN":
+
         age = current_time - created
 
-        if age >= timedelta(hours=MAX_AGE_HOURS):
+        if age >= timedelta(
+            hours=MAX_AGE_HOURS
+        ):
             outcome = "EXPIRED"
 
-    return {
+    # realized_r intentionally remains empty.
+    # Actual realized PnL requires a defined
+    # partial-exit and position-management model.
+
+    result = {
         "signal_id": make_signal_id(signal),
         "created_at": signal["created_at"],
         "symbol": symbol,
         "side": side,
+
+        "model": signal.get("model", ""),
+        "signal_class": signal.get("class", ""),
+        "score": signal.get("score", ""),
+        "reasons": signal.get("reasons", ""),
+
+        "risk_pct": signal.get("risk_pct", ""),
+        "volume_ratio": signal.get("volume_ratio", ""),
+        "change_24h": signal.get("change_24h", ""),
+        "funding_rate": signal.get("funding_rate", ""),
+        "open_interest_usd": signal.get(
+            "open_interest_usd", ""
+        ),
+
         "entry": entry,
         "stop_loss": stop,
         "tp1": tp1,
         "tp2": tp2,
         "tp3": tp3,
+
         "tp1_hit": str(tp1_hit).lower(),
         "tp2_hit": str(tp2_hit).lower(),
         "tp3_hit": str(tp3_hit).lower(),
         "stop_hit": str(stop_hit).lower(),
+
         "outcome": outcome,
+
+        "max_favorable_r": round(mfe, 4),
+        "max_adverse_r": round(mae, 4),
+
+        "realized_r": "",
+
         "evaluated_at": current_time.isoformat(),
         "last_checked_ts": last_checked,
-        "candles_checked": checked_before + checked_now
+
+        "candles_checked": (
+            checked_before + checked_now
+        )
     }
+
+    return result
 
 
 # =====================================================
-# LEARNING STATISTICS
+# GROUP ANALYSIS
+# =====================================================
+
+def group_statistics(rows, key_function):
+
+    groups = defaultdict(list)
+
+    for row in rows:
+        key = key_function(row)
+        groups[str(key)].append(row)
+
+    output = {}
+
+    for key, items in groups.items():
+
+        total = len(items)
+
+        if total == 0:
+            continue
+
+        outcomes = Counter(
+            row.get("outcome", "")
+            for row in items
+        )
+
+        tp1 = sum(
+            row.get("tp1_hit") == "true"
+            for row in items
+        )
+
+        tp2 = sum(
+            row.get("tp2_hit") == "true"
+            for row in items
+        )
+
+        tp3 = sum(
+            row.get("tp3_hit") == "true"
+            for row in items
+        )
+
+        stops = sum(
+            row.get("stop_hit") == "true"
+            for row in items
+        )
+
+        mfe_values = [
+            to_float(row.get("max_favorable_r"))
+            for row in items
+        ]
+
+        mae_values = [
+            to_float(row.get("max_adverse_r"))
+            for row in items
+        ]
+
+        mfe_values = [
+            x for x in mfe_values
+            if x is not None
+        ]
+
+        mae_values = [
+            x for x in mae_values
+            if x is not None
+        ]
+
+        output[key] = {
+            "samples": total,
+
+            "tp1_hits": tp1,
+            "tp2_hits": tp2,
+            "tp3_hits": tp3,
+            "stop_hits": stops,
+
+            "tp1_rate_pct": round(
+                tp1 / total * 100, 2
+            ),
+
+            "tp2_rate_pct": round(
+                tp2 / total * 100, 2
+            ),
+
+            "tp3_rate_pct": round(
+                tp3 / total * 100, 2
+            ),
+
+            "outcomes": dict(outcomes),
+
+            "average_mfe_r": (
+                round(
+                    sum(mfe_values) / len(mfe_values),
+                    4
+                )
+                if mfe_values else None
+            ),
+
+            "average_mae_r": (
+                round(
+                    sum(mae_values) / len(mae_values),
+                    4
+                )
+                if mae_values else None
+            )
+        }
+
+    return output
+
+
+# =====================================================
+# LEARNING ENGINE
 # =====================================================
 
 def update_learning(results):
+
     completed = [
         row for row in results
         if row.get("outcome") in FINAL_STATES
     ]
 
+    open_signals = [
+        row for row in results
+        if row.get("outcome") == "OPEN"
+    ]
+
+    total = len(completed)
+
+    tp1 = sum(
+        row.get("tp1_hit") == "true"
+        for row in completed
+    )
+
+    tp2 = sum(
+        row.get("tp2_hit") == "true"
+        for row in completed
+    )
+
+    tp3 = sum(
+        row.get("tp3_hit") == "true"
+        for row in completed
+    )
+
+    stops = sum(
+        row.get("stop_hit") == "true"
+        for row in completed
+    )
+
+    expired = sum(
+        row.get("outcome") == "EXPIRED"
+        for row in completed
+    )
+
     stats = {
-        "version": "V5",
-        "total_evaluated": len(completed),
+        "version": "V5.1",
 
-        "tp1_hits": sum(
-            row.get("tp1_hit") == "true"
-            for row in completed
+        "total_evaluated": total,
+        "open_signals": len(open_signals),
+
+        "tp1_hits": tp1,
+        "tp2_hits": tp2,
+        "tp3_hits": tp3,
+        "stop_hits": stops,
+        "expired": expired,
+
+        "tp1_rate_pct": (
+            round(tp1 / total * 100, 2)
+            if total else 0
         ),
 
-        "tp2_hits": sum(
-            row.get("tp2_hit") == "true"
-            for row in completed
+        "tp2_rate_pct": (
+            round(tp2 / total * 100, 2)
+            if total else 0
         ),
 
-        "tp3_hits": sum(
-            row.get("tp3_hit") == "true"
-            for row in completed
+        "tp3_rate_pct": (
+            round(tp3 / total * 100, 2)
+            if total else 0
         ),
 
-        "stop_hits": sum(
-            row.get("stop_hit") == "true"
-            for row in completed
+        "outcome_counts": dict(
+            Counter(
+                row.get("outcome", "")
+                for row in completed
+            )
         ),
 
-        "expired": sum(
-            row.get("outcome") == "EXPIRED"
-            for row in completed
+        "performance_by_symbol": (
+            group_statistics(
+                completed,
+                lambda r: r.get("symbol", "UNKNOWN")
+            )
+        ),
+
+        "performance_by_side": (
+            group_statistics(
+                completed,
+                lambda r: r.get("side", "UNKNOWN")
+            )
+        ),
+
+        "performance_by_class": (
+            group_statistics(
+                completed,
+                lambda r: r.get("signal_class", "UNKNOWN")
+            )
+        ),
+
+        "performance_by_score": (
+            group_statistics(
+                completed,
+                lambda r: score_band(r.get("score"))
+            )
         ),
 
         "learning_status": (
             "COLLECTING_DATA"
-            if len(completed) < 100
+            if total < MIN_ANALYSIS_SAMPLES
             else "READY_FOR_ANALYSIS"
         ),
 
         "automatic_parameter_changes": False,
+
         "last_updated": now_utc().isoformat()
     }
 
     save_learning(stats)
+
     return stats
 
 
@@ -562,6 +894,7 @@ def update_learning(results):
 # =====================================================
 
 def main():
+
     ensure_files()
 
     signals = read_csv(SIGNALS_FILE)
@@ -574,6 +907,7 @@ def main():
     }
 
     current_time = now_utc()
+
     end_ts = floor_candle(
         current_time.timestamp()
     )
@@ -581,26 +915,27 @@ def main():
     pending = []
 
     for signal in signals:
+
         if str(
             signal.get("status", "")
         ).strip().upper() != "SENT":
             continue
 
         sid = make_signal_id(signal)
+
         previous = results.get(sid)
 
-        if previous and previous.get("outcome") in FINAL_STATES:
+        if (
+            previous
+            and previous.get("outcome") in FINAL_STATES
+        ):
             continue
 
         try:
-            created = parse_time(signal["created_at"])
 
-            if current_time - created >= timedelta(
-                hours=MAX_AGE_HOURS
-            ):
-                # Older unresolved signals still need
-                # their remaining candles evaluated.
-                pass
+            created = parse_time(
+                signal["created_at"]
+            )
 
             start = get_start_cursor(
                 signal,
@@ -609,6 +944,7 @@ def main():
             )
 
             if start < end_ts:
+
                 pending.append({
                     "signal": signal,
                     "previous": previous,
@@ -616,28 +952,65 @@ def main():
                     "start": start
                 })
 
-            elif not previous:
-                results[sid] = evaluate_with_candles(
-                    signal,
-                    None,
-                    [],
-                    current_time
-                )
+            else:
+
+                # No new closed candle is available.
+                # Preserve the signal as OPEN unless
+                # its full evaluation period has elapsed.
+
+                if (
+                    current_time - created
+                    >= timedelta(hours=MAX_AGE_HOURS)
+                ):
+
+                    if previous:
+
+                        updated = dict(previous)
+                        updated["outcome"] = "EXPIRED"
+                        updated["evaluated_at"] = (
+                            current_time.isoformat()
+                        )
+
+                        results[sid] = updated
+
+                    else:
+
+                        results[sid] = (
+                            evaluate_with_candles(
+                                signal,
+                                None,
+                                [],
+                                current_time
+                            )
+                        )
+
+                elif not previous:
+
+                    results[sid] = (
+                        evaluate_with_candles(
+                            signal,
+                            None,
+                            [],
+                            current_time
+                        )
+                    )
 
         except Exception as exc:
+
             logging.error(
                 "Invalid signal %s: %s",
                 signal.get("symbol"),
                 exc
             )
 
-    # Group pending signals by contract.
-    # Each contract is downloaded once per run.
     grouped = defaultdict(list)
 
     for item in pending:
+
         grouped[
-            str(item["signal"]["symbol"]).strip()
+            str(
+                item["signal"]["symbol"]
+            ).strip()
         ].append(item)
 
     new_count = 0
@@ -645,6 +1018,7 @@ def main():
     errors = 0
 
     for contract, items in grouped.items():
+
         earliest = min(
             item["start"]
             for item in items
@@ -657,20 +1031,26 @@ def main():
         )
 
         if candles is None:
+
             errors += len(items)
+
             logging.error(
-                "Skipping %s because candle download failed",
+                "Skipping %s: candle download failed",
                 contract
             )
+
             continue
 
         for item in items:
+
             signal = item["signal"]
             previous = item["previous"]
 
             try:
+
                 relevant = [
-                    candle for candle in candles
+                    candle
+                    for candle in candles
                     if candle["time"] >= item["start"]
                 ]
 
@@ -689,14 +1069,18 @@ def main():
                     new_count += 1
 
                 logging.info(
-                    "%s %s => %s",
+                    "%s %s => %s | MFE=%sR | MAE=%sR",
                     result["symbol"],
                     result["side"],
-                    result["outcome"]
+                    result["outcome"],
+                    result["max_favorable_r"],
+                    result["max_adverse_r"]
                 )
 
             except Exception as exc:
+
                 errors += 1
+
                 logging.exception(
                     "Evaluation failed for %s: %s",
                     contract,
@@ -710,25 +1094,55 @@ def main():
         final_results
     )
 
-    stats = update_learning(final_results)
+    stats = update_learning(
+        final_results
+    )
 
     logging.info("================================")
-    logging.info("MUFFI QUANT V5 EVALUATOR")
+    logging.info("MUFFI QUANT V5.1")
     logging.info("New results: %s", new_count)
     logging.info("Updated results: %s", updated_count)
     logging.info("Errors: %s", errors)
+
     logging.info(
         "Completed: %s",
         stats["total_evaluated"]
     )
-    logging.info("TP1: %s", stats["tp1_hits"])
-    logging.info("TP2: %s", stats["tp2_hits"])
-    logging.info("TP3: %s", stats["tp3_hits"])
-    logging.info("SL: %s", stats["stop_hits"])
+
+    logging.info(
+        "Open: %s",
+        stats["open_signals"]
+    )
+
+    logging.info(
+        "TP1: %s",
+        stats["tp1_hits"]
+    )
+
+    logging.info(
+        "TP2: %s",
+        stats["tp2_hits"]
+    )
+
+    logging.info(
+        "TP3: %s",
+        stats["tp3_hits"]
+    )
+
+    logging.info(
+        "SL: %s",
+        stats["stop_hits"]
+    )
+
     logging.info(
         "Learning: %s",
         stats["learning_status"]
     )
+
+    logging.info(
+        "Automatic changes: DISABLED"
+    )
+
     logging.info("================================")
 
 
