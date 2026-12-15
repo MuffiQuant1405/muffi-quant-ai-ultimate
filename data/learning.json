@@ -1,141 +1,140 @@
 {
-  "version": "V6.0",
-  "generated_at": "2026-12-15T21:36:32.937425+00:00",
+  "version": "V6.1",
+  "generated_at": "2026-12-15T21:59:48.201132+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "scanner_changes_authorized": false,
-  "total_records": 126,
-  "completed_non_expired": 111,
-  "tp3_successes": 41,
-  "tp3_rate_pct": 36.94,
+  "total_records": 196,
+  "completed_non_expired": 56,
+  "tp3_successes": 21,
+  "tp3_rate_pct": 37.5,
   "outcomes": {
-    "TP3": 41,
-    "SL": 48,
-    "SL_AFTER_TP1": 22,
-    "OPEN": 3,
-    "": 12
+    "TP3": 62,
+    "SL": 72,
+    "SL_AFTER_TP1": 33,
+    "OPEN": 16,
+    "": 13
   },
-  "expired_excluded_from_win_rate": true,
+  "verified_final_outcomes_only": true,
   "realized_profitability_available": false,
-  "warning": "TP/SL candle touches are not proof of actual fills. Fees, slippage, funding and intrabar sequence are not fully known.",
+  "warning": "Candle-touch outcomes are not actual fills or net profitability. Fees, slippage, funding and intrabar sequence are unavailable.",
   "by_symbol": {
     "PIEVERSE_USDT": {
-      "TP3": 2
+      "TP3": 1
     },
     "EDEN_USDT": {
-      "SL": 4
+      "SL": 2
     },
     "SOL_USDT": {
-      "TP3": 4,
-      "SL": 2
+      "TP3": 2,
+      "SL": 1
     },
     "PEPE_USDT": {
-      "SL": 2
+      "SL": 1
     },
     "XAG_USDT": {
-      "SL": 2,
-      "SL_AFTER_TP1": 2
+      "SL": 1,
+      "SL_AFTER_TP1": 1
     },
     "ZEC_USDT": {
-      "TP3": 2,
-      "SL_AFTER_TP1": 2,
-      "SL": 4
+      "TP3": 1,
+      "SL_AFTER_TP1": 1,
+      "SL": 2
     },
     "SKHYNIX_USDT": {
-      "SL": 2,
-      "TP3": 2
+      "SL": 1,
+      "TP3": 1
     },
     "SKHY_USDT": {
-      "SL": 4
+      "SL": 2
     },
     "BNB_USDT": {
-      "SL_AFTER_TP1": 2,
-      "TP3": 4
-    },
-    "BTW_USDT": {
+      "SL_AFTER_TP1": 1,
       "TP3": 2
     },
+    "BTW_USDT": {
+      "TP3": 1
+    },
     "ANT_USDT": {
-      "TP3": 2,
-      "SL": 4
+      "TP3": 1,
+      "SL": 2
     },
     "XRP_USDT": {
-      "TP3": 2,
-      "SL": 2
+      "TP3": 1,
+      "SL": 1
     },
     "LINK_USDT": {
-      "TP3": 2,
-      "SL_AFTER_TP1": 2
+      "TP3": 1,
+      "SL_AFTER_TP1": 1
     },
     "ETH_USDT": {
-      "TP3": 4
+      "TP3": 2
     },
     "NVDA_USDT": {
-      "TP3": 2,
-      "SL_AFTER_TP1": 2,
-      "SL": 2
+      "TP3": 1,
+      "SL_AFTER_TP1": 1,
+      "SL": 1
     },
     "SUI_USDT": {
-      "TP3": 4
+      "TP3": 2
     },
     "QQQ_USDT": {
-      "SL_AFTER_TP1": 2,
-      "SL": 2
+      "SL_AFTER_TP1": 1,
+      "SL": 1
     },
     "SOXL_USDT": {
-      "SL_AFTER_TP1": 2
+      "SL_AFTER_TP1": 1
     },
     "BTC_USDT": {
-      "TP3": 4
+      "TP3": 2
     },
     "DOGE_USDT": {
-      "TP3": 4
+      "TP3": 2
     },
     "BZ_USDT": {
-      "SL_AFTER_TP1": 4
+      "SL_AFTER_TP1": 2
     },
     "NEAR_USDT": {
-      "SL": 2,
-      "SL_AFTER_TP1": 2
+      "SL": 1,
+      "SL_AFTER_TP1": 1
     },
     "XAU_USDT": {
-      "SL": 2
+      "SL": 1
     },
     "UNI_USDT": {
-      "SL": 2
+      "SL": 1
     },
     "WLD_USDT": {
-      "SL": 2
+      "SL": 1
     },
     "EWY_USDT": {
-      "SL": 4
+      "SL": 2
     },
     "AAVE_USDT": {
-      "SL": 2
+      "SL": 1
     },
     "HYPE_USDT": {
-      "SL": 2
+      "SL": 1
     },
     "LTC_USDT": {
-      "SL_AFTER_TP1": 2
+      "SL_AFTER_TP1": 1
     },
     "SPCX_USDT": {
       "TP3": 1
     },
     "SNDK_USDT": {
-      "SL": 2
+      "SL": 1
     }
   },
   "by_side": {
     "LONG": {
-      "TP3": 7,
-      "SL": 10
+      "TP3": 4,
+      "SL": 5
     },
     "SHORT": {
-      "TP3": 34,
-      "SL": 38,
-      "SL_AFTER_TP1": 22
+      "TP3": 17,
+      "SL": 19,
+      "SL_AFTER_TP1": 11
     }
   }
 }
