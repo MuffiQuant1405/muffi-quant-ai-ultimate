@@ -1,21 +1,37 @@
 {
   "version": "V5.2",
-  "total_evaluated": 52,
+  "total_evaluated": 53,
   "open_signals": 1,
   "tp1_hits": 31,
   "tp2_hits": 20,
   "tp3_hits": 20,
-  "stop_hits": 32,
+  "stop_hits": 33,
   "expired": 0,
-  "tp1_rate_pct": 59.62,
-  "tp2_rate_pct": 38.46,
-  "tp3_rate_pct": 38.46,
+  "tp1_rate_pct": 58.49,
+  "tp2_rate_pct": 37.74,
+  "tp3_rate_pct": 37.74,
   "outcome_counts": {
+    "SL": 22,
     "TP3": 20,
-    "SL": 21,
     "SL_AFTER_TP1": 11
   },
   "performance_by_symbol": {
+    "QQQ_USDT": {
+      "samples": 2,
+      "tp1_hits": 1,
+      "tp2_hits": 0,
+      "tp3_hits": 0,
+      "stop_hits": 2,
+      "tp1_rate_pct": 50.0,
+      "tp2_rate_pct": 0.0,
+      "tp3_rate_pct": 0.0,
+      "outcomes": {
+        "SL": 1,
+        "SL_AFTER_TP1": 1
+      },
+      "average_mfe_r": 0.7548,
+      "average_mae_r": 1.2073
+    },
     "PIEVERSE_USDT": {
       "samples": 1,
       "tp1_hits": 1,
@@ -267,21 +283,6 @@
       "average_mfe_r": 3.6489,
       "average_mae_r": 0.3019
     },
-    "QQQ_USDT": {
-      "samples": 1,
-      "tp1_hits": 1,
-      "tp2_hits": 0,
-      "tp3_hits": 0,
-      "stop_hits": 1,
-      "tp1_rate_pct": 100.0,
-      "tp2_rate_pct": 0.0,
-      "tp3_rate_pct": 0.0,
-      "outcomes": {
-        "SL_AFTER_TP1": 1
-      },
-      "average_mfe_r": 1.5096,
-      "average_mae_r": 1.2947
-    },
     "SOXL_USDT": {
       "samples": 1,
       "tp1_hits": 1,
@@ -465,6 +466,23 @@
     }
   },
   "performance_by_side": {
+    "SHORT": {
+      "samples": 45,
+      "tp1_hits": 28,
+      "tp2_hits": 17,
+      "tp3_hits": 17,
+      "stop_hits": 28,
+      "tp1_rate_pct": 62.22,
+      "tp2_rate_pct": 37.78,
+      "tp3_rate_pct": 37.78,
+      "outcomes": {
+        "SL": 17,
+        "TP3": 17,
+        "SL_AFTER_TP1": 11
+      },
+      "average_mfe_r": 2.0713,
+      "average_mae_r": 0.8949
+    },
     "LONG": {
       "samples": 8,
       "tp1_hits": 3,
@@ -480,42 +498,25 @@
       },
       "average_mfe_r": 1.3245,
       "average_mae_r": 0.7051
-    },
-    "SHORT": {
-      "samples": 44,
-      "tp1_hits": 28,
-      "tp2_hits": 17,
-      "tp3_hits": 17,
-      "stop_hits": 27,
-      "tp1_rate_pct": 63.64,
-      "tp2_rate_pct": 38.64,
-      "tp3_rate_pct": 38.64,
-      "outcomes": {
-        "TP3": 17,
-        "SL": 16,
-        "SL_AFTER_TP1": 11
-      },
-      "average_mfe_r": 2.1184,
-      "average_mae_r": 0.8898
     }
   },
   "performance_by_class": {
     "STANDARD": {
-      "samples": 51,
+      "samples": 52,
       "tp1_hits": 31,
       "tp2_hits": 20,
       "tp3_hits": 20,
-      "stop_hits": 31,
-      "tp1_rate_pct": 60.78,
-      "tp2_rate_pct": 39.22,
-      "tp3_rate_pct": 39.22,
+      "stop_hits": 32,
+      "tp1_rate_pct": 59.62,
+      "tp2_rate_pct": 38.46,
+      "tp3_rate_pct": 38.46,
       "outcomes": {
+        "SL": 21,
         "TP3": 20,
-        "SL": 20,
         "SL_AFTER_TP1": 11
       },
-      "average_mfe_r": 2.0313,
-      "average_mae_r": 0.8557
+      "average_mfe_r": 1.9922,
+      "average_mae_r": 0.8608
     },
     "ELITE": {
       "samples": 1,
@@ -534,6 +535,23 @@
     }
   },
   "performance_by_score": {
+    "60_69": {
+      "samples": 13,
+      "tp1_hits": 6,
+      "tp2_hits": 5,
+      "tp3_hits": 5,
+      "stop_hits": 8,
+      "tp1_rate_pct": 46.15,
+      "tp2_rate_pct": 38.46,
+      "tp3_rate_pct": 38.46,
+      "outcomes": {
+        "SL": 7,
+        "TP3": 5,
+        "SL_AFTER_TP1": 1
+      },
+      "average_mfe_r": 1.5732,
+      "average_mae_r": 0.7928
+    },
     "70_79": {
       "samples": 39,
       "tp1_hits": 25,
@@ -565,28 +583,11 @@
       },
       "average_mfe_r": 0.208,
       "average_mae_r": 1.151
-    },
-    "60_69": {
-      "samples": 12,
-      "tp1_hits": 6,
-      "tp2_hits": 5,
-      "tp3_hits": 5,
-      "stop_hits": 7,
-      "tp1_rate_pct": 50.0,
-      "tp2_rate_pct": 41.67,
-      "tp3_rate_pct": 41.67,
-      "outcomes": {
-        "SL": 6,
-        "TP3": 5,
-        "SL_AFTER_TP1": 1
-      },
-      "average_mfe_r": 1.7043,
-      "average_mae_r": 0.7655
     }
   },
-  "mfe_available_samples": 52,
-  "mae_available_samples": 52,
+  "mfe_available_samples": 53,
+  "mae_available_samples": 53,
   "learning_status": "COLLECTING_DATA",
   "automatic_parameter_changes": false,
-  "last_updated": "2026-12-15T19:14:10.020468+00:00"
+  "last_updated": "2026-12-15T19:20:05.465463+00:00"
 }
