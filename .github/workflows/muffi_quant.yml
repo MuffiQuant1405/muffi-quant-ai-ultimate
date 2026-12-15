@@ -1,5 +1,5 @@
 
-name: MUFFI QUANT V6.0
+name: MUFFI QUANT V6.1
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: muffi-quant-v60
+  group: muffi-quant-v61
   cancel-in-progress: false
 
 jobs:
@@ -43,7 +43,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py
 
-      - name: Evaluate signals
+      - name: Evaluate signals V6.1
         run: python evaluate.py
 
       - name: Advanced analysis
@@ -52,8 +52,8 @@ jobs:
       - name: Exit model analysis
         run: python exit_model.py
 
-      - name: V6 chronological validation
-        run: python .github/workflows/validate_v60.py
+      - name: V6.1 chronological validation
+        run: python validate_v61.py
 
       - name: Commit data and reports
         run: |
@@ -61,7 +61,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           if ! git diff --cached --quiet; then
-            git commit -m "MUFFI QUANT V6.0 automated analysis"
+            git commit -m "MUFFI QUANT V6.1 automated analysis"
             git push origin HEAD:main
           else
             echo "No data changes to commit."
