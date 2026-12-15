@@ -36,9 +36,12 @@ jobs:
       - name: Evaluate signal outcomes
         run: python evaluate.py
 
+      - name: Build V5.3 advanced analysis
+        run: python analyze.py
+
       - name: Save updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || (git commit -m "Update scanner and V5 learning data" && git push)
+          git diff --cached --quiet || (git commit -m "Update MUFFI QUANT V5.3 analysis" && git push)
