@@ -3,19 +3,19 @@
 # -*- coding: utf-8 -*-
 
 """
-MUFFI QUANT V5.1 - ADAPTIVE LEARNING DATA ENGINE
+MUFFI QUANT V5.2 - HISTORICAL BACKFILL & ADAPTIVE DATA ENGINE
 
 Gate.io USDT Futures
 Signal only - NO REAL ORDERS
 
 Features:
 - Incremental 5m candle evaluation
+- Historical MFE / MAE backfill
+- Recovery of score and signal class from signals.csv
 - TP / SL outcome tracking
-- Maximum Favorable Excursion (MFE)
-- Maximum Adverse Excursion (MAE)
-- R-multiple analysis
 - Performance by symbol, side, class and score
 - Persistent learning statistics
+- Safe preservation of finalized historical outcomes
 - No automatic parameter changes
 """
 
@@ -100,7 +100,7 @@ logging.basicConfig(
 session = requests.Session()
 session.headers.update({
     "Accept": "application/json",
-    "User-Agent": "MUFFI-QUANT-V5.1"
+    "User-Agent": "MUFFI-QUANT-V5.2"
 })
 
 
@@ -190,6 +190,7 @@ def save_csv(path, rows):
         newline="",
         encoding="utf-8"
     ) as f:
+
         writer = csv.DictWriter(
             f,
             fieldnames=FIELDS
@@ -214,6 +215,7 @@ def save_learning(data):
         "w",
         encoding="utf-8"
     ) as f:
+
         json.dump(
             data,
             f,
@@ -232,7 +234,7 @@ def ensure_files():
 
     if not os.path.exists(LEARNING_FILE):
         save_learning({
-            "version": "V5.1",
+            "version": "V5.2",
             "total_evaluated": 0,
             "learning_status": "COLLECTING_DATA",
             "automatic_parameter_changes": False
@@ -255,6 +257,62 @@ def score_band(value):
         return "70_79"
 
     return "80_PLUS"
+
+
+def first_value(row, names):
+    for name in names:
+        value = row.get(name)
+
+        if value is not None and str(value).strip() != "":
+            return value
+
+    return ""
+
+
+def enrich_signal(signal, previous=None):
+    """
+    Recover metadata from the original signal.
+    Existing non-empty signal metadata has priority.
+    """
+
+    result = dict(signal)
+
+    aliases = {
+        "model": ["model"],
+        "signal_class": [
+            "signal_class",
+            "class",
+            "signal_type"
+        ],
+        "score": [
+            "score",
+            "signal_score",
+            "confidence_score"
+        ],
+        "reasons": [
+            "reasons",
+            "reason"
+        ],
+        "risk_pct": ["risk_pct"],
+        "volume_ratio": ["volume_ratio"],
+        "change_24h": ["change_24h"],
+        "funding_rate": ["funding_rate"],
+        "open_interest_usd": [
+            "open_interest_usd",
+            "open_interest"
+        ]
+    }
+
+    for target, sources in aliases.items():
+
+        value = first_value(signal, sources)
+
+        if value == "" and previous:
+            value = previous.get(target, "")
+
+        result[target] = value
+
+    return result
 
 
 # =====================================================
@@ -411,6 +469,34 @@ def get_start_cursor(signal, previous, created):
     return initial
 
 
+def needs_backfill(previous, signal):
+    """
+    Finalized old records are revisited only if
+    their historical metrics or metadata are missing.
+    """
+
+    if not previous:
+        return False
+
+    missing_metrics = (
+        to_float(previous.get("max_favorable_r")) is None
+        or to_float(previous.get("max_adverse_r")) is None
+    )
+
+    missing_metadata = any(
+        str(previous.get(field, "")).strip() == ""
+        and str(signal.get(field, "")).strip() != ""
+        for field in [
+            "model",
+            "signal_class",
+            "score",
+            "reasons"
+        ]
+    )
+
+    return missing_metrics or missing_metadata
+
+
 # =====================================================
 # SIGNAL EVALUATION
 # =====================================================
@@ -419,7 +505,8 @@ def evaluate_with_candles(
     signal,
     previous,
     candles,
-    current_time
+    current_time,
+    preserve_final=False
 ):
 
     created = parse_time(
@@ -434,13 +521,8 @@ def evaluate_with_candles(
         signal["symbol"]
     ).strip()
 
-    entry = to_float(
-        signal.get("entry")
-    )
-
-    stop = to_float(
-        signal.get("stop_loss")
-    )
+    entry = to_float(signal.get("entry"))
+    stop = to_float(signal.get("stop_loss"))
 
     tp1 = to_float(signal.get("tp1"))
     tp2 = to_float(signal.get("tp2"))
@@ -456,80 +538,98 @@ def evaluate_with_candles(
             tp3
         ]
     ):
-        raise ValueError(
-            "Invalid signal prices"
-        )
+        raise ValueError("Invalid signal prices")
 
     if side not in ("LONG", "SHORT"):
-        raise ValueError(
-            "Invalid signal side"
-        )
+        raise ValueError("Invalid signal side")
 
     if side == "LONG":
 
         if not stop < entry < tp1 <= tp2 <= tp3:
-            raise ValueError(
-                "Invalid LONG levels"
-            )
+            raise ValueError("Invalid LONG levels")
 
     else:
 
         if not stop > entry > tp1 >= tp2 >= tp3:
-            raise ValueError(
-                "Invalid SHORT levels"
-            )
+            raise ValueError("Invalid SHORT levels")
 
     risk = abs(entry - stop)
 
     if risk <= 0:
         raise ValueError("Invalid risk distance")
 
-    tp1_hit = (
-        previous.get("tp1_hit") == "true"
-        if previous else False
+    final_previous = (
+        previous
+        and previous.get("outcome") in FINAL_STATES
     )
 
-    tp2_hit = (
-        previous.get("tp2_hit") == "true"
-        if previous else False
-    )
+    # For historical backfill, calculate excursions
+    # from the beginning instead of using old partial
+    # cursor values.
 
-    tp3_hit = (
-        previous.get("tp3_hit") == "true"
-        if previous else False
-    )
+    if preserve_final and final_previous:
 
-    stop_hit = (
-        previous.get("stop_hit") == "true"
-        if previous else False
-    )
+        tp1_hit = False
+        tp2_hit = False
+        tp3_hit = False
+        stop_hit = False
 
-    outcome = (
-        previous.get("outcome", "OPEN")
-        if previous else "OPEN"
-    )
+        outcome = "OPEN"
 
-    checked_before = int(
-        to_float(
-            previous.get("candles_checked")
-        ) or 0
-    ) if previous else 0
+        checked_before = 0
+        last_checked = 0
 
-    last_checked = int(
-        to_float(
-            previous.get("last_checked_ts")
-        ) or 0
-    ) if previous else 0
+        mfe = 0.0
+        mae = 0.0
 
-    mfe = to_float(
-        previous.get("max_favorable_r"),
-        0.0
-    ) if previous else 0.0
+    else:
 
-    mae = to_float(
-        previous.get("max_adverse_r"),
-        0.0
-    ) if previous else 0.0
+        tp1_hit = (
+            previous.get("tp1_hit") == "true"
+            if previous else False
+        )
+
+        tp2_hit = (
+            previous.get("tp2_hit") == "true"
+            if previous else False
+        )
+
+        tp3_hit = (
+            previous.get("tp3_hit") == "true"
+            if previous else False
+        )
+
+        stop_hit = (
+            previous.get("stop_hit") == "true"
+            if previous else False
+        )
+
+        outcome = (
+            previous.get("outcome", "OPEN")
+            if previous else "OPEN"
+        )
+
+        checked_before = int(
+            to_float(
+                previous.get("candles_checked")
+            ) or 0
+        ) if previous else 0
+
+        last_checked = int(
+            to_float(
+                previous.get("last_checked_ts")
+            ) or 0
+        ) if previous else 0
+
+        mfe = to_float(
+            previous.get("max_favorable_r"),
+            0.0
+        ) if previous else 0.0
+
+        mae = to_float(
+            previous.get("max_adverse_r"),
+            0.0
+        ) if previous else 0.0
 
     checked_now = 0
 
@@ -564,9 +664,8 @@ def evaluate_with_candles(
         mfe = max(mfe, favorable, 0.0)
         mae = max(mae, adverse, 0.0)
 
-        # Conservative rule:
-        # If SL and TP are touched in the same candle,
-        # SL has priority.
+        # Conservative same-candle rule:
+        # SL has priority over TP.
 
         if sl_touched:
 
@@ -603,14 +702,22 @@ def evaluate_with_candles(
 
         age = current_time - created
 
-        if age >= timedelta(
-            hours=MAX_AGE_HOURS
-        ):
+        if age >= timedelta(hours=MAX_AGE_HOURS):
             outcome = "EXPIRED"
 
-    # realized_r intentionally remains empty.
-    # Actual realized PnL requires a defined
-    # partial-exit and position-management model.
+    # Preserve previously finalized outcome and hit flags
+    # during historical metric backfill.
+
+    if preserve_final and final_previous:
+
+        outcome = previous.get("outcome", outcome)
+
+        tp1_hit = previous.get("tp1_hit") == "true"
+        tp2_hit = previous.get("tp2_hit") == "true"
+        tp3_hit = previous.get("tp3_hit") == "true"
+        stop_hit = previous.get("stop_hit") == "true"
+
+    metadata = enrich_signal(signal, previous)
 
     result = {
         "signal_id": make_signal_id(signal),
@@ -618,16 +725,16 @@ def evaluate_with_candles(
         "symbol": symbol,
         "side": side,
 
-        "model": signal.get("model", ""),
-        "signal_class": signal.get("class", ""),
-        "score": signal.get("score", ""),
-        "reasons": signal.get("reasons", ""),
+        "model": metadata.get("model", ""),
+        "signal_class": metadata.get("signal_class", ""),
+        "score": metadata.get("score", ""),
+        "reasons": metadata.get("reasons", ""),
 
-        "risk_pct": signal.get("risk_pct", ""),
-        "volume_ratio": signal.get("volume_ratio", ""),
-        "change_24h": signal.get("change_24h", ""),
-        "funding_rate": signal.get("funding_rate", ""),
-        "open_interest_usd": signal.get(
+        "risk_pct": metadata.get("risk_pct", ""),
+        "volume_ratio": metadata.get("volume_ratio", ""),
+        "change_24h": metadata.get("change_24h", ""),
+        "funding_rate": metadata.get("funding_rate", ""),
+        "open_interest_usd": metadata.get(
             "open_interest_usd", ""
         ),
 
@@ -647,7 +754,12 @@ def evaluate_with_candles(
         "max_favorable_r": round(mfe, 4),
         "max_adverse_r": round(mae, 4),
 
-        "realized_r": "",
+        # Realized PnL is not estimated without
+        # a defined partial-exit model.
+        "realized_r": (
+            previous.get("realized_r", "")
+            if previous else ""
+        ),
 
         "evaluated_at": current_time.isoformat(),
         "last_checked_ts": last_checked,
@@ -812,7 +924,7 @@ def update_learning(results):
     )
 
     stats = {
-        "version": "V5.1",
+        "version": "V5.2",
 
         "total_evaluated": total,
         "open_signals": len(open_signals),
@@ -845,32 +957,37 @@ def update_learning(results):
             )
         ),
 
-        "performance_by_symbol": (
-            group_statistics(
-                completed,
-                lambda r: r.get("symbol", "UNKNOWN")
+        "performance_by_symbol": group_statistics(
+            completed,
+            lambda r: r.get("symbol", "UNKNOWN")
+        ),
+
+        "performance_by_side": group_statistics(
+            completed,
+            lambda r: r.get("side", "UNKNOWN")
+        ),
+
+        "performance_by_class": group_statistics(
+            completed,
+            lambda r: (
+                r.get("signal_class", "").strip()
+                or "UNKNOWN"
             )
         ),
 
-        "performance_by_side": (
-            group_statistics(
-                completed,
-                lambda r: r.get("side", "UNKNOWN")
-            )
+        "performance_by_score": group_statistics(
+            completed,
+            lambda r: score_band(r.get("score"))
         ),
 
-        "performance_by_class": (
-            group_statistics(
-                completed,
-                lambda r: r.get("signal_class", "UNKNOWN")
-            )
+        "mfe_available_samples": sum(
+            to_float(row.get("max_favorable_r")) is not None
+            for row in completed
         ),
 
-        "performance_by_score": (
-            group_statistics(
-                completed,
-                lambda r: score_band(r.get("score"))
-            )
+        "mae_available_samples": sum(
+            to_float(row.get("max_adverse_r")) is not None
+            for row in completed
         ),
 
         "learning_status": (
@@ -914,21 +1031,33 @@ def main():
 
     pending = []
 
-    for signal in signals:
+    for original_signal in signals:
 
         if str(
-            signal.get("status", "")
+            original_signal.get("status", "")
         ).strip().upper() != "SENT":
             continue
 
-        sid = make_signal_id(signal)
+        sid = make_signal_id(original_signal)
 
         previous = results.get(sid)
 
-        if (
+        signal = enrich_signal(
+            original_signal,
+            previous
+        )
+
+        is_final = (
             previous
             and previous.get("outcome") in FINAL_STATES
-        ):
+        )
+
+        backfill = (
+            is_final
+            and needs_backfill(previous, signal)
+        )
+
+        if is_final and not backfill:
             continue
 
         try:
@@ -937,11 +1066,18 @@ def main():
                 signal["created_at"]
             )
 
-            start = get_start_cursor(
-                signal,
-                previous,
-                created
-            )
+            if backfill:
+                # Re-download historical candles from
+                # signal creation for missing MFE / MAE.
+                start = ceil_next_candle(
+                    created.timestamp()
+                )
+            else:
+                start = get_start_cursor(
+                    signal,
+                    previous,
+                    created
+                )
 
             if start < end_ts:
 
@@ -949,14 +1085,11 @@ def main():
                     "signal": signal,
                     "previous": previous,
                     "signal_id": sid,
-                    "start": start
+                    "start": start,
+                    "backfill": backfill
                 })
 
             else:
-
-                # No new closed candle is available.
-                # Preserve the signal as OPEN unless
-                # its full evaluation period has elapsed.
 
                 if (
                     current_time - created
@@ -975,31 +1108,27 @@ def main():
 
                     else:
 
-                        results[sid] = (
-                            evaluate_with_candles(
-                                signal,
-                                None,
-                                [],
-                                current_time
-                            )
-                        )
-
-                elif not previous:
-
-                    results[sid] = (
-                        evaluate_with_candles(
+                        results[sid] = evaluate_with_candles(
                             signal,
                             None,
                             [],
                             current_time
                         )
+
+                elif not previous:
+
+                    results[sid] = evaluate_with_candles(
+                        signal,
+                        None,
+                        [],
+                        current_time
                     )
 
         except Exception as exc:
 
             logging.error(
                 "Invalid signal %s: %s",
-                signal.get("symbol"),
+                original_signal.get("symbol"),
                 exc
             )
 
@@ -1015,6 +1144,7 @@ def main():
 
     new_count = 0
     updated_count = 0
+    backfilled_count = 0
     errors = 0
 
     for contract, items in grouped.items():
@@ -1058,23 +1188,29 @@ def main():
                     signal,
                     previous,
                     relevant,
-                    current_time
+                    current_time,
+                    preserve_final=item["backfill"]
                 )
 
                 results[item["signal_id"]] = result
 
-                if previous:
+                if item["backfill"]:
+                    backfilled_count += 1
+
+                elif previous:
                     updated_count += 1
+
                 else:
                     new_count += 1
 
                 logging.info(
-                    "%s %s => %s | MFE=%sR | MAE=%sR",
+                    "%s %s => %s | MFE=%sR | MAE=%sR | Backfill=%s",
                     result["symbol"],
                     result["side"],
                     result["outcome"],
                     result["max_favorable_r"],
-                    result["max_adverse_r"]
+                    result["max_adverse_r"],
+                    item["backfill"]
                 )
 
             except Exception as exc:
@@ -1099,9 +1235,10 @@ def main():
     )
 
     logging.info("================================")
-    logging.info("MUFFI QUANT V5.1")
+    logging.info("MUFFI QUANT V5.2")
     logging.info("New results: %s", new_count)
     logging.info("Updated results: %s", updated_count)
+    logging.info("Historical backfills: %s", backfilled_count)
     logging.info("Errors: %s", errors)
 
     logging.info(
@@ -1115,23 +1252,13 @@ def main():
     )
 
     logging.info(
-        "TP1: %s",
-        stats["tp1_hits"]
+        "MFE available: %s",
+        stats["mfe_available_samples"]
     )
 
     logging.info(
-        "TP2: %s",
-        stats["tp2_hits"]
-    )
-
-    logging.info(
-        "TP3: %s",
-        stats["tp3_hits"]
-    )
-
-    logging.info(
-        "SL: %s",
-        stats["stop_hits"]
+        "MAE available: %s",
+        stats["mae_available_samples"]
     )
 
     logging.info(
