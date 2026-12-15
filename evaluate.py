@@ -1,319 +1,1037 @@
+
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-MUFFI QUANT V6.1 - EVALUATION ENGINE
-Gate.io USDT perpetuals | SIGNAL ONLY | NO REAL ORDERS
 
-V6.1:
-- Closed 5m candles only.
-- Evaluates chronologically and stops at first missing candle.
-- A final outcome is valid when confirmed on a continuous candle,
-  even if a later candle-history gap exists.
-- Stores outcome confirmation timestamp and history coverage separately.
-- Stores MFE/MAE under both legacy and analyzer-compatible column names.
-- Rebuilds old final records lacking confirmation metadata from candles.
-- Does not invent fills, realized R, or intrabar ordering.
+"""
+MUFFI QUANT V6.2 - EVALUATION ENGINE
+Gate.io USDT Perpetual Futures
+SIGNAL ONLY - NO REAL ORDERS
+
+- Re-evaluates legacy records missing confirmation metadata.
+- Processes old records even when absent from signals.csv.
+- Deduplicates identical signals with different historical IDs.
+- Uses closed 5m candles only.
+- Stops at the first missing candle.
+- Conservative SL-first handling inside an ambiguous candle.
+- Does not invent fills or realized PnL.
 - No automatic parameter changes.
 """
-import os, csv, json, time, hashlib, logging
+
+import os
+import csv
+import json
+import time
+import hashlib
+import logging
 from datetime import datetime, timezone
 from collections import Counter, defaultdict
+
 import requests
+
+VERSION = "V6.2"
 
 API = "https://api.gateio.ws/api/v4"
 SETTLE = "usdt"
 INTERVAL = "5m"
 TF = 300
+
 SIGNALS_FILE = "data/signals.csv"
 RESULTS_FILE = "data/evaluation_results.csv"
 LEARNING_FILE = "data/learning.json"
+
 MAX_AGE_HOURS = 168
 CHUNK_HOURS = 24
 REQUEST_TIMEOUT = 20
 MAX_RETRIES = 4
-FINAL_STATES = {"TP3", "SL", "SL_AFTER_TP1", "SL_AFTER_TP2", "EXPIRED"}
+
+FINAL_STATES = {
+    "TP3",
+    "SL",
+    "SL_AFTER_TP1",
+    "SL_AFTER_TP2",
+    "EXPIRED",
+}
+
+COUNTED_OUTCOMES = {
+    "TP3",
+    "SL",
+    "SL_AFTER_TP1",
+    "SL_AFTER_TP2",
+}
 
 FIELDS = [
-    "signal_id","created_at","symbol","side","model","class","score","reasons",
-    "entry","stop_loss","tp1","tp2","tp3","tp1_hit","tp2_hit","tp3_hit",
-    "stop_hit","outcome","mfe_r","mae_r","max_favorable_r","max_adverse_r",
-    "realized_r","evaluated_at","last_checked_ts","candles_checked",
-    "data_status","history_status","history_gap_ts","outcome_data_status",
-    "outcome_confirmed_at","outcome_candle_ts","evaluation_version"
+    "signal_id",
+    "created_at",
+    "symbol",
+    "side",
+    "model",
+    "class",
+    "score",
+    "reasons",
+    "entry",
+    "stop_loss",
+    "tp1",
+    "tp2",
+    "tp3",
+    "tp1_hit",
+    "tp2_hit",
+    "tp3_hit",
+    "stop_hit",
+    "outcome",
+    "mfe_r",
+    "mae_r",
+    "max_favorable_r",
+    "max_adverse_r",
+    "realized_r",
+    "evaluated_at",
+    "last_checked_ts",
+    "candles_checked",
+    "data_status",
+    "history_status",
+    "history_gap_ts",
+    "outcome_data_status",
+    "outcome_confirmed_at",
+    "outcome_candle_ts",
+    "evaluation_version",
 ]
-session = requests.Session()
-session.headers.update({"Accept":"application/json","User-Agent":"MUFFI-QUANT-V6.1"})
-logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
 
-def now():
+session = requests.Session()
+session.headers.update({
+    "Accept": "application/json",
+    "User-Agent": "MUFFI-QUANT-V6.2",
+})
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+)
+
+
+def utc_now():
     return datetime.now(timezone.utc)
 
-def iso():
-    return now().isoformat()
 
-def num(v):
+def utc_iso():
+    return utc_now().isoformat()
+
+
+def number(value):
     try:
-        x=float(v)
-        return x if x == x and abs(x) != float("inf") else None
+        result = float(value)
+        if result != result or abs(result) == float("inf"):
+            return None
+        return result
     except (TypeError, ValueError):
         return None
 
-def truth(v):
-    return str(v).strip().lower() in {"1","true","yes","y"}
 
-def parse_ts(v):
-    if not v: raise ValueError("Missing timestamp")
-    d=datetime.fromisoformat(str(v).strip().replace("Z","+00:00"))
-    if d.tzinfo is None: raise ValueError("Timestamp must include timezone")
-    return int(d.timestamp())
-
-def ensure_dir():
-    os.makedirs("data",exist_ok=True)
-
-def read_csv(path):
-    if not os.path.exists(path): return []
-    with open(path,"r",newline="",encoding="utf-8-sig") as f:
-        return list(csv.DictReader(f))
-
-def write_csv(path, rows):
-    tmp=path+".tmp"
-    with open(tmp,"w",newline="",encoding="utf-8") as f:
-        w=csv.DictWriter(f,fieldnames=FIELDS,extrasaction="ignore")
-        w.writeheader()
-        for r in rows: w.writerow({k:r.get(k,"") for k in FIELDS})
-    os.replace(tmp,path)
-
-def signal_id(row):
-    raw="|".join(str(row.get(k,"")) for k in
-        ("created_at","symbol","side","entry","stop_loss","sl","tp1","tp2","tp3"))
-    return hashlib.sha256(raw.encode()).hexdigest()[:24]
-
-def validate(row):
-    side=str(row.get("side","")).strip().upper()
-    sym=str(row.get("symbol","")).strip()
-    entry=num(row.get("entry")); stop=num(row.get("stop_loss") or row.get("sl"))
-    t1=num(row.get("tp1")); t2=num(row.get("tp2")); t3=num(row.get("tp3"))
-    if not sym: raise ValueError("Missing symbol")
-    if side not in ("LONG","SHORT"): raise ValueError("Invalid side")
-    if any(x is None or x <= 0 for x in (entry,stop,t1,t2,t3)):
-        raise ValueError("Missing/invalid prices")
-    if side=="LONG" and not stop < entry < t1 < t2 < t3:
-        raise ValueError("Invalid LONG price structure")
-    if side=="SHORT" and not t3 < t2 < t1 < entry < stop:
-        raise ValueError("Invalid SHORT price structure")
-    created=parse_ts(row.get("created_at"))
-    return dict(symbol=sym,side=side,entry=entry,stop=stop,tp1=t1,tp2=t2,tp3=t3,
-                risk=abs(entry-stop),created=created)
-
-def parse_candle(x):
-    try:
-        if not isinstance(x,dict): return None
-        t=int(x["t"]); o=float(x["o"]); h=float(x["h"]); l=float(x["l"]); c=float(x["c"])
-        if t<=0 or min(o,h,l,c)<=0 or h<l or h<max(o,c) or l>min(o,c): return None
-        return {"t":t,"o":o,"h":h,"l":l,"c":c}
-    except (KeyError,TypeError,ValueError): return None
-
-def fetch_candles(symbol,start,end):
-    if start>end: return [],None
-    out=[]; chunk=CHUNK_HOURS*3600; cursor=start
-    while cursor<=end:
-        stop=min(cursor+chunk-TF,end)
-        params={"contract":symbol,"interval":INTERVAL,"from":cursor,"to":stop}
-        payload=None; err=None
-        for attempt in range(MAX_RETRIES):
-            try:
-                r=session.get(f"{API}/futures/{SETTLE}/candlesticks",params=params,timeout=REQUEST_TIMEOUT)
-                if r.status_code==429:
-                    time.sleep(2**attempt); continue
-                r.raise_for_status(); payload=r.json(); break
-            except Exception as e:
-                err=str(e); time.sleep(1+attempt)
-        if payload is None: return None,f"API_ERROR:{err or 'rate limit'}"
-        if not isinstance(payload,list): return None,"INVALID_API_RESPONSE"
-        for item in payload:
-            c=parse_candle(item)
-            if c and start<=c["t"]<=end: out.append(c)
-        cursor=stop+TF
-    unique={c["t"]:c for c in out}
-    return sorted(unique.values(),key=lambda z:z["t"]),None
-
-def continuous_prefix(candles,start,end):
-    """Return only the continuous sequence beginning at start and first gap."""
-    if start>end: return [],None
-    by={c["t"]:c for c in candles}; result=[]
-    t=start
-    while t<=end:
-        c=by.get(t)
-        if c is None: return result,t
-        result.append(c); t+=TF
-    return result,None
-
-def evaluate(row, previous=None):
-    previous=previous or {}
-    result=dict(row)
-    sid=str(row.get("signal_id") or signal_id(row))
-    result["signal_id"]=sid
-    result["evaluation_version"]="V6.1"
-    try: info=validate(row)
-    except Exception as e:
-        result.update(data_status="INVALID_SIGNAL",history_status="INVALID_SIGNAL",
-                      outcome="INVALID",evaluated_at=iso())
-        logging.error("%s invalid: %s",sid,e); return result
-
-    # Preserve a well-documented final result. Old final rows without proof
-    # are deliberately recalculated from the original signal start.
-    old_final=str(previous.get("outcome","")).upper() in FINAL_STATES
-    has_proof=bool(previous.get("outcome_candle_ts")) and previous.get("outcome_data_status")=="OK"
-    if old_final and has_proof:
-        merged=dict(previous)
-        merged["evaluation_version"]="V6.1"
-        return merged
-
-    now_ts=int(time.time())
-    last_closed=(now_ts//TF)*TF-TF
-    start=(info["created"]//TF)*TF+TF
-    # Rebuild from the beginning for legacy/unverified results. Otherwise
-    # continue only after the last processed continuous candle.
-    if not (old_final and not has_proof):
-        cursor=int(num(previous.get("last_checked_ts")) or 0)
-        if cursor>0: start=max(start,cursor+TF)
-
-    max_age=info["created"]+MAX_AGE_HOURS*3600
-    end=min(last_closed,max_age)
-    result.update(entry=info["entry"],stop_loss=info["stop"],tp1=info["tp1"],
-                  tp2=info["tp2"],tp3=info["tp3"])
-    if start>end:
-        result.update(data_status="WAITING_FOR_CLOSED_CANDLE",
-                      history_status="WAITING",evaluated_at=iso())
-        return result
-
-    candles,error=fetch_candles(info["symbol"],start,end)
-    if error:
-        result.update(data_status=error,history_status=error,evaluated_at=iso())
-        return result
-    prefix,gap=continuous_prefix(candles,start,end)
-    history_status="OK" if gap is None else "DATA_GAP"
-    result["history_status"]=history_status
-    result["history_gap_ts"]=gap or ""
-    result["last_checked_ts"]=int(prefix[-1]["t"]) if prefix else (int(num(previous.get("last_checked_ts")) or 0))
-    checked=int(num(previous.get("candles_checked")) or 0)
-    if old_final and not has_proof:
-        checked=0
-    checked+=len(prefix)
-
-    # For verified old progress, retain prior extrema and target flags.
-    mfe=num(previous.get("mfe_r"))
-    if mfe is None: mfe=num(previous.get("max_favorable_r"))
-    mae=num(previous.get("mae_r"))
-    if mae is None: mae=num(previous.get("max_adverse_r"))
-    mfe=max(0.0,mfe or 0.0); mae=max(0.0,mae or 0.0)
-    t1=truth(previous.get("tp1_hit")) if not (old_final and not has_proof) else False
-    t2=truth(previous.get("tp2_hit")) if not (old_final and not has_proof) else False
-    t3=truth(previous.get("tp3_hit")) if not (old_final and not has_proof) else False
-    sh=truth(previous.get("stop_hit")) if not (old_final and not has_proof) else False
-    outcome="OPEN" if old_final and not has_proof else str(previous.get("outcome","OPEN")).upper()
-    outcome_ts=previous.get("outcome_candle_ts","") if has_proof else ""
-    outcome_time=previous.get("outcome_confirmed_at","") if has_proof else ""
-
-    for c in prefix:
-        h,l=c["h"],c["l"]
-        if info["side"]=="LONG":
-            fav=(h-info["entry"])/info["risk"]; adv=(info["entry"]-l)/info["risk"]
-            stop_hit=l<=info["stop"]; hit1=h>=info["tp1"]; hit2=h>=info["tp2"]; hit3=h>=info["tp3"]
-        else:
-            fav=(info["entry"]-l)/info["risk"]; adv=(h-info["entry"])/info["risk"]
-            stop_hit=h>=info["stop"]; hit1=l<=info["tp1"]; hit2=l<=info["tp2"]; hit3=l<=info["tp3"]
-        mfe=max(mfe,fav,0.0); mae=max(mae,adv,0.0)
-        # Conservative ambiguity rule: stop wins if stop and any target
-        # are inside the same OHLC candle.
-        if stop_hit:
-            sh=True
-            outcome="SL_AFTER_TP2" if (t2 or hit2) else ("SL_AFTER_TP1" if (t1 or hit1) else "SL")
-            outcome_ts=c["t"]; outcome_time=datetime.fromtimestamp(c["t"],timezone.utc).isoformat()
-            break
-        if hit1: t1=True
-        if hit2: t1=True; t2=True
-        if hit3:
-            t1=t2=t3=True; outcome="TP3"
-            outcome_ts=c["t"]; outcome_time=datetime.fromtimestamp(c["t"],timezone.utc).isoformat()
-            break
-
-    if outcome in {"TP3","SL","SL_AFTER_TP1","SL_AFTER_TP2"}:
-        outcome_status="OK"
-        # Outcome is verified on continuous history up to its own candle.
-        data_status="OK"
-    else:
-        outcome_status=""
-        data_status="OK" if gap is None else f"DATA_GAP:{gap}"
-
-    # Expiration is valid only if all candles through the age boundary exist.
-    if outcome=="OPEN" and gap is None and last_closed>=max_age:
-        outcome="EXPIRED"
-        outcome_status="OK"
-        outcome_ts=int(prefix[-1]["t"]) if prefix else ""
-        outcome_time=datetime.fromtimestamp(outcome_ts,timezone.utc).isoformat() if outcome_ts else ""
-
-    result.update(
-        tp1_hit=t1,tp2_hit=t2,tp3_hit=t3,stop_hit=sh,outcome=outcome,
-        mfe_r=round(mfe,5),mae_r=round(mae,5),
-        max_favorable_r=round(mfe,5),max_adverse_r=round(mae,5),
-        realized_r="",candles_checked=checked,evaluated_at=iso(),
-        data_status=data_status,outcome_data_status=outcome_status,
-        outcome_candle_ts=outcome_ts,outcome_confirmed_at=outcome_time
-    )
-    return result
-
-def build_learning(rows):
-    completed=[r for r in rows if r.get("outcome") in {"TP3","SL","SL_AFTER_TP1","SL_AFTER_TP2"} and r.get("outcome_data_status")=="OK"]
-    counts=Counter(r.get("outcome","") for r in rows)
-    sides=defaultdict(Counter); symbols=defaultdict(Counter)
-    for r in completed:
-        sides[r.get("side","UNKNOWN")][r["outcome"]]+=1
-        symbols[r.get("symbol","UNKNOWN")][r["outcome"]]+=1
-    n=len(completed); wins=sum(r["outcome"]=="TP3" for r in completed)
-    return {
-        "version":"V6.1","generated_at":iso(),"mode":"SIGNAL_ONLY",
-        "real_orders_enabled":False,"automatic_parameter_changes":False,
-        "total_records":len(rows),"completed_non_expired":n,
-        "tp3_successes":wins,"tp3_rate_pct":round(100*wins/n,2) if n else None,
-        "outcomes":dict(counts),"verified_final_outcomes_only":True,
-        "realized_profitability_available":False,
-        "warning":"Candle-touch outcomes are not actual fills or net profitability. Fees, slippage, funding and intrabar sequence are unavailable.",
-        "by_symbol":{k:dict(v) for k,v in symbols.items()},
-        "by_side":{k:dict(v) for k,v in sides.items()}
+def truth(value):
+    return str(value).strip().lower() in {
+        "1", "true", "yes", "y"
     }
 
-def main():
-    ensure_dir()
-    if not os.path.exists(SIGNALS_FILE):
-        logging.warning("No signals file: %s",SIGNALS_FILE); return
-    signals=read_csv(SIGNALS_FILE); old_rows=read_csv(RESULTS_FILE)
-    old_map={}
-    for r in old_rows:
-        k=r.get("signal_id")
-        if k: old_map[k]=r
-    out={}; seen=set()
-    for s in signals:
-        sid=s.get("signal_id") or signal_id(s)
-        if sid in seen:
-            logging.error("Duplicate signal ignored: %s",sid); continue
-        seen.add(sid); s["signal_id"]=sid
-        try: out[sid]=evaluate(s,old_map.get(sid))
-        except Exception:
-            logging.exception("Evaluation error: %s",sid)
-            fallback=dict(old_map.get(sid) or s)
-            fallback.update(signal_id=sid,data_status="INTERNAL_ERROR",
-                            history_status="INTERNAL_ERROR",evaluated_at=iso())
-            out[sid]=fallback
-    for k,v in old_map.items():
-        if k not in out: out[k]=v
-    rows=list(out.values())
-    write_csv(RESULTS_FILE,rows)
-    learning=build_learning(rows)
-    tmp=LEARNING_FILE+".tmp"
-    with open(tmp,"w",encoding="utf-8") as f: json.dump(learning,f,ensure_ascii=False,indent=2)
-    os.replace(tmp,LEARNING_FILE)
-    logging.info("V6.1 complete | records=%d | verified_completed=%d | TP3 rate=%s",
-                 learning["total_records"],learning["completed_non_expired"],learning["tp3_rate_pct"])
 
-if __name__=="__main__": main()
+def parse_timestamp(value):
+    if not value:
+        raise ValueError("Missing timestamp")
+
+    dt = datetime.fromisoformat(
+        str(value).strip().replace("Z", "+00:00")
+    )
+
+    if dt.tzinfo is None:
+        raise ValueError("Timestamp must include timezone")
+
+    return int(dt.timestamp())
+
+
+def ensure_data_dir():
+    os.makedirs("data", exist_ok=True)
+
+
+def read_csv(path):
+    if not os.path.exists(path):
+        return []
+
+    with open(
+        path,
+        "r",
+        newline="",
+        encoding="utf-8-sig"
+    ) as file:
+        return list(csv.DictReader(file))
+
+
+def write_csv(path, rows):
+    temp_path = path + ".tmp"
+
+    with open(
+        temp_path,
+        "w",
+        newline="",
+        encoding="utf-8"
+    ) as file:
+
+        writer = csv.DictWriter(
+            file,
+            fieldnames=FIELDS,
+            extrasaction="ignore",
+        )
+
+        writer.writeheader()
+
+        for row in rows:
+            writer.writerow({
+                field: row.get(field, "")
+                for field in FIELDS
+            })
+
+    os.replace(temp_path, path)
+
+
+def signal_identifier(row):
+    raw = "|".join(
+        str(row.get(key, ""))
+        for key in (
+            "created_at",
+            "symbol",
+            "side",
+            "entry",
+            "stop_loss",
+            "sl",
+            "tp1",
+            "tp2",
+            "tp3",
+        )
+    )
+
+    return hashlib.sha256(
+        raw.encode("utf-8")
+    ).hexdigest()[:24]
+
+
+def signal_fingerprint(row):
+    """
+    Stable identity independent of historical signal_id.
+    Used to prevent duplicate records from being counted twice.
+    """
+
+    try:
+        created = parse_timestamp(row.get("created_at"))
+    except Exception:
+        created = str(row.get("created_at", "")).strip()
+
+    values = []
+
+    for key in (
+        "entry",
+        "stop_loss",
+        "sl",
+        "tp1",
+        "tp2",
+        "tp3",
+    ):
+        value = number(row.get(key))
+
+        if value is None:
+            values.append("")
+        else:
+            values.append(format(value, ".12g"))
+
+    return (
+        created,
+        str(row.get("symbol", "")).strip().upper(),
+        str(row.get("side", "")).strip().upper(),
+        tuple(values),
+    )
+
+
+def validate_signal(row):
+    symbol = str(row.get("symbol", "")).strip()
+    side = str(row.get("side", "")).strip().upper()
+
+    entry = number(row.get("entry"))
+    stop = number(
+        row.get("stop_loss") or row.get("sl")
+    )
+    tp1 = number(row.get("tp1"))
+    tp2 = number(row.get("tp2"))
+    tp3 = number(row.get("tp3"))
+
+    if not symbol:
+        raise ValueError("Missing symbol")
+
+    if side not in ("LONG", "SHORT"):
+        raise ValueError("Invalid side")
+
+    if any(
+        value is None or value <= 0
+        for value in (entry, stop, tp1, tp2, tp3)
+    ):
+        raise ValueError("Missing or invalid prices")
+
+    if side == "LONG":
+        if not stop < entry < tp1 < tp2 < tp3:
+            raise ValueError("Invalid LONG price structure")
+
+    else:
+        if not tp3 < tp2 < tp1 < entry < stop:
+            raise ValueError("Invalid SHORT price structure")
+
+    created_ts = parse_timestamp(
+        row.get("created_at")
+    )
+
+    return {
+        "symbol": symbol,
+        "side": side,
+        "entry": entry,
+        "stop": stop,
+        "tp1": tp1,
+        "tp2": tp2,
+        "tp3": tp3,
+        "risk": abs(entry - stop),
+        "created_ts": created_ts,
+    }
+
+
+def parse_candle(item):
+    try:
+        if not isinstance(item, dict):
+            return None
+
+        timestamp = int(item["t"])
+        open_price = float(item["o"])
+        high = float(item["h"])
+        low = float(item["l"])
+        close = float(item["c"])
+
+        if timestamp <= 0:
+            return None
+
+        if min(open_price, high, low, close) <= 0:
+            return None
+
+        if high < low:
+            return None
+
+        if high < max(open_price, close):
+            return None
+
+        if low > min(open_price, close):
+            return None
+
+        return {
+            "t": timestamp,
+            "o": open_price,
+            "h": high,
+            "l": low,
+            "c": close,
+        }
+
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def fetch_candles(symbol, start_ts, end_ts):
+    if start_ts > end_ts:
+        return [], None
+
+    all_candles = []
+    chunk_seconds = CHUNK_HOURS * 3600
+    cursor = start_ts
+
+    while cursor <= end_ts:
+
+        chunk_end = min(
+            cursor + chunk_seconds - TF,
+            end_ts,
+        )
+
+        params = {
+            "contract": symbol,
+            "interval": INTERVAL,
+            "from": cursor,
+            "to": chunk_end,
+        }
+
+        payload = None
+        last_error = None
+
+        for attempt in range(MAX_RETRIES):
+
+            try:
+                response = session.get(
+                    f"{API}/futures/{SETTLE}/candlesticks",
+                    params=params,
+                    timeout=REQUEST_TIMEOUT,
+                )
+
+                if response.status_code == 429:
+                    time.sleep(2 ** attempt)
+                    continue
+
+                response.raise_for_status()
+                payload = response.json()
+                break
+
+            except Exception as exc:
+                last_error = str(exc)
+                time.sleep(1 + attempt)
+
+        if payload is None:
+            return None, (
+                f"API_ERROR at {cursor}: {last_error}"
+            )
+
+        if not isinstance(payload, list):
+            return None, "INVALID_API_RESPONSE"
+
+        for item in payload:
+            candle = parse_candle(item)
+
+            if candle is not None:
+                if start_ts <= candle["t"] <= end_ts:
+                    all_candles.append(candle)
+
+        cursor = chunk_end + TF
+
+    unique = {
+        candle["t"]: candle
+        for candle in all_candles
+    }
+
+    return sorted(
+        unique.values(),
+        key=lambda item: item["t"],
+    ), None
+
+
+def continuous_prefix(candles, start_ts, end_ts):
+    if start_ts > end_ts:
+        return [], None
+
+    by_time = {
+        candle["t"]: candle
+        for candle in candles
+    }
+
+    result = []
+    timestamp = start_ts
+
+    while timestamp <= end_ts:
+
+        candle = by_time.get(timestamp)
+
+        if candle is None:
+            return result, timestamp
+
+        result.append(candle)
+        timestamp += TF
+
+    return result, None
+
+
+def evaluate_one(row, previous=None):
+    previous = previous or {}
+    result = dict(row)
+
+    sid = str(
+        row.get("signal_id") or signal_identifier(row)
+    )
+
+    result["signal_id"] = sid
+    result["evaluation_version"] = VERSION
+
+    try:
+        info = validate_signal(row)
+
+    except Exception as exc:
+        result.update(
+            data_status="INVALID_SIGNAL",
+            history_status="INVALID_SIGNAL",
+            outcome="INVALID",
+            evaluated_at=utc_iso(),
+        )
+
+        logging.error(
+            "Invalid signal %s: %s",
+            sid,
+            exc,
+        )
+
+        return result
+
+    old_outcome = str(
+        previous.get("outcome", "")
+    ).upper()
+
+    old_final = old_outcome in FINAL_STATES
+
+    has_proof = (
+        bool(previous.get("outcome_candle_ts"))
+        and str(
+            previous.get("outcome_data_status", "")
+        ).upper() == "OK"
+    )
+
+    # Keep a result only when its confirmation proof exists.
+    if old_final and has_proof:
+        merged = dict(previous)
+        merged["signal_id"] = sid
+        merged["evaluation_version"] = VERSION
+        return merged
+
+    now_ts = int(time.time())
+
+    last_closed_ts = (
+        now_ts // TF
+    ) * TF - TF
+
+    first_candle_ts = (
+        info["created_ts"] // TF
+    ) * TF + TF
+
+    # Legacy final results without proof are rebuilt from the beginning.
+    if not (old_final and not has_proof):
+
+        previous_cursor = int(
+            number(previous.get("last_checked_ts")) or 0
+        )
+
+        if previous_cursor > 0:
+            first_candle_ts = max(
+                first_candle_ts,
+                previous_cursor + TF,
+            )
+
+    max_age_ts = (
+        info["created_ts"]
+        + MAX_AGE_HOURS * 3600
+    )
+
+    end_ts = min(
+        last_closed_ts,
+        max_age_ts,
+    )
+
+    result.update(
+        entry=info["entry"],
+        stop_loss=info["stop"],
+        tp1=info["tp1"],
+        tp2=info["tp2"],
+        tp3=info["tp3"],
+    )
+
+    if first_candle_ts > end_ts:
+        result.update(
+            data_status="WAITING_FOR_CLOSED_CANDLE",
+            history_status="WAITING",
+            evaluated_at=utc_iso(),
+        )
+        return result
+
+    candles, error = fetch_candles(
+        info["symbol"],
+        first_candle_ts,
+        end_ts,
+    )
+
+    if error:
+        result.update(
+            data_status=error,
+            history_status=error,
+            evaluated_at=utc_iso(),
+        )
+        return result
+
+    prefix, gap = continuous_prefix(
+        candles,
+        first_candle_ts,
+        end_ts,
+    )
+
+    result["history_status"] = (
+        "OK" if gap is None else "DATA_GAP"
+    )
+
+    result["history_gap_ts"] = gap or ""
+
+    previous_cursor = int(
+        number(previous.get("last_checked_ts")) or 0
+    )
+
+    result["last_checked_ts"] = (
+        int(prefix[-1]["t"])
+        if prefix
+        else previous_cursor
+    )
+
+    checked = int(
+        number(previous.get("candles_checked")) or 0
+    )
+
+    if old_final and not has_proof:
+        checked = 0
+
+    checked += len(prefix)
+
+    mfe = number(previous.get("mfe_r"))
+
+    if mfe is None:
+        mfe = number(
+            previous.get("max_favorable_r")
+        )
+
+    mae = number(previous.get("mae_r"))
+
+    if mae is None:
+        mae = number(
+            previous.get("max_adverse_r")
+        )
+
+    if old_final and not has_proof:
+        mfe = 0.0
+        mae = 0.0
+
+    mfe = max(0.0, mfe or 0.0)
+    mae = max(0.0, mae or 0.0)
+
+    if old_final and not has_proof:
+        tp1_hit = False
+        tp2_hit = False
+        tp3_hit = False
+        stop_hit = False
+        outcome = "OPEN"
+    else:
+        tp1_hit = truth(previous.get("tp1_hit"))
+        tp2_hit = truth(previous.get("tp2_hit"))
+        tp3_hit = truth(previous.get("tp3_hit"))
+        stop_hit = truth(previous.get("stop_hit"))
+        outcome = old_outcome or "OPEN"
+
+    outcome_ts = (
+        previous.get("outcome_candle_ts", "")
+        if has_proof else ""
+    )
+
+    outcome_time = (
+        previous.get("outcome_confirmed_at", "")
+        if has_proof else ""
+    )
+
+    for candle in prefix:
+
+        high = candle["h"]
+        low = candle["l"]
+
+        if info["side"] == "LONG":
+
+            favorable = (
+                high - info["entry"]
+            ) / info["risk"]
+
+            adverse = (
+                info["entry"] - low
+            ) / info["risk"]
+
+            stop_touched = low <= info["stop"]
+            hit1 = high >= info["tp1"]
+            hit2 = high >= info["tp2"]
+            hit3 = high >= info["tp3"]
+
+        else:
+
+            favorable = (
+                info["entry"] - low
+            ) / info["risk"]
+
+            adverse = (
+                high - info["entry"]
+            ) / info["risk"]
+
+            stop_touched = high >= info["stop"]
+            hit1 = low <= info["tp1"]
+            hit2 = low <= info["tp2"]
+            hit3 = low <= info["tp3"]
+
+        mfe = max(mfe, favorable, 0.0)
+        mae = max(mae, adverse, 0.0)
+
+        # Conservative rule: SL first if SL and target
+        # are both inside the same OHLC candle.
+        if stop_touched:
+
+            stop_hit = True
+
+            if tp2_hit or hit2:
+                outcome = "SL_AFTER_TP2"
+
+            elif tp1_hit or hit1:
+                outcome = "SL_AFTER_TP1"
+
+            else:
+                outcome = "SL"
+
+            outcome_ts = candle["t"]
+
+            outcome_time = datetime.fromtimestamp(
+                candle["t"],
+                timezone.utc,
+            ).isoformat()
+
+            break
+
+        if hit1:
+            tp1_hit = True
+
+        if hit2:
+            tp1_hit = True
+            tp2_hit = True
+
+        if hit3:
+            tp1_hit = True
+            tp2_hit = True
+            tp3_hit = True
+
+            outcome = "TP3"
+
+            outcome_ts = candle["t"]
+
+            outcome_time = datetime.fromtimestamp(
+                candle["t"],
+                timezone.utc,
+            ).isoformat()
+
+            break
+
+    if outcome in COUNTED_OUTCOMES:
+        outcome_status = "OK"
+        data_status = "OK"
+
+    else:
+        outcome_status = ""
+        data_status = (
+            "OK" if gap is None
+            else f"DATA_GAP:{gap}"
+        )
+
+    # Expiration is valid only when history is continuous
+    # through the full evaluation age boundary.
+    if (
+        outcome == "OPEN"
+        and gap is None
+        and last_closed_ts >= max_age_ts
+    ):
+
+        outcome = "EXPIRED"
+        outcome_status = "OK"
+
+        outcome_ts = (
+            int(prefix[-1]["t"])
+            if prefix else ""
+        )
+
+        outcome_time = (
+            datetime.fromtimestamp(
+                outcome_ts,
+                timezone.utc,
+            ).isoformat()
+            if outcome_ts else ""
+        )
+
+    result.update(
+        tp1_hit=tp1_hit,
+        tp2_hit=tp2_hit,
+        tp3_hit=tp3_hit,
+        stop_hit=stop_hit,
+        outcome=outcome,
+        mfe_r=round(mfe, 5),
+        mae_r=round(mae, 5),
+        max_favorable_r=round(mfe, 5),
+        max_adverse_r=round(mae, 5),
+        realized_r="",
+        candles_checked=checked,
+        evaluated_at=utc_iso(),
+        data_status=data_status,
+        outcome_data_status=outcome_status,
+        outcome_candle_ts=outcome_ts,
+        outcome_confirmed_at=outcome_time,
+        evaluation_version=VERSION,
+    )
+
+    return result
+
+
+def build_learning(rows):
+
+    completed = [
+        row for row in rows
+        if row.get("outcome") in COUNTED_OUTCOMES
+        and row.get("outcome_data_status") == "OK"
+    ]
+
+    counts = Counter(
+        row.get("outcome", "")
+        for row in rows
+    )
+
+    sides = defaultdict(Counter)
+    symbols = defaultdict(Counter)
+
+    for row in completed:
+        sides[row.get("side", "UNKNOWN")][
+            row["outcome"]
+        ] += 1
+
+        symbols[row.get("symbol", "UNKNOWN")][
+            row["outcome"]
+        ] += 1
+
+    total = len(completed)
+
+    tp3_count = sum(
+        row["outcome"] == "TP3"
+        for row in completed
+    )
+
+    return {
+        "version": VERSION,
+        "generated_at": utc_iso(),
+        "mode": "SIGNAL_ONLY",
+        "real_orders_enabled": False,
+        "automatic_parameter_changes": False,
+        "total_records": len(rows),
+        "verified_completed": total,
+        "tp3_successes": tp3_count,
+        "tp3_rate_pct": (
+            round(100 * tp3_count / total, 2)
+            if total else None
+        ),
+        "outcomes": dict(counts),
+        "verified_final_outcomes_only": True,
+        "realized_profitability_available": False,
+        "warning": (
+            "Candle-touch outcomes are not actual fills or net "
+            "profitability. Fees, slippage, funding and intrabar "
+            "sequence are unavailable."
+        ),
+        "by_symbol": {
+            key: dict(value)
+            for key, value in symbols.items()
+        },
+        "by_side": {
+            key: dict(value)
+            for key, value in sides.items()
+        },
+    }
+
+
+def main():
+
+    ensure_data_dir()
+
+    signals = read_csv(SIGNALS_FILE)
+    old_rows = read_csv(RESULTS_FILE)
+
+    if not signals and not old_rows:
+        logging.warning("No signals or historical results found.")
+        return
+
+    old_by_id = {}
+    old_by_fingerprint = {}
+
+    for old in old_rows:
+
+        sid = str(
+            old.get("signal_id", "")
+        ).strip()
+
+        if sid:
+            old_by_id[sid] = old
+
+        fingerprint = signal_fingerprint(old)
+
+        # Prefer an old row with explicit confirmation proof.
+        existing = old_by_fingerprint.get(fingerprint)
+
+        if existing is None:
+            old_by_fingerprint[fingerprint] = old
+
+        else:
+            existing_proof = (
+                existing.get("outcome_data_status") == "OK"
+                and bool(existing.get("outcome_candle_ts"))
+            )
+
+            new_proof = (
+                old.get("outcome_data_status") == "OK"
+                and bool(old.get("outcome_candle_ts"))
+            )
+
+            if new_proof and not existing_proof:
+                old_by_fingerprint[fingerprint] = old
+
+    output = {}
+    processed_fingerprints = set()
+    processed_ids = set()
+
+    # First process current signals, matching old records by ID
+    # or by their actual signal parameters.
+    for signal in signals:
+
+        sid = str(
+            signal.get("signal_id")
+            or signal_identifier(signal)
+        )
+
+        fingerprint = signal_fingerprint(signal)
+
+        if fingerprint in processed_fingerprints:
+            logging.warning(
+                "Duplicate current signal ignored: %s",
+                sid,
+            )
+            continue
+
+        processed_fingerprints.add(fingerprint)
+        processed_ids.add(sid)
+
+        signal["signal_id"] = sid
+
+        previous = old_by_id.get(sid)
+
+        if previous is None:
+            previous = old_by_fingerprint.get(fingerprint)
+
+        try:
+            output[sid] = evaluate_one(
+                signal,
+                previous,
+            )
+
+        except Exception:
+            logging.exception(
+                "Evaluation error for current signal %s",
+                sid,
+            )
+
+            fallback = dict(previous or signal)
+
+            fallback.update(
+                signal_id=sid,
+                data_status="INTERNAL_ERROR",
+                history_status="INTERNAL_ERROR",
+                evaluated_at=utc_iso(),
+                evaluation_version=VERSION,
+            )
+
+            output[sid] = fallback
+
+    # Critical V6.2 repair:
+    # Old records not present in signals.csv are also re-evaluated.
+    # They are no longer copied forward with empty confirmation data.
+    for old in old_rows:
+
+        old_id = str(
+            old.get("signal_id", "")
+        ).strip()
+
+        if not old_id or old_id in processed_ids:
+            continue
+
+        fingerprint = signal_fingerprint(old)
+
+        if fingerprint in processed_fingerprints:
+            logging.info(
+                "Legacy duplicate skipped: %s",
+                old_id,
+            )
+            continue
+
+        processed_fingerprints.add(fingerprint)
+        processed_ids.add(old_id)
+
+        try:
+            output[old_id] = evaluate_one(
+                old,
+                old,
+            )
+
+        except Exception:
+            logging.exception(
+                "Legacy re-evaluation error: %s",
+                old_id,
+            )
+
+            fallback = dict(old)
+
+            fallback.update(
+                data_status="INTERNAL_ERROR",
+                history_status="INTERNAL_ERROR",
+                evaluated_at=utc_iso(),
+                evaluation_version=VERSION,
+            )
+
+            output[old_id] = fallback
+
+    rows = list(output.values())
+
+    write_csv(
+        RESULTS_FILE,
+        rows,
+    )
+
+    learning = build_learning(rows)
+
+    temp_learning = LEARNING_FILE + ".tmp"
+
+    with open(
+        temp_learning,
+        "w",
+        encoding="utf-8",
+    ) as file:
+
+        json.dump(
+            learning,
+            file,
+            ensure_ascii=False,
+            indent=2,
+        )
+
+    os.replace(
+        temp_learning,
+        LEARNING_FILE,
+    )
+
+    verified = sum(
+        row.get("outcome") in COUNTED_OUTCOMES
+        and row.get("outcome_data_status") == "OK"
+        for row in rows
+    )
+
+    unverified_final = sum(
+        row.get("outcome") in COUNTED_OUTCOMES
+        and row.get("outcome_data_status") != "OK"
+        for row in rows
+    )
+
+    open_count = sum(
+        row.get("outcome") == "OPEN"
+        for row in rows
+    )
+
+    logging.info("====================================")
+    logging.info("MUFFI QUANT %s COMPLETE", VERSION)
+    logging.info("Unique records: %d", len(rows))
+    logging.info("Verified outcomes: %d", verified)
+    logging.info("Unverified final outcomes: %d", unverified_final)
+    logging.info("Open outcomes: %d", open_count)
+    logging.info("TP3 rate: %s", learning["tp3_rate_pct"])
+    logging.info("Real orders: DISABLED")
+    logging.info("Automatic parameter changes: DISABLED")
+    logging.info("====================================")
+
+
+if __name__ == "__main__":
+    main()
