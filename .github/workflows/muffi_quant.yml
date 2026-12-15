@@ -47,13 +47,13 @@ jobs:
         run: python evaluate.py
 
       - name: Advanced analysis
-        run: python analyze.py
+        run: python .github/workflows/analyze.py
 
       - name: Exit model analysis
         run: python exit_model.py
 
       - name: V6 chronological validation
-        run: python validate_v60.py
+        run: python .github/workflows/validate_v60.py
 
       - name: Commit data and reports
         run: |
