@@ -3,762 +3,692 @@
 # -*- coding: utf-8 -*-
 
 """
-MUFFI QUANT V5.4 - ADAPTIVE LEARNING ANALYZER
+MUFFI QUANT V5.5
+ADVANCED OUTCOME ANALYSIS & ADVISORY LEARNING
 
-Signal-only research system.
-No exchange orders.
-No automatic scanner parameter changes.
+Gate.io USDT Futures
+Signal only - NO REAL ORDERS
 
-Input:
-    data/signals.csv
-    data/evaluation_results.csv
-
-Output:
-    data/advanced_analysis.json
-    data/adaptive_profile.json
+Features:
+- Separates TP touches from final outcomes
+- Separates SL, SL_AFTER_TP1 and SL_AFTER_TP2
+- Performance by side, score, volume and signal class
+- Bayesian-smoothed adaptive context analysis
+- MFE / MAE analysis
+- Preserves advisory-only learning
+- No automatic scanner parameter changes
 """
 
+import os
 import csv
 import json
 import math
-import os
-from collections import defaultdict
 from datetime import datetime, timezone
+from collections import Counter, defaultdict
 
 
-VERSION = "V5.4"
+# =====================================================
+# CONFIG
+# =====================================================
 
-DATA_DIR = "data"
-SIGNALS_FILE = os.path.join(DATA_DIR, "signals.csv")
-RESULTS_FILE = os.path.join(DATA_DIR, "evaluation_results.csv")
-ANALYSIS_FILE = os.path.join(DATA_DIR, "advanced_analysis.json")
-PROFILE_FILE = os.path.join(DATA_DIR, "adaptive_profile.json")
+SIGNALS_FILE = "data/signals.csv"
+RESULTS_FILE = "data/evaluation_results.csv"
+
+ANALYSIS_FILE = "data/advanced_analysis.json"
+PROFILE_FILE = "data/adaptive_profile.json"
+
+VERSION = "V5.5"
 
 MIN_CONTEXT_SAMPLES = 8
-PRIOR_STRENGTH = 8
-MAX_SCORE_ADJUSTMENT = 8
+MIN_GLOBAL_SAMPLES = 30
 
+# Bayesian prior: conservative neutral baseline
+PRIOR_ALPHA = 2.0
+PRIOR_BETA = 3.0
+
+# No automatic changes
+AUTO_CHANGES = False
+
+
+# =====================================================
+# HELPERS
+# =====================================================
 
 def now_utc():
     return datetime.now(timezone.utc).isoformat()
 
 
-def read_csv(path):
-    if not os.path.exists(path):
-        print(f"[WARN] Missing file: {path}")
-        return []
-
-    try:
-        with open(path, "r", newline="", encoding="utf-8-sig") as file:
-            return list(csv.DictReader(file))
-    except Exception as exc:
-        print(f"[ERROR] Cannot read {path}: {exc}")
-        return []
-
-
-def write_json(path, data):
-    temporary = path + ".tmp"
-
-    with open(temporary, "w", encoding="utf-8") as file:
-        json.dump(data, file, ensure_ascii=False, indent=2)
-
-    os.replace(temporary, path)
-
-
-def number(value):
+def number(value, default=None):
     try:
         if value is None or str(value).strip() == "":
-            return None
+            return default
 
         result = float(value)
 
         if not math.isfinite(result):
-            return None
+            return default
 
         return result
 
     except (ValueError, TypeError):
-        return None
+        return default
+
+
+def read_csv(path):
+    if not os.path.exists(path):
+        return []
+
+    with open(path, "r", encoding="utf-8-sig",
+              newline="") as file:
+        return list(csv.DictReader(file))
+
+
+def save_json(path, data):
+    temp = path + ".tmp"
+
+    with open(temp, "w", encoding="utf-8") as file:
+        json.dump(
+            data,
+            file,
+            indent=2,
+            ensure_ascii=False
+        )
+
+    os.replace(temp, path)
 
 
 def truth(value):
-    return str(value).strip().lower() in {
-        "1", "true", "yes", "y", "hit"
-    }
+    return str(value).strip().lower() in (
+        "true", "1", "yes"
+    )
 
 
-def first_number(row, names):
-    for name in names:
-        value = number(row.get(name))
-
-        if value is not None:
-            return value
-
-    return None
-
-
-def get_outcome(row):
-    outcome = str(row.get("outcome", "")).strip().upper()
-
-    if outcome in {"SL", "STOP", "STOP_LOSS", "LOSS"}:
-        return "SL"
-
-    if outcome in {"TP3", "TAKE_PROFIT_3"}:
-        return "TP3"
-
-    if outcome in {"TP2", "TAKE_PROFIT_2"}:
-        return "TP2"
-
-    if outcome in {"TP1", "TAKE_PROFIT_1", "WIN"}:
-        return "TP1"
-
-    if outcome in {"OPEN", "PENDING", "ACTIVE"}:
-        return "OPEN"
-
-    if truth(row.get("stop_hit")):
-        return "SL"
-
-    if truth(row.get("tp3_hit")):
-        return "TP3"
-
-    if truth(row.get("tp2_hit")):
-        return "TP2"
-
-    if truth(row.get("tp1_hit")):
-        return "TP1"
-
-    return "OPEN"
-
-
-def score_bucket(value):
+def band_score(value):
     score = number(value)
 
     if score is None:
         return "UNKNOWN"
-
     if score < 60:
-        return "UNDER_60"
-
+        return "BELOW_60"
     if score < 70:
         return "60_69"
-
     if score < 80:
         return "70_79"
-
     if score < 90:
         return "80_89"
 
     return "90_PLUS"
 
 
-def volume_bucket(value):
-    value = str(value or "").strip().upper()
-
-    if value in {"VERY_HIGH", "VERY HIGH"}:
-        return "VERY_HIGH"
-
-    if value == "HIGH":
-        return "HIGH"
-
-    if value == "LOW":
-        return "LOW"
-
-    if value == "NORMAL":
-        return "NORMAL"
-
+def band_volume(value):
     ratio = number(value)
 
     if ratio is None:
         return "UNKNOWN"
-
-    if ratio >= 2.5:
-        return "VERY_HIGH"
-
-    if ratio >= 1.5:
-        return "HIGH"
-
     if ratio < 0.8:
         return "LOW"
+    if ratio < 1.2:
+        return "NORMAL"
+    if ratio < 1.8:
+        return "HIGH"
 
-    return "NORMAL"
-
-
-def get_volume(row):
-    label = (
-        row.get("volume_class")
-        or row.get("volume_category")
-    )
-
-    if label:
-        return volume_bucket(label)
-
-    ratio = number(row.get("volume_ratio"))
-
-    return volume_bucket(ratio)
+    return "VERY_HIGH"
 
 
-def get_r(row):
-    return first_number(
-        row,
-        [
-            "realized_r",
-            "realised_r",
-            "profit_r",
-            "result_r"
-        ]
-    )
+def safe_rate(wins, total):
+    if total <= 0:
+        return None
+
+    return round(wins / total * 100, 2)
 
 
-def get_mfe(row):
-    return first_number(
-        row,
-        [
-            "max_favorable_r",
-            "mfe_r",
-            "mfe",
-            "mfe_pct",
-            "max_favorable_excursion"
-        ]
-    )
+def mean(values):
+    valid = [
+        x for x in values
+        if x is not None
+    ]
+
+    if not valid:
+        return None
+
+    return round(sum(valid) / len(valid), 4)
 
 
-def get_mae(row):
-    return first_number(
-        row,
-        [
-            "max_adverse_r",
-            "mae_r",
-            "mae",
-            "mae_pct",
-            "max_adverse_excursion"
-        ]
-    )
+def get_outcome(row):
+    return str(
+        row.get("outcome", "UNKNOWN")
+    ).strip().upper()
+
+
+def is_resolved(row):
+    return get_outcome(row) in {
+        "TP3",
+        "SL",
+        "SL_AFTER_TP1",
+        "SL_AFTER_TP2",
+        "EXPIRED"
+    }
+
+
+def is_terminal_win(row):
+    # TP3 is the only full-target terminal success.
+    # TP1 / TP2 touches are reported separately.
+    return get_outcome(row) == "TP3"
 
 
 def summarize(rows):
+
+    total = len(rows)
+
     resolved = [
         row for row in rows
-        if row["outcome"] != "OPEN"
+        if is_resolved(row)
     ]
 
-    wins = [
-        row for row in resolved
-        if row["outcome"] in {"TP1", "TP2", "TP3"}
+    wins = sum(
+        is_terminal_win(row)
+        for row in resolved
+    )
+
+    outcomes = Counter(
+        get_outcome(row)
+        for row in rows
+    )
+
+    tp1 = sum(
+        truth(row.get("tp1_hit"))
+        for row in rows
+    )
+
+    tp2 = sum(
+        truth(row.get("tp2_hit"))
+        for row in rows
+    )
+
+    tp3 = sum(
+        truth(row.get("tp3_hit"))
+        for row in rows
+    )
+
+    sl_before_tp1 = sum(
+        get_outcome(row) == "SL"
+        for row in resolved
+    )
+
+    sl_after_tp1 = sum(
+        get_outcome(row) == "SL_AFTER_TP1"
+        for row in resolved
+    )
+
+    sl_after_tp2 = sum(
+        get_outcome(row) == "SL_AFTER_TP2"
+        for row in resolved
+    )
+
+    expired = sum(
+        get_outcome(row) == "EXPIRED"
+        for row in resolved
+    )
+
+    mfe = [
+        number(row.get("max_favorable_r"))
+        for row in rows
     ]
 
-    losses = [
-        row for row in resolved
-        if row["outcome"] == "SL"
+    mae = [
+        number(row.get("max_adverse_r"))
+        for row in rows
     ]
 
-    result = {
-        "total": len(rows),
-        "resolved": len(resolved),
-        "open": len(rows) - len(resolved),
-        "wins": len(wins),
-        "losses": len(losses),
-        "win_rate": None,
-        "tp1_count": sum(row["tp1_hit"] for row in rows),
-        "tp2_count": sum(row["tp2_hit"] for row in rows),
-        "tp3_count": sum(row["tp3_hit"] for row in rows)
+    realized = [
+        number(row.get("realized_r"))
+        for row in rows
+    ]
+
+    realized = [
+        x for x in realized
+        if x is not None
+    ]
+
+    return {
+        "total_signals": total,
+        "resolved_signals": len(resolved),
+        "open_signals": total - len(resolved),
+
+        "wins_tp3": wins,
+        "losses_or_non_tp3": len(resolved) - wins,
+
+        "tp3_terminal_win_rate_pct": safe_rate(
+            wins, len(resolved)
+        ),
+
+        "tp1_touches": tp1,
+        "tp2_touches": tp2,
+        "tp3_touches": tp3,
+
+        "tp1_touch_rate_pct": safe_rate(tp1, total),
+        "tp2_touch_rate_pct": safe_rate(tp2, total),
+        "tp3_touch_rate_pct": safe_rate(tp3, total),
+
+        "sl_before_tp1": sl_before_tp1,
+        "sl_after_tp1": sl_after_tp1,
+        "sl_after_tp2": sl_after_tp2,
+        "expired": expired,
+
+        "outcomes": dict(outcomes),
+
+        "average_mfe_r": mean(mfe),
+        "average_mae_r": mean(mae),
+
+        "realized_r_samples": len(realized),
+        "average_realized_r": mean(realized),
+
+        "realized_r_note": (
+            "Only existing non-empty realized_r values are used. "
+            "No hypothetical PnL is invented."
+        )
     }
 
-    if resolved:
-        result["win_rate"] = round(
-            len(wins) / len(resolved) * 100, 2
-        )
 
-    result["tp1_rate"] = (
-        round(result["tp1_count"] / len(rows) * 100, 2)
-        if rows else None
-    )
+# =====================================================
+# GROUP ANALYSIS
+# =====================================================
 
-    result["tp2_rate"] = (
-        round(result["tp2_count"] / len(rows) * 100, 2)
-        if rows else None
-    )
+def group_analysis(rows, key_function):
 
-    result["tp3_rate"] = (
-        round(result["tp3_count"] / len(rows) * 100, 2)
-        if rows else None
-    )
-
-    r_values = [
-        row["realized_r"]
-        for row in resolved
-        if row["realized_r"] is not None
-    ]
-
-    result["r_samples"] = len(r_values)
-
-    if r_values:
-        result["average_realized_r"] = round(
-            sum(r_values) / len(r_values), 4
-        )
-
-        result["total_realized_r"] = round(
-            sum(r_values), 4
-        )
-
-        positive = [value for value in r_values if value > 0]
-        negative = [value for value in r_values if value < 0]
-
-        gross_profit = sum(positive)
-        gross_loss = abs(sum(negative))
-
-        result["profit_factor"] = (
-            round(gross_profit / gross_loss, 4)
-            if gross_loss > 0 else None
-        )
-
-        result["average_win_r"] = (
-            round(sum(positive) / len(positive), 4)
-            if positive else None
-        )
-
-        result["average_loss_r"] = (
-            round(sum(negative) / len(negative), 4)
-            if negative else None
-        )
-
-    else:
-        result["average_realized_r"] = None
-        result["total_realized_r"] = None
-        result["profit_factor"] = None
-        result["average_win_r"] = None
-        result["average_loss_r"] = None
-
-    mfe_values = [
-        row["mfe"]
-        for row in rows
-        if row["mfe"] is not None
-    ]
-
-    mae_values = [
-        row["mae"]
-        for row in rows
-        if row["mae"] is not None
-    ]
-
-    result["mfe_samples"] = len(mfe_values)
-    result["mae_samples"] = len(mae_values)
-
-    result["average_mfe_r"] = (
-        round(sum(mfe_values) / len(mfe_values), 4)
-        if mfe_values else None
-    )
-
-    result["average_mae_r"] = (
-        round(sum(mae_values) / len(mae_values), 4)
-        if mae_values else None
-    )
-
-    return result
-
-
-def group_stats(rows, key_function):
     groups = defaultdict(list)
 
     for row in rows:
-        key = str(key_function(row))
-        groups[key].append(row)
+        groups[str(key_function(row))].append(row)
 
     output = {}
 
-    for key, group in sorted(groups.items()):
-        output[key] = summarize(group)
+    for key, items in groups.items():
+        output[key] = summarize(items)
 
     return output
 
 
-def prepare_rows(results):
-    prepared = []
+# =====================================================
+# ADAPTIVE CONTEXT ENGINE
+# =====================================================
 
-    for row in results:
-        side = str(
-            row.get("side", "UNKNOWN")
-        ).strip().upper()
+def bayesian_rate(wins, losses):
 
-        if side not in {"LONG", "SHORT"}:
-            side = "UNKNOWN"
+    alpha = PRIOR_ALPHA + wins
+    beta = PRIOR_BETA + losses
 
-        outcome = get_outcome(row)
-
-        signal_class = (
-            row.get("signal_class")
-            or row.get("class")
-            or "UNKNOWN"
-        )
-
-        prepared.append({
-            "symbol": str(
-                row.get("symbol", "UNKNOWN")
-            ).strip().upper(),
-
-            "side": side,
-
-            "score": number(row.get("score")),
-
-            "score_bucket": score_bucket(
-                row.get("score")
-            ),
-
-            "volume": get_volume(row),
-
-            "funding_rate": number(
-                row.get("funding_rate")
-            ),
-
-            "open_interest_usd": number(
-                row.get("open_interest_usd")
-            ),
-
-            "outcome": outcome,
-
-            "tp1_hit": truth(row.get("tp1_hit")),
-            "tp2_hit": truth(row.get("tp2_hit")),
-            "tp3_hit": truth(row.get("tp3_hit")),
-            "stop_hit": truth(row.get("stop_hit")),
-
-            "realized_r": get_r(row),
-            "mfe": get_mfe(row),
-            "mae": get_mae(row),
-
-            "signal_class": str(
-                signal_class
-            ).strip().upper()
-        })
-
-    return prepared
+    return alpha / (alpha + beta)
 
 
-def adaptive_profile(rows):
+def context_learning(rows):
+
     resolved = [
         row for row in rows
-        if row["outcome"] != "OPEN"
+        if is_resolved(row)
     ]
 
-    global_stats = summarize(resolved)
-
-    global_rate = (
-        global_stats["wins"] / global_stats["resolved"]
-        if global_stats["resolved"] else 0.5
-    )
-
-    contexts = defaultdict(list)
+    groups = defaultdict(list)
 
     for row in resolved:
-        contexts[
-            f"SIDE:{row['side']}"
-        ].append(row)
 
-        contexts[
-            f"SIDE_SCORE:{row['side']}:{row['score_bucket']}"
-        ].append(row)
+        side = str(
+            row.get("side", "UNKNOWN")
+        ).upper()
 
-        contexts[
-            f"SIDE_SCORE_VOLUME:{row['side']}:{row['score_bucket']}:{row['volume']}"
-        ].append(row)
+        score = band_score(
+            row.get("score")
+        )
 
-    profile = {
-        "version": VERSION,
-        "generated_at": now_utc(),
+        volume = band_volume(
+            row.get("volume_ratio")
+        )
 
-        "method": "Bayesian-smoothed historical win-rate adjustment",
+        key = f"{side}|{score}|{volume}"
 
-        "minimum_context_samples": MIN_CONTEXT_SAMPLES,
-        "prior_strength": PRIOR_STRENGTH,
+        groups[key].append(row)
 
-        "global_resolved_samples": global_stats["resolved"],
+    total_wins = sum(
+        is_terminal_win(row)
+        for row in resolved
+    )
 
-        "global_win_rate": round(
+    total_losses = len(resolved) - total_wins
+
+    global_rate = bayesian_rate(
+        total_wins,
+        total_losses
+    )
+
+    rules = []
+
+    for key, items in groups.items():
+
+        wins = sum(
+            is_terminal_win(row)
+            for row in items
+        )
+
+        losses = len(items) - wins
+        samples = len(items)
+
+        smoothed = bayesian_rate(
+            wins,
+            losses
+        )
+
+        adjustment = (
+            smoothed - global_rate
+        ) * 100
+
+        if samples < MIN_CONTEXT_SAMPLES:
+            status = "INSUFFICIENT_DATA"
+
+        elif adjustment >= 8:
+            status = "POSITIVE_CONTEXT"
+
+        elif adjustment <= -8:
+            status = "WEAK_CONTEXT"
+
+        else:
+            status = "NEUTRAL_CONTEXT"
+
+        rules.append({
+            "context": key,
+            "samples": samples,
+            "tp3_wins": wins,
+            "non_tp3_results": losses,
+
+            "raw_tp3_rate_pct": safe_rate(
+                wins, samples
+            ),
+
+            "bayesian_tp3_rate_pct": round(
+                smoothed * 100, 2
+            ),
+
+            "global_bayesian_rate_pct": round(
+                global_rate * 100, 2
+            ),
+
+            "difference_from_global_pct": round(
+                adjustment, 2
+            ),
+
+            "status": status,
+
+            "action": "ADVISORY_ONLY"
+        })
+
+    rules.sort(
+        key=lambda item: (
+            item["samples"],
+            item["difference_from_global_pct"]
+        ),
+        reverse=True
+    )
+
+    return {
+        "global_win_rate_pct": round(
             global_rate * 100, 2
         ),
 
-        "contexts": {},
-        "rules": [],
+        "global_resolved_samples": len(resolved),
 
-        "limitations": [
-            "Historical outcomes do not guarantee future performance.",
-            "Small samples are not used to create score adjustments.",
-            "Score adjustment is advisory until separately validated.",
-            "Win rate is not the same as net account profitability.",
-            "No automatic scanner parameter changes are performed."
-        ]
+        "rules": rules
     }
 
-    for key, group in sorted(contexts.items()):
-        stats = summarize(group)
 
-        sample_count = stats["resolved"]
+# =====================================================
+# DATA QUALITY
+# =====================================================
 
-        context_rate = (
-            stats["wins"] / sample_count
-            if sample_count else global_rate
+def data_quality(rows):
+
+    required = [
+        "signal_id",
+        "symbol",
+        "side",
+        "entry",
+        "stop_loss",
+        "tp1",
+        "tp2",
+        "tp3",
+        "outcome"
+    ]
+
+    missing = Counter()
+
+    for row in rows:
+        for field in required:
+            if str(row.get(field, "")).strip() == "":
+                missing[field] += 1
+
+    duplicate_ids = 0
+    seen = set()
+
+    for row in rows:
+        sid = row.get("signal_id", "")
+
+        if sid and sid in seen:
+            duplicate_ids += 1
+
+        if sid:
+            seen.add(sid)
+
+    return {
+        "rows": len(rows),
+        "missing_required_fields": dict(missing),
+        "duplicate_signal_ids": duplicate_ids,
+        "mfe_samples": sum(
+            number(row.get("max_favorable_r")) is not None
+            for row in rows
+        ),
+        "mae_samples": sum(
+            number(row.get("max_adverse_r")) is not None
+            for row in rows
+        ),
+        "realized_r_samples": sum(
+            number(row.get("realized_r")) is not None
+            for row in rows
         )
-
-        smoothed_rate = (
-            (
-                stats["wins"]
-                + PRIOR_STRENGTH * global_rate
-            )
-            / (
-                sample_count + PRIOR_STRENGTH
-            )
-        ) if sample_count else global_rate
-
-        raw_adjustment = (
-            smoothed_rate - global_rate
-        ) * 20
-
-        adjustment = max(
-            -MAX_SCORE_ADJUSTMENT,
-            min(MAX_SCORE_ADJUSTMENT, raw_adjustment)
-        )
-
-        usable = sample_count >= MIN_CONTEXT_SAMPLES
-
-        item = {
-            "samples": sample_count,
-            "wins": stats["wins"],
-            "losses": stats["losses"],
-
-            "observed_win_rate": round(
-                context_rate * 100, 2
-            ),
-
-            "smoothed_win_rate": round(
-                smoothed_rate * 100, 2
-            ),
-
-            "score_adjustment": (
-                round(adjustment, 2)
-                if usable else 0
-            ),
-
-            "usable_for_future_scoring": usable
-        }
-
-        profile["contexts"][key] = item
-
-        if usable:
-            if smoothed_rate > global_rate + 0.05:
-                direction = "POSITIVE"
-
-            elif smoothed_rate < global_rate - 0.05:
-                direction = "NEGATIVE"
-
-            else:
-                direction = "NEUTRAL"
-
-            profile["rules"].append({
-                "context": key,
-                "direction": direction,
-                "score_adjustment": item["score_adjustment"],
-                "samples": sample_count,
-                "smoothed_win_rate": item["smoothed_win_rate"]
-            })
-
-    return profile
+    }
 
 
-def build_insights(profile):
-    insights = []
-
-    for key, item in profile["contexts"].items():
-        if not item["usable_for_future_scoring"]:
-            continue
-
-        if item["score_adjustment"] >= 2:
-            insights.append({
-                "type": "POSITIVE",
-                "context": key,
-
-                "message": (
-                    f"{key} has a stronger smoothed historical "
-                    f"win rate ({item['smoothed_win_rate']}%) "
-                    f"across {item['samples']} resolved signals."
-                )
-            })
-
-        elif item["score_adjustment"] <= -2:
-            insights.append({
-                "type": "WARNING",
-                "context": key,
-
-                "message": (
-                    f"{key} has a weaker smoothed historical "
-                    f"win rate ({item['smoothed_win_rate']}%) "
-                    f"across {item['samples']} resolved signals."
-                )
-            })
-
-    if not insights:
-        insights.append({
-            "type": "INFO",
-
-            "message": (
-                "Not enough resolved samples in any context "
-                "to create reliable adaptive scoring rules yet."
-            )
-        })
-
-    return insights
-
+# =====================================================
+# MAIN
+# =====================================================
 
 def main():
-    os.makedirs(DATA_DIR, exist_ok=True)
 
-    print("=" * 50)
-    print(f"MUFFI QUANT {VERSION}")
-    print("ADAPTIVE LEARNING ANALYZER")
-    print("=" * 50)
+    os.makedirs("data", exist_ok=True)
 
     signals = read_csv(SIGNALS_FILE)
-    results = read_csv(RESULTS_FILE)
+    rows = read_csv(RESULTS_FILE)
 
-    rows = prepare_rows(results)
+    # Ignore duplicate result IDs.
+    unique = {}
+
+    for row in rows:
+        sid = str(row.get("signal_id", "")).strip()
+
+        if sid:
+            unique[sid] = row
+
+    rows = list(unique.values())
 
     overall = summarize(rows)
 
-    profile = adaptive_profile(rows)
+    resolved = [
+        row for row in rows
+        if is_resolved(row)
+    ]
 
-    insights = build_insights(profile)
+    by_side = group_analysis(
+        rows,
+        lambda r: r.get("side", "UNKNOWN").upper()
+    )
+
+    by_symbol = group_analysis(
+        rows,
+        lambda r: r.get("symbol", "UNKNOWN")
+    )
+
+    by_score = group_analysis(
+        rows,
+        lambda r: band_score(r.get("score"))
+    )
+
+    by_volume = group_analysis(
+        rows,
+        lambda r: band_volume(r.get("volume_ratio"))
+    )
+
+    by_class = group_analysis(
+        rows,
+        lambda r: (
+            str(r.get("signal_class", "")).strip()
+            or "UNKNOWN"
+        )
+    )
+
+    by_side_score = group_analysis(
+        rows,
+        lambda r: (
+            str(r.get("side", "UNKNOWN")).upper()
+            + "|"
+            + band_score(r.get("score"))
+        )
+    )
+
+    learning = context_learning(rows)
+
+    total_resolved = len(resolved)
+
+    if total_resolved < MIN_GLOBAL_SAMPLES:
+        learning_status = "COLLECTING_DATA"
+    else:
+        learning_status = "ADVISORY_ANALYSIS_READY"
 
     analysis = {
         "version": VERSION,
         "generated_at": now_utc(),
 
-        "summary": {
-            "total_signals": len(signals),
-            "total_evaluated": len(results),
-            "analysis_rows": len(rows),
+        "summary": overall,
 
-            "resolved_signals": overall["resolved"],
+        "by_side": by_side,
+        "by_symbol": by_symbol,
+        "by_score": by_score,
+        "by_volume": by_volume,
+        "by_signal_class": by_class,
+        "by_side_and_score": by_side_score,
 
-            "outcomes": {
-                "SL": overall["losses"],
-                "TP1": overall["tp1_count"],
-                "TP2": overall["tp2_count"],
-                "TP3": overall["tp3_count"],
-                "OPEN": overall["open"]
-            },
-
-            "wins": overall["wins"],
-            "losses": overall["losses"],
-            "open_signals": overall["open"],
-
-            "win_rate_pct": overall["win_rate"],
-
-            "tp1_rate_pct": overall["tp1_rate"],
-            "tp2_rate_pct": overall["tp2_rate"],
-            "tp3_rate_pct": overall["tp3_rate"],
-
-            "average_realized_r": overall["average_realized_r"],
-            "total_realized_r": overall["total_realized_r"],
-            "profit_factor": overall["profit_factor"],
-
-            "average_win_r": overall["average_win_r"],
-            "average_loss_r": overall["average_loss_r"],
-
-            "r_samples": overall["r_samples"],
-
-            "mfe_samples": overall["mfe_samples"],
-            "mae_samples": overall["mae_samples"],
-
-            "average_mfe_r": overall["average_mfe_r"],
-            "average_mae_r": overall["average_mae_r"]
+        "learning": {
+            "status": learning_status,
+            "global_bayesian_tp3_rate_pct":
+                learning["global_win_rate_pct"],
+            "context_rules": learning["rules"],
+            "minimum_context_samples":
+                MIN_CONTEXT_SAMPLES,
+            "automatic_parameter_changes": False
         },
 
-        "by_side": group_stats(
-            rows,
-            lambda row: row["side"]
-        ),
+        "data_quality": data_quality(rows),
 
-        "by_symbol": group_stats(
-            rows,
-            lambda row: row["symbol"]
-        ),
-
-        "by_score": group_stats(
-            rows,
-            lambda row: row["score_bucket"]
-        ),
-
-        "by_side_score": group_stats(
-            rows,
-            lambda row: (
-                f"{row['side']}_{row['score_bucket']}"
+        "methodology": {
+            "terminal_win_definition": (
+                "TP3 is counted as a terminal full-target success."
+            ),
+            "tp1_tp2_definition": (
+                "TP1 and TP2 are touch metrics, not independent wins."
+            ),
+            "sl_after_tp1": (
+                "TP1 was touched before a later stop."
+            ),
+            "sl_after_tp2": (
+                "TP2 was touched before a later stop."
+            ),
+            "same_candle_rule": (
+                "The evaluator gives SL priority if SL and TP "
+                "are touched in the same candle."
+            ),
+            "realized_r": (
+                "Not estimated without a defined exit and "
+                "partial-position model."
+            ),
+            "performance_warning": (
+                "These are candle-based signal simulations, "
+                "not actual fills or guaranteed trading results."
             )
-        ),
-
-        "by_volume": group_stats(
-            rows,
-            lambda row: row["volume"]
-        ),
-
-        "by_signal_class": group_stats(
-            rows,
-            lambda row: row["signal_class"]
-        ),
-
-        "learning_insights": insights,
-
-        "adaptive_learning": {
-            "enabled": True,
-            "mode": "ADVISORY_ONLY",
-            "automatic_scanner_changes": False,
-            "automatic_trading": False,
-            "profile_file": PROFILE_FILE,
-            "rules_created": len(profile["rules"]),
-            "minimum_context_samples": MIN_CONTEXT_SAMPLES
-        },
-
-        "data_quality": {
-            "signals_file_found": os.path.exists(SIGNALS_FILE),
-            "results_file_found": os.path.exists(RESULTS_FILE),
-
-            "signals_columns": (
-                list(signals[0].keys())
-                if signals else []
-            ),
-
-            "results_columns": (
-                list(results[0].keys())
-                if results else []
-            ),
-
-            "mfe_field": "max_favorable_r",
-            "mae_field": "max_adverse_r",
-
-            "notes": [
-                "MFE and MAE use the actual R fields when available.",
-                "Missing excursion values remain null.",
-                "Only resolved signals count toward win rate.",
-                "TP hit rates use all evaluated signals as denominator."
-            ]
         }
     }
 
-    write_json(ANALYSIS_FILE, analysis)
-    write_json(PROFILE_FILE, profile)
+    profile = {
+        "version": VERSION,
+        "generated_at": now_utc(),
 
-    print("")
-    print("ANALYSIS COMPLETE")
-    print(f"Signals: {len(signals)}")
-    print(f"Evaluated: {len(results)}")
-    print(f"Resolved: {overall['resolved']}")
-    print(f"Wins: {overall['wins']}")
-    print(f"Losses: {overall['losses']}")
-    print(f"Open: {overall['open']}")
-    print(f"Win rate: {overall['win_rate']}%")
-    print(f"MFE samples: {overall['mfe_samples']}")
-    print(f"MAE samples: {overall['mae_samples']}")
-    print(f"Adaptive rules: {len(profile['rules'])}")
-    print("")
-    print(f"Saved: {ANALYSIS_FILE}")
-    print(f"Saved: {PROFILE_FILE}")
-    print("=" * 50)
+        "total_signals": len(rows),
+        "resolved_samples": total_resolved,
+
+        "global_win_rate": round(
+            overall["tp3_terminal_win_rate_pct"] or 0,
+            2
+        ),
+
+        "global_bayesian_win_rate_pct":
+            learning["global_win_rate_pct"],
+
+        "learning_status": learning_status,
+
+        "adaptive_rules": learning["rules"],
+
+        "automatic_parameter_changes": AUTO_CHANGES,
+
+        "scanner_changes_authorized": False,
+
+        "note": (
+            "Advisory learning only. "
+            "No automatic parameter changes or live orders."
+        )
+    }
+
+    save_json(ANALYSIS_FILE, analysis)
+    save_json(PROFILE_FILE, profile)
+
+    print("====================================")
+    print("MUFFI QUANT", VERSION)
+    print("====================================")
+
+    print("Signals:", len(signals))
+    print("Evaluation rows:", len(rows))
+    print("Resolved:", total_resolved)
+    print("Open:", overall["open_signals"])
+
+    print("TP3 terminal wins:", overall["wins_tp3"])
+    print("TP3 rate:", overall["tp3_terminal_win_rate_pct"])
+
+    print("TP1 touches:", overall["tp1_touches"])
+    print("TP2 touches:", overall["tp2_touches"])
+
+    print("SL before TP1:", overall["sl_before_tp1"])
+    print("SL after TP1:", overall["sl_after_tp1"])
+    print("SL after TP2:", overall["sl_after_tp2"])
+
+    print("Average MFE:", overall["average_mfe_r"])
+    print("Average MAE:", overall["average_mae_r"])
+
+    print("Realized R samples:", overall["realized_r_samples"])
+
+    print("Adaptive rules:", len(learning["rules"]))
+    print("Learning:", learning_status)
+
+    print("Automatic changes: DISABLED")
+    print("Live orders: DISABLED")
+
+    print("====================================")
+    print("Saved:", ANALYSIS_FILE)
+    print("Saved:", PROFILE_FILE)
+    print("MUFFI QUANT V5.5 COMPLETE")
 
 
 if __name__ == "__main__":
