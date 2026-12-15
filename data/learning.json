@@ -1,19 +1,19 @@
 {
-  "version": "V6.1",
-  "generated_at": "2026-12-15T21:59:48.201132+00:00",
+  "version": "V6.2",
+  "generated_at": "2026-12-15T22:07:18.317900+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 196,
-  "completed_non_expired": 56,
+  "total_records": 71,
+  "verified_completed": 56,
   "tp3_successes": 21,
   "tp3_rate_pct": 37.5,
   "outcomes": {
-    "TP3": 62,
-    "SL": 72,
-    "SL_AFTER_TP1": 33,
-    "OPEN": 16,
-    "": 13
+    "TP3": 21,
+    "SL": 24,
+    "SL_AFTER_TP1": 11,
+    "OPEN": 14,
+    "": 1
   },
   "verified_final_outcomes_only": true,
   "realized_profitability_available": false,
