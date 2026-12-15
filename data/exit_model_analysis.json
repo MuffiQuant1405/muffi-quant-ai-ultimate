@@ -1,6 +1,6 @@
 {
   "version": "V5.6",
-  "generated_at": "2026-12-15T20:17:56.069907+00:00",
+  "generated_at": "2026-12-15T20:25:35.087471+00:00",
   "mode": "HYPOTHETICAL_HISTORICAL_SIMULATION",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
@@ -8,9 +8,9 @@
   "input_file": "data/evaluation_results.csv",
   "output_file": "data/exit_model_analysis.json",
   "summary": {
-    "unique_signals_seen": 56,
+    "unique_signals_seen": 57,
     "resolved_samples_used": 55,
-    "skipped_rows": 1,
+    "skipped_rows": 2,
     "outcomes_used": {
       "TP3": 20,
       "SL_AFTER_TP2": 0,

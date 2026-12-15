@@ -1,7 +1,7 @@
 {
   "version": "V5.2",
   "total_evaluated": 55,
-  "open_signals": 1,
+  "open_signals": 2,
   "tp1_hits": 31,
   "tp2_hits": 20,
   "tp3_hits": 20,
@@ -604,5 +604,5 @@
   "mae_available_samples": 55,
   "learning_status": "COLLECTING_DATA",
   "automatic_parameter_changes": false,
-  "last_updated": "2026-12-15T20:17:55.887821+00:00"
+  "last_updated": "2026-12-15T20:25:35.022039+00:00"
 }

@@ -1,0 +1,171 @@
+{
+  "version": "V5.7",
+  "generated_at": "2026-12-15T20:25:35.175024+00:00",
+  "mode": "STRICT_CHRONOLOGICAL_OUT_OF_SAMPLE",
+  "input_file": "data/evaluation_results.csv",
+  "output_file": "data/v57_validation_report.json",
+  "safety": {
+    "real_orders_enabled": false,
+    "automatic_parameter_changes": false,
+    "scanner_changes_authorized": false,
+    "live_trading_authorized": false
+  },
+  "data_summary": {
+    "resolved_samples": 55,
+    "training_samples": 38,
+    "unseen_test_samples": 17,
+    "training_ratio": 0.7,
+    "test_ratio": 0.3091,
+    "skipped_rows": {
+      "unresolved_or_unsupported": 2
+    },
+    "outcome_counts": {
+      "TP3": 20,
+      "SL": 24,
+      "SL_AFTER_TP1": 11
+    },
+    "first_signal": "2026-12-13T17:30:55.357236+00:00",
+    "last_signal": "2026-12-15T19:58:47.614783+00:00",
+    "training_last_signal": "2026-12-15T04:28:58.318233+00:00",
+    "test_first_signal": "2026-12-15T04:28:58.794944+00:00"
+  },
+  "strategy_selection": {
+    "selected_using_training_only": "C",
+    "training_average_r": {
+      "A": 0.3421,
+      "B": 0.5395,
+      "C": 0.6842
+    },
+    "selection_rule": "Highest average gross R on training data only."
+  },
+  "out_of_sample": {
+    "selected_strategy": "C",
+    "selected_strategy_metrics": {
+      "sample_size": 17,
+      "average_r": -0.0588,
+      "total_r": -1.0,
+      "positive_count": 4,
+      "negative_count": 13,
+      "breakeven_count": 0,
+      "positive_rate_pct": 23.53,
+      "profit_factor": 0.9231,
+      "max_drawdown_r": 13.0,
+      "max_losing_streak": 13,
+      "bootstrap_95_ci": {
+        "lower": -0.7647,
+        "upper": 0.8824,
+        "iterations": 5000,
+        "confidence_level": 0.95
+      }
+    },
+    "all_strategy_metrics": {
+      "A": {
+        "sample_size": 17,
+        "average_r": -0.1176,
+        "total_r": -2.0,
+        "positive_count": 4,
+        "negative_count": 9,
+        "breakeven_count": 4,
+        "positive_rate_pct": 23.53,
+        "profit_factor": 0.7778,
+        "max_drawdown_r": 9.0,
+        "max_losing_streak": 6,
+        "bootstrap_95_ci": {
+          "lower": -0.6176,
+          "upper": 0.4265,
+          "iterations": 5000,
+          "confidence_level": 0.95
+        }
+      },
+      "B": {
+        "sample_size": 17,
+        "average_r": 0.0588,
+        "total_r": 1.0,
+        "positive_count": 8,
+        "negative_count": 9,
+        "breakeven_count": 0,
+        "positive_rate_pct": 47.06,
+        "profit_factor": 1.1111,
+        "max_drawdown_r": 7.0,
+        "max_losing_streak": 6,
+        "bootstrap_95_ci": {
+          "lower": -0.4706,
+          "upper": 0.6765,
+          "iterations": 5000,
+          "confidence_level": 0.95
+        }
+      },
+      "C": {
+        "sample_size": 17,
+        "average_r": -0.0588,
+        "total_r": -1.0,
+        "positive_count": 4,
+        "negative_count": 13,
+        "breakeven_count": 0,
+        "positive_rate_pct": 23.53,
+        "profit_factor": 0.9231,
+        "max_drawdown_r": 13.0,
+        "max_losing_streak": 13,
+        "bootstrap_95_ci": {
+          "lower": -0.7647,
+          "upper": 0.8824,
+          "iterations": 5000,
+          "confidence_level": 0.95
+        }
+      }
+    },
+    "chronological_segments": [
+      {
+        "segment": 1,
+        "sample_size": 5,
+        "average_r": 2.2,
+        "positive_average": true
+      },
+      {
+        "segment": 2,
+        "sample_size": 6,
+        "average_r": -1.0,
+        "positive_average": false
+      },
+      {
+        "segment": 3,
+        "sample_size": 6,
+        "average_r": -1.0,
+        "positive_average": false
+      }
+    ],
+    "positive_segments": 1
+  },
+  "approval": {
+    "status": "INSUFFICIENT_OUT_OF_SAMPLE_DATA",
+    "approved": false,
+    "decision": "Not enough unseen samples for approval.",
+    "checks": {
+      "minimum_test_sample_30": false,
+      "positive_test_average": false,
+      "positive_confidence_lower_bound": false,
+      "positive_in_at_least_two_time_segments": false
+    }
+  },
+  "assumptions": {
+    "TP1_R": 1.0,
+    "TP2_R": 2.0,
+    "TP3_R": 3.0,
+    "original_SL_R": -1.0,
+    "fees_included": false,
+    "slippage_included": false,
+    "funding_included": false,
+    "intrabar_sequence_available": false,
+    "strategy_B_breakeven_after_TP1": true
+  },
+  "limitations": [
+    "All returns are hypothetical gross R.",
+    "No real order fills are available.",
+    "Fees, slippage and funding are excluded.",
+    "Exact intrabar execution sequence is unavailable.",
+    "Bootstrap confidence intervals do not remove data bias.",
+    "Historical performance does not guarantee future results.",
+    "A passed research test is not permission for live trading."
+  ],
+  "learning_status": "ADVISORY_ONLY"
+}
