@@ -1,20 +1,20 @@
 
-name: MUFFI QUANT AI ULTIMATE
+name: MUFFI QUANT V6.0
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: "7,22,37,52 * * * *"
-  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: muffi-quant-main
+  group: muffi-quant-v60
   cancel-in-progress: false
 
 jobs:
-  scan-and-analyze:
+  scan-and-evaluate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -22,7 +22,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          ref: main
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -32,36 +32,37 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests pandas numpy
+          pip install requests
 
-      - name: Run MUFFI QUANT Scanner
+      - name: Create data directory
+        run: mkdir -p data
+
+      - name: Run V6 Scanner
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py
 
-      - name: Evaluate signal outcomes
+      - name: Evaluate signals
         run: python evaluate.py
 
-      - name: V5.5 Adaptive Analysis
+      - name: Advanced analysis
         run: python analyze.py
 
-      - name: V5.6 Historical Exit Model
+      - name: Exit model analysis
         run: python exit_model.py
 
-      - name: V5.7 Strict Validation
-        run: python validate_v57.py
+      - name: V6 chronological validation
+        run: python validate_v60.py
 
-      - name: Save reports to repository
+      - name: Commit data and reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add data/
-
-          if git diff --cached --quiet; then
-            echo "No report changes to commit."
+          if ! git diff --cached --quiet; then
+            git commit -m "MUFFI QUANT V6.0 automated analysis"
+            git push origin HEAD:main
           else
-            git commit -m "MUFFI QUANT: Update V5.5 V5.6 V5.7 reports"
-            git push
+            echo "No data changes to commit."
           fi
