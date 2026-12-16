@@ -1,20 +1,20 @@
 {
   "version": "V6.2",
-  "generated_at": "2026-12-16T03:20:52.418143+00:00",
+  "generated_at": "2026-12-16T04:08:38.470278+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 87,
-  "verified_completed": 83,
-  "tp3_successes": 29,
-  "tp3_rate_pct": 34.94,
+  "total_records": 88,
+  "verified_completed": 84,
+  "tp3_successes": 30,
+  "tp3_rate_pct": 35.71,
   "outcomes": {
-    "TP3": 29,
+    "TP3": 30,
     "SL": 37,
     "SL_AFTER_TP1": 12,
     "SL_AFTER_TP2": 5,
-    "OPEN": 1,
-    "": 3
+    "OPEN": 3,
+    "": 1
   },
   "verified_final_outcomes_only": true,
   "realized_profitability_available": false,
@@ -145,11 +145,14 @@
     },
     "AVAX_USDT": {
       "SL": 1
+    },
+    "OPENAI_USDT": {
+      "TP3": 1
     }
   },
   "by_side": {
     "LONG": {
-      "TP3": 5,
+      "TP3": 6,
       "SL": 6,
       "SL_AFTER_TP2": 1,
       "SL_AFTER_TP1": 1
