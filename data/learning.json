@@ -1,18 +1,19 @@
 {
   "version": "V6.2",
-  "generated_at": "2026-12-16T01:38:19.655581+00:00",
+  "generated_at": "2026-12-16T02:29:54.310597+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 81,
-  "verified_completed": 74,
-  "tp3_successes": 28,
-  "tp3_rate_pct": 37.84,
+  "total_records": 84,
+  "verified_completed": 76,
+  "tp3_successes": 29,
+  "tp3_rate_pct": 38.16,
   "outcomes": {
-    "TP3": 28,
+    "TP3": 29,
     "SL": 35,
-    "SL_AFTER_TP1": 11,
-    "OPEN": 7
+    "SL_AFTER_TP1": 12,
+    "OPEN": 5,
+    "": 3
   },
   "verified_final_outcomes_only": true,
   "realized_profitability_available": false,
@@ -58,7 +59,8 @@
     },
     "ANT_USDT": {
       "TP3": 1,
-      "SL": 2
+      "SL": 2,
+      "SL_AFTER_TP1": 1
     },
     "XRP_USDT": {
       "TP3": 1,
@@ -121,7 +123,8 @@
       "SL": 1
     },
     "LTC_USDT": {
-      "SL_AFTER_TP1": 1
+      "SL_AFTER_TP1": 1,
+      "TP3": 1
     },
     "SPCX_USDT": {
       "TP3": 1,
@@ -136,8 +139,9 @@
   },
   "by_side": {
     "LONG": {
-      "TP3": 4,
-      "SL": 6
+      "TP3": 5,
+      "SL": 6,
+      "SL_AFTER_TP1": 1
     },
     "SHORT": {
       "TP3": 24,
