@@ -1,18 +1,19 @@
 {
   "version": "V6.2",
-  "generated_at": "2026-12-15T22:54:48.932623+00:00",
+  "generated_at": "2026-12-16T00:19:48.953181+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 71,
-  "verified_completed": 57,
-  "tp3_successes": 21,
-  "tp3_rate_pct": 36.84,
+  "total_records": 81,
+  "verified_completed": 65,
+  "tp3_successes": 28,
+  "tp3_rate_pct": 43.08,
   "outcomes": {
-    "TP3": 21,
-    "SL": 25,
+    "TP3": 28,
+    "SL": 26,
     "SL_AFTER_TP1": 11,
-    "OPEN": 14
+    "OPEN": 6,
+    "": 10
   },
   "verified_final_outcomes_only": true,
   "realized_profitability_available": false,
@@ -42,10 +43,11 @@
     },
     "SKHYNIX_USDT": {
       "SL": 1,
-      "TP3": 1
+      "TP3": 3
     },
     "SKHY_USDT": {
-      "SL": 2
+      "SL": 2,
+      "TP3": 1
     },
     "BNB_USDT": {
       "SL_AFTER_TP1": 1,
@@ -70,12 +72,12 @@
       "TP3": 2
     },
     "NVDA_USDT": {
-      "TP3": 1,
+      "TP3": 2,
       "SL_AFTER_TP1": 1,
       "SL": 1
     },
     "SUI_USDT": {
-      "TP3": 2
+      "TP3": 3
     },
     "QQQ_USDT": {
       "SL_AFTER_TP1": 1,
@@ -88,7 +90,7 @@
       "TP3": 2
     },
     "DOGE_USDT": {
-      "TP3": 2
+      "TP3": 3
     },
     "BZ_USDT": {
       "SL_AFTER_TP1": 2
@@ -104,7 +106,8 @@
       "SL": 1
     },
     "WLD_USDT": {
-      "SL": 1
+      "SL": 1,
+      "TP3": 1
     },
     "EWY_USDT": {
       "SL": 2
@@ -119,7 +122,8 @@
       "SL_AFTER_TP1": 1
     },
     "SPCX_USDT": {
-      "TP3": 1
+      "TP3": 1,
+      "SL": 1
     },
     "SNDK_USDT": {
       "SL": 1
@@ -128,10 +132,10 @@
   "by_side": {
     "LONG": {
       "TP3": 4,
-      "SL": 5
+      "SL": 6
     },
     "SHORT": {
-      "TP3": 17,
+      "TP3": 24,
       "SL": 20,
       "SL_AFTER_TP1": 11
     }
