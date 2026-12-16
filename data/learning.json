@@ -1,10 +1,10 @@
 {
   "version": "V6.2",
-  "generated_at": "2026-12-16T05:04:18.968038+00:00",
+  "generated_at": "2026-12-16T05:48:06.127942+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 88,
+  "total_records": 91,
   "verified_completed": 85,
   "tp3_successes": 30,
   "tp3_rate_pct": 35.29,
@@ -13,7 +13,8 @@
     "SL": 38,
     "SL_AFTER_TP1": 12,
     "SL_AFTER_TP2": 5,
-    "OPEN": 3
+    "OPEN": 3,
+    "": 3
   },
   "verified_final_outcomes_only": true,
   "realized_profitability_available": false,
