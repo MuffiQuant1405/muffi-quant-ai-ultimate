@@ -1,19 +1,18 @@
 {
   "version": "V6.2",
-  "generated_at": "2026-12-16T00:19:48.953181+00:00",
+  "generated_at": "2026-12-16T01:38:19.655581+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
   "total_records": 81,
-  "verified_completed": 65,
+  "verified_completed": 74,
   "tp3_successes": 28,
-  "tp3_rate_pct": 43.08,
+  "tp3_rate_pct": 37.84,
   "outcomes": {
     "TP3": 28,
-    "SL": 26,
+    "SL": 35,
     "SL_AFTER_TP1": 11,
-    "OPEN": 6,
-    "": 10
+    "OPEN": 7
   },
   "verified_final_outcomes_only": true,
   "realized_profitability_available": false,
@@ -30,7 +29,7 @@
       "SL": 2
     },
     "PEPE_USDT": {
-      "SL": 1
+      "SL": 2
     },
     "XAG_USDT": {
       "SL": 1,
@@ -39,7 +38,7 @@
     "ZEC_USDT": {
       "TP3": 1,
       "SL_AFTER_TP1": 1,
-      "SL": 2
+      "SL": 3
     },
     "SKHYNIX_USDT": {
       "SL": 1,
@@ -51,7 +50,8 @@
     },
     "BNB_USDT": {
       "SL_AFTER_TP1": 1,
-      "TP3": 2
+      "TP3": 2,
+      "SL": 1
     },
     "BTW_USDT": {
       "TP3": 1
@@ -62,7 +62,7 @@
     },
     "XRP_USDT": {
       "TP3": 1,
-      "SL": 1
+      "SL": 2
     },
     "LINK_USDT": {
       "TP3": 1,
@@ -87,13 +87,15 @@
       "SL_AFTER_TP1": 1
     },
     "BTC_USDT": {
-      "TP3": 2
+      "TP3": 2,
+      "SL": 1
     },
     "DOGE_USDT": {
       "TP3": 3
     },
     "BZ_USDT": {
-      "SL_AFTER_TP1": 2
+      "SL_AFTER_TP1": 2,
+      "SL": 1
     },
     "NEAR_USDT": {
       "SL": 1,
@@ -103,7 +105,7 @@
       "SL": 1
     },
     "UNI_USDT": {
-      "SL": 1
+      "SL": 2
     },
     "WLD_USDT": {
       "SL": 1,
@@ -113,7 +115,7 @@
       "SL": 2
     },
     "AAVE_USDT": {
-      "SL": 1
+      "SL": 2
     },
     "HYPE_USDT": {
       "SL": 1
@@ -127,6 +129,9 @@
     },
     "SNDK_USDT": {
       "SL": 1
+    },
+    "AVAX_USDT": {
+      "SL": 1
     }
   },
   "by_side": {
@@ -136,7 +141,7 @@
     },
     "SHORT": {
       "TP3": 24,
-      "SL": 20,
+      "SL": 29,
       "SL_AFTER_TP1": 11
     }
   }
