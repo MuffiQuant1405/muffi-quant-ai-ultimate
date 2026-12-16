@@ -1,18 +1,18 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-16T19:57:48.546702+00:00",
+  "generated_at": "2026-12-16T20:47:12.160373+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 133,
-  "verified_completed": 128,
+  "total_records": 134,
+  "verified_completed": 131,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 45,
-  "tp3_rate_pct": 35.16,
+  "tp3_successes": 48,
+  "tp3_rate_pct": 36.64,
   "verified_outcomes": {
-    "TP3": 45,
+    "TP3": 48,
     "SL": 57,
     "SL_AFTER_TP1": 15,
     "SL_AFTER_TP2": 11
@@ -106,7 +106,8 @@
     },
     "BZ_USDT": {
       "SL_AFTER_TP1": 2,
-      "SL": 1
+      "SL": 1,
+      "TP3": 1
     },
     "NEAR_USDT": {
       "SL": 1,
@@ -154,7 +155,8 @@
       "SL": 1
     },
     "SNXX_USDT": {
-      "SL_AFTER_TP2": 1
+      "SL_AFTER_TP2": 1,
+      "TP3": 1
     },
     "AVAX_USDT": {
       "SL": 1,
@@ -171,12 +173,13 @@
       "SL": 1
     },
     "MU_USDT": {
-      "SL": 1
+      "SL": 1,
+      "TP3": 1
     }
   },
   "by_side": {
     "LONG": {
-      "TP3": 8,
+      "TP3": 11,
       "SL": 9,
       "SL_AFTER_TP2": 3,
       "SL_AFTER_TP1": 1
@@ -197,7 +200,7 @@
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 11,
       "SL": 33,
-      "TP3": 23,
+      "TP3": 26,
       "SL_AFTER_TP1": 4
     }
   },
