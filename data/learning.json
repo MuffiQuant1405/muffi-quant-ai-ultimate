@@ -1,18 +1,18 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-17T08:37:23.018879+00:00",
+  "generated_at": "2026-12-17T09:30:09.996988+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 152,
-  "verified_completed": 143,
+  "total_records": 155,
+  "verified_completed": 150,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 54,
-  "tp3_rate_pct": 37.76,
+  "tp3_successes": 61,
+  "tp3_rate_pct": 40.67,
   "verified_outcomes": {
-    "TP3": 54,
+    "TP3": 61,
     "SL": 63,
     "SL_AFTER_TP1": 15,
     "SL_AFTER_TP2": 11
@@ -61,7 +61,7 @@
       "TP3": 1
     },
     "ANT_USDT": {
-      "TP3": 1,
+      "TP3": 2,
       "SL": 3,
       "SL_AFTER_TP1": 1,
       "SL_AFTER_TP2": 2
@@ -96,7 +96,7 @@
     "SOXL_USDT": {
       "SL_AFTER_TP1": 1,
       "SL_AFTER_TP2": 1,
-      "TP3": 1
+      "TP3": 2
     },
     "BTC_USDT": {
       "TP3": 4,
@@ -151,16 +151,16 @@
     "SNDK_USDT": {
       "SL": 1,
       "SL_AFTER_TP2": 1,
-      "TP3": 1
+      "TP3": 2
     },
     "SOXS_USDT": {
       "SL_AFTER_TP2": 1,
       "SL": 1,
-      "TP3": 1
+      "TP3": 2
     },
     "SNXX_USDT": {
       "SL_AFTER_TP2": 1,
-      "TP3": 1,
+      "TP3": 2,
       "SL": 1
     },
     "AVAX_USDT": {
@@ -179,7 +179,7 @@
     },
     "MU_USDT": {
       "SL": 1,
-      "TP3": 1
+      "TP3": 3
     },
     "BCH_USDT": {
       "SL": 1
@@ -187,13 +187,13 @@
   },
   "by_side": {
     "LONG": {
-      "TP3": 16,
+      "TP3": 22,
       "SL": 14,
       "SL_AFTER_TP2": 3,
       "SL_AFTER_TP1": 1
     },
     "SHORT": {
-      "TP3": 38,
+      "TP3": 39,
       "SL": 49,
       "SL_AFTER_TP1": 14,
       "SL_AFTER_TP2": 8
@@ -208,7 +208,7 @@
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 11,
       "SL": 39,
-      "TP3": 32,
+      "TP3": 39,
       "SL_AFTER_TP1": 4
     }
   },
