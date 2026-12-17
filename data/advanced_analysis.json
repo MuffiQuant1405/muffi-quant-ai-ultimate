@@ -1,19 +1,19 @@
 {
   "version": "V6.0",
-  "generated_at": "2026-12-17T21:44:08.465832+00:00",
+  "generated_at": "2026-12-17T22:20:44.308521+00:00",
   "mode": "ADVISORY_ANALYSIS_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
   "scanner_changes_authorized": false,
   "global_status": "ANALYSIS_AVAILABLE_NOT_APPROVED",
   "global": {
-    "samples": 194,
+    "samples": 195,
     "tp3_successes": 74,
-    "non_tp3_outcomes": 120,
-    "raw_tp3_rate_pct": 38.14,
-    "bayesian_tp3_rate_pct": 38.19,
-    "wilson_95_lower_pct": 31.6,
-    "wilson_95_upper_pct": 45.15,
+    "non_tp3_outcomes": 121,
+    "raw_tp3_rate_pct": 37.95,
+    "bayesian_tp3_rate_pct": 38.0,
+    "wilson_95_lower_pct": 31.43,
+    "wilson_95_upper_pct": 44.93,
     "prior": {
       "alpha": 2.0,
       "beta": 3.0
@@ -21,13 +21,13 @@
   },
   "by_side": {
     "LONG": {
-      "samples": 81,
+      "samples": 82,
       "tp3_successes": 34,
-      "non_tp3_outcomes": 47,
-      "raw_tp3_rate_pct": 41.98,
-      "bayesian_tp3_rate_pct": 41.86,
-      "wilson_95_lower_pct": 31.83,
-      "wilson_95_upper_pct": 52.85,
+      "non_tp3_outcomes": 48,
+      "raw_tp3_rate_pct": 41.46,
+      "bayesian_tp3_rate_pct": 41.38,
+      "wilson_95_lower_pct": 31.42,
+      "wilson_95_upper_pct": 52.28,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -79,13 +79,13 @@
       "status": "NEUTRAL_CONTEXT"
     },
     "80_89": {
-      "samples": 35,
+      "samples": 36,
       "tp3_successes": 13,
-      "non_tp3_outcomes": 22,
-      "raw_tp3_rate_pct": 37.14,
-      "bayesian_tp3_rate_pct": 37.5,
-      "wilson_95_lower_pct": 23.17,
-      "wilson_95_upper_pct": 53.66,
+      "non_tp3_outcomes": 23,
+      "raw_tp3_rate_pct": 36.11,
+      "bayesian_tp3_rate_pct": 36.59,
+      "wilson_95_lower_pct": 22.48,
+      "wilson_95_upper_pct": 52.42,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -109,13 +109,13 @@
   },
   "by_volume_band": {
     "UNKNOWN": {
-      "samples": 194,
+      "samples": 195,
       "tp3_successes": 74,
-      "non_tp3_outcomes": 120,
-      "raw_tp3_rate_pct": 38.14,
-      "bayesian_tp3_rate_pct": 38.19,
-      "wilson_95_lower_pct": 31.6,
-      "wilson_95_upper_pct": 45.15,
+      "non_tp3_outcomes": 121,
+      "raw_tp3_rate_pct": 37.95,
+      "bayesian_tp3_rate_pct": 38.0,
+      "wilson_95_lower_pct": 31.43,
+      "wilson_95_upper_pct": 44.93,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -153,13 +153,13 @@
       "status": "NEUTRAL_CONTEXT"
     },
     "LONG|80_89|UNKNOWN": {
-      "samples": 18,
+      "samples": 19,
       "tp3_successes": 7,
-      "non_tp3_outcomes": 11,
-      "raw_tp3_rate_pct": 38.89,
-      "bayesian_tp3_rate_pct": 39.13,
-      "wilson_95_lower_pct": 20.3,
-      "wilson_95_upper_pct": 61.38,
+      "non_tp3_outcomes": 12,
+      "raw_tp3_rate_pct": 36.84,
+      "bayesian_tp3_rate_pct": 37.5,
+      "wilson_95_lower_pct": 19.15,
+      "wilson_95_upper_pct": 58.96,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -241,13 +241,13 @@
     "status": "DESCRIPTIVE_ONLY",
     "method": "CHRONOLOGICAL_70_30",
     "training": {
-      "samples": 135,
+      "samples": 136,
       "tp3_successes": 50,
-      "non_tp3_outcomes": 85,
-      "raw_tp3_rate_pct": 37.04,
-      "bayesian_tp3_rate_pct": 37.14,
-      "wilson_95_lower_pct": 29.35,
-      "wilson_95_upper_pct": 45.44,
+      "non_tp3_outcomes": 86,
+      "raw_tp3_rate_pct": 36.76,
+      "bayesian_tp3_rate_pct": 36.88,
+      "wilson_95_lower_pct": 29.13,
+      "wilson_95_upper_pct": 45.13,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -272,16 +272,16 @@
     "input_signals": 197,
     "input_evaluations": 197,
     "merged_records": 197,
-    "valid_completed_records": 194,
+    "valid_completed_records": 195,
     "rejected_records": {
-      "NOT_COMPLETED": 3
+      "NOT_COMPLETED": 2
     },
     "outcome_counts": {
       "TP3": 74,
       "SL": 83,
-      "SL_AFTER_TP1": 24,
+      "SL_AFTER_TP1": 25,
       "SL_AFTER_TP2": 13,
-      "": 3
+      "": 2
     },
     "duplicates": {
       "duplicate_signal_ids": 0,
