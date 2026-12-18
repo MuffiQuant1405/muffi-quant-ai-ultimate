@@ -1,21 +1,21 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-18T06:00:57.304460+00:00",
+  "generated_at": "2026-12-18T07:01:03.741971+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 205,
-  "verified_completed": 202,
+  "total_records": 206,
+  "verified_completed": 203,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
   "tp3_successes": 74,
-  "tp3_rate_pct": 36.63,
+  "tp3_rate_pct": 36.45,
   "verified_outcomes": {
     "TP3": 74,
     "SL": 85,
     "SL_AFTER_TP1": 29,
-    "SL_AFTER_TP2": 14
+    "SL_AFTER_TP2": 15
   },
   "by_symbol": {
     "PIEVERSE_USDT": {
@@ -105,7 +105,8 @@
     "BTC_USDT": {
       "TP3": 4,
       "SL": 1,
-      "SL_AFTER_TP1": 1
+      "SL_AFTER_TP1": 1,
+      "SL_AFTER_TP2": 1
     },
     "DOGE_USDT": {
       "TP3": 4,
@@ -216,7 +217,7 @@
       "TP3": 40,
       "SL": 50,
       "SL_AFTER_TP1": 16,
-      "SL_AFTER_TP2": 8
+      "SL_AFTER_TP2": 9
     }
   },
   "by_model": {
@@ -226,7 +227,7 @@
       "SL_AFTER_TP1": 11
     },
     "MUFFI_QUANT_V6": {
-      "SL_AFTER_TP2": 14,
+      "SL_AFTER_TP2": 15,
       "SL": 61,
       "TP3": 52,
       "SL_AFTER_TP1": 18
