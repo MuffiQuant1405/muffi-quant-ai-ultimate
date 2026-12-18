@@ -1,15 +1,17 @@
 {
   "version": "V6.0",
-  "generated_at": "2026-12-17T23:38:15.966231+00:00",
+  "generated_at": "2026-12-18T00:21:17.753423+00:00",
   "mode": "HYPOTHETICAL_GROSS_R_SIMULATION",
   "real_orders_enabled": false,
   "automatic_strategy_selection": false,
   "automatic_parameter_changes": false,
   "scanner_changes_authorized": false,
   "summary": {
-    "input_records": 198,
+    "input_records": 200,
     "valid_resolved_records": 198,
-    "rejected_records": {},
+    "rejected_records": {
+      "UNSUPPORTED_OUTCOME": 2
+    },
     "duplicate_ids": 0,
     "outcome_counts": {
       "TP3": 74,
