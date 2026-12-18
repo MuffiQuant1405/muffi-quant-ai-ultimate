@@ -1,20 +1,20 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-18T14:26:39.569139+00:00",
+  "generated_at": "2026-12-18T15:21:52.539442+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 227,
-  "verified_completed": 219,
+  "total_records": 230,
+  "verified_completed": 224,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 80,
-  "tp3_rate_pct": 36.53,
+  "tp3_successes": 82,
+  "tp3_rate_pct": 36.61,
   "verified_outcomes": {
-    "TP3": 80,
-    "SL": 95,
-    "SL_AFTER_TP1": 29,
+    "TP3": 82,
+    "SL": 97,
+    "SL_AFTER_TP1": 30,
     "SL_AFTER_TP2": 15
   },
   "by_symbol": {
@@ -42,7 +42,7 @@
     },
     "ZEC_USDT": {
       "TP3": 1,
-      "SL_AFTER_TP1": 1,
+      "SL_AFTER_TP1": 2,
       "SL": 5,
       "SL_AFTER_TP2": 2
     },
@@ -94,7 +94,7 @@
       "SL_AFTER_TP1": 2,
       "SL": 2,
       "SL_AFTER_TP2": 1,
-      "TP3": 1
+      "TP3": 2
     },
     "SOXL_USDT": {
       "SL_AFTER_TP1": 2,
@@ -114,7 +114,7 @@
     },
     "BZ_USDT": {
       "SL_AFTER_TP1": 2,
-      "SL": 2,
+      "SL": 3,
       "TP3": 3
     },
     "NEAR_USDT": {
@@ -199,25 +199,28 @@
       "SL": 2
     },
     "CL_USDT": {
-      "SL": 1,
+      "SL": 2,
       "SL_AFTER_TP2": 1
     },
     "XLM_USDT": {
       "SL_AFTER_TP1": 1,
       "SL": 1
+    },
+    "BLESS_USDT": {
+      "TP3": 1
     }
   },
   "by_side": {
     "LONG": {
-      "TP3": 37,
-      "SL": 39,
+      "TP3": 38,
+      "SL": 41,
       "SL_AFTER_TP2": 6,
       "SL_AFTER_TP1": 13
     },
     "SHORT": {
-      "TP3": 43,
+      "TP3": 44,
       "SL": 56,
-      "SL_AFTER_TP1": 16,
+      "SL_AFTER_TP1": 17,
       "SL_AFTER_TP2": 9
     }
   },
@@ -229,9 +232,9 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 15,
-      "SL": 71,
-      "TP3": 58,
-      "SL_AFTER_TP1": 18
+      "SL": 73,
+      "TP3": 60,
+      "SL_AFTER_TP1": 19
     }
   },
   "verified_final_outcomes_only": true,
