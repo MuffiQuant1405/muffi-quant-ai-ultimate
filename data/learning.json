@@ -1,19 +1,19 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-19T05:56:38.914880+00:00",
+  "generated_at": "2026-12-19T06:53:47.544886+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 288,
-  "verified_completed": 267,
+  "total_records": 291,
+  "verified_completed": 275,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
   "tp3_successes": 101,
-  "tp3_rate_pct": 37.83,
+  "tp3_rate_pct": 36.73,
   "verified_outcomes": {
     "TP3": 101,
-    "SL": 116,
+    "SL": 124,
     "SL_AFTER_TP1": 35,
     "SL_AFTER_TP2": 15
   },
@@ -43,7 +43,7 @@
     "ZEC_USDT": {
       "TP3": 2,
       "SL_AFTER_TP1": 2,
-      "SL": 5,
+      "SL": 6,
       "SL_AFTER_TP2": 2
     },
     "SKHYNIX_USDT": {
@@ -51,7 +51,7 @@
       "TP3": 3
     },
     "SKHY_USDT": {
-      "SL": 3,
+      "SL": 4,
       "TP3": 2,
       "SL_AFTER_TP1": 1
     },
@@ -71,12 +71,12 @@
     },
     "XRP_USDT": {
       "TP3": 3,
-      "SL": 4
+      "SL": 5
     },
     "LINK_USDT": {
       "TP3": 1,
       "SL_AFTER_TP1": 1,
-      "SL": 5
+      "SL": 6
     },
     "ETH_USDT": {
       "TP3": 4,
@@ -90,7 +90,7 @@
     },
     "SUI_USDT": {
       "TP3": 4,
-      "SL": 3
+      "SL": 4
     },
     "QQQ_USDT": {
       "SL_AFTER_TP1": 2,
@@ -106,7 +106,7 @@
     },
     "BTC_USDT": {
       "TP3": 4,
-      "SL": 3,
+      "SL": 4,
       "SL_AFTER_TP1": 1,
       "SL_AFTER_TP2": 1
     },
@@ -120,7 +120,7 @@
       "TP3": 3
     },
     "NEAR_USDT": {
-      "SL": 4,
+      "SL": 5,
       "SL_AFTER_TP1": 2,
       "TP3": 2
     },
@@ -177,7 +177,7 @@
       "SL_AFTER_TP1": 1
     },
     "AVAX_USDT": {
-      "SL": 1,
+      "SL": 2,
       "SL_AFTER_TP2": 1,
       "TP3": 3,
       "SL_AFTER_TP1": 1
@@ -220,7 +220,7 @@
   "by_side": {
     "LONG": {
       "TP3": 55,
-      "SL": 57,
+      "SL": 65,
       "SL_AFTER_TP2": 6,
       "SL_AFTER_TP1": 15
     },
@@ -239,7 +239,7 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 15,
-      "SL": 92,
+      "SL": 100,
       "TP3": 79,
       "SL_AFTER_TP1": 24
     }
