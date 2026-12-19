@@ -1,21 +1,21 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-19T15:38:22.142105+00:00",
+  "generated_at": "2026-12-19T16:19:08.534915+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 315,
-  "verified_completed": 295,
+  "total_records": 316,
+  "verified_completed": 299,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
   "tp3_successes": 106,
-  "tp3_rate_pct": 35.93,
+  "tp3_rate_pct": 35.45,
   "verified_outcomes": {
     "TP3": 106,
-    "SL": 133,
+    "SL": 136,
     "SL_AFTER_TP1": 40,
-    "SL_AFTER_TP2": 16
+    "SL_AFTER_TP2": 17
   },
   "by_symbol": {
     "PIEVERSE_USDT": {
@@ -81,12 +81,12 @@
     "ETH_USDT": {
       "TP3": 5,
       "SL_AFTER_TP2": 1,
-      "SL": 1
+      "SL": 2
     },
     "NVDA_USDT": {
       "TP3": 4,
       "SL_AFTER_TP1": 1,
-      "SL": 4
+      "SL": 5
     },
     "SUI_USDT": {
       "TP3": 4,
@@ -106,7 +106,7 @@
     },
     "BTC_USDT": {
       "TP3": 4,
-      "SL": 4,
+      "SL": 5,
       "SL_AFTER_TP1": 1,
       "SL_AFTER_TP2": 1
     },
@@ -222,13 +222,16 @@
     },
     "VIRTUAL_USDT": {
       "SL": 1
+    },
+    "ENA_USDT": {
+      "SL_AFTER_TP2": 1
     }
   },
   "by_side": {
     "LONG": {
       "TP3": 59,
-      "SL": 73,
-      "SL_AFTER_TP2": 7,
+      "SL": 76,
+      "SL_AFTER_TP2": 8,
       "SL_AFTER_TP1": 19
     },
     "SHORT": {
@@ -245,8 +248,8 @@
       "SL_AFTER_TP1": 11
     },
     "MUFFI_QUANT_V6": {
-      "SL_AFTER_TP2": 16,
-      "SL": 109,
+      "SL_AFTER_TP2": 17,
+      "SL": 112,
       "TP3": 84,
       "SL_AFTER_TP1": 29
     }
