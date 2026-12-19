@@ -1,25 +1,25 @@
 {
   "version": "V6.0",
-  "generated_at": "2026-12-19T22:23:40.351695+00:00",
+  "generated_at": "2026-12-19T23:04:20.966040+00:00",
   "learning_status": "ADVISORY_ANALYSIS_READY",
-  "global_samples": 311,
-  "global_tp3_rate_pct": 34.41,
+  "global_samples": 314,
+  "global_tp3_rate_pct": 34.08,
   "minimum_global_samples": 30,
   "minimum_context_samples": 20,
   "eligible_contexts": {
     "LONG|70_79|UNKNOWN": {
-      "samples": 115,
-      "bayesian_tp3_rate_pct": 34.17,
+      "samples": 116,
+      "bayesian_tp3_rate_pct": 33.88,
       "status": "WEAK_CONTEXT",
-      "wilson_95_lower_pct": 25.91,
-      "wilson_95_upper_pct": 42.96
+      "wilson_95_lower_pct": 25.67,
+      "wilson_95_upper_pct": 42.62
     },
     "LONG|80_89|UNKNOWN": {
-      "samples": 31,
-      "bayesian_tp3_rate_pct": 33.33,
+      "samples": 33,
+      "bayesian_tp3_rate_pct": 31.58,
       "status": "WEAK_CONTEXT",
-      "wilson_95_lower_pct": 18.57,
-      "wilson_95_upper_pct": 49.86
+      "wilson_95_lower_pct": 17.38,
+      "wilson_95_upper_pct": 47.34
     },
     "SHORT|80_89|UNKNOWN": {
       "samples": 23,
