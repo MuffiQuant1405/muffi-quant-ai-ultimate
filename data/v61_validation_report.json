@@ -1,6 +1,6 @@
 {
   "version": "V6.1",
-  "generated_at": "2026-12-20T11:15:33.845036+00:00",
+  "generated_at": "2026-12-20T11:53:13.966955+00:00",
   "validation_type": "CHRONOLOGICAL_OUT_OF_SAMPLE",
   "total_valid_samples": 338,
   "train_samples": 239,
