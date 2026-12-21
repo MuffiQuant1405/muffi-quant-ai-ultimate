@@ -1,9 +1,9 @@
 {
   "version": "V6.0",
-  "generated_at": "2026-12-21T03:41:17.320229+00:00",
+  "generated_at": "2026-12-21T04:46:38.309040+00:00",
   "learning_status": "ADVISORY_ANALYSIS_READY",
-  "global_samples": 367,
-  "global_tp3_rate_pct": 31.61,
+  "global_samples": 368,
+  "global_tp3_rate_pct": 31.52,
   "minimum_global_samples": 30,
   "minimum_context_samples": 20,
   "eligible_contexts": {
