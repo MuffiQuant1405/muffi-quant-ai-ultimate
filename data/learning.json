@@ -1,20 +1,20 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-21T14:37:49.969466+00:00",
+  "generated_at": "2026-12-21T15:29:06.881233+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
   "total_records": 409,
-  "verified_completed": 396,
+  "verified_completed": 402,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 132,
-  "tp3_rate_pct": 33.33,
+  "tp3_successes": 133,
+  "tp3_rate_pct": 33.08,
   "verified_outcomes": {
-    "TP3": 132,
-    "SL": 182,
-    "SL_AFTER_TP1": 60,
+    "TP3": 133,
+    "SL": 184,
+    "SL_AFTER_TP1": 63,
     "SL_AFTER_TP2": 22
   },
   "by_symbol": {
@@ -43,7 +43,7 @@
       "SL_AFTER_TP2": 2
     },
     "ZEC_USDT": {
-      "TP3": 3,
+      "TP3": 4,
       "SL_AFTER_TP1": 2,
       "SL": 6,
       "SL_AFTER_TP2": 2
@@ -91,14 +91,14 @@
     "NVDA_USDT": {
       "TP3": 5,
       "SL_AFTER_TP1": 1,
-      "SL": 6
+      "SL": 7
     },
     "SUI_USDT": {
       "TP3": 5,
       "SL": 5
     },
     "QQQ_USDT": {
-      "SL_AFTER_TP1": 3,
+      "SL_AFTER_TP1": 4,
       "SL": 5,
       "SL_AFTER_TP2": 1,
       "TP3": 3
@@ -112,13 +112,13 @@
     "BTC_USDT": {
       "TP3": 5,
       "SL": 5,
-      "SL_AFTER_TP1": 1,
+      "SL_AFTER_TP1": 2,
       "SL_AFTER_TP2": 1
     },
     "DOGE_USDT": {
       "TP3": 7,
       "SL": 3,
-      "SL_AFTER_TP1": 1
+      "SL_AFTER_TP1": 2
     },
     "BZ_USDT": {
       "SL_AFTER_TP1": 2,
@@ -131,7 +131,7 @@
       "TP3": 4
     },
     "XAU_USDT": {
-      "SL": 6,
+      "SL": 7,
       "TP3": 1,
       "SL_AFTER_TP1": 2
     },
@@ -268,14 +268,14 @@
   "by_side": {
     "LONG": {
       "TP3": 69,
-      "SL": 110,
+      "SL": 111,
       "SL_AFTER_TP2": 12,
-      "SL_AFTER_TP1": 34
+      "SL_AFTER_TP1": 35
     },
     "SHORT": {
-      "TP3": 63,
-      "SL": 72,
-      "SL_AFTER_TP1": 26,
+      "TP3": 64,
+      "SL": 73,
+      "SL_AFTER_TP1": 28,
       "SL_AFTER_TP2": 10
     }
   },
@@ -287,9 +287,9 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 22,
-      "SL": 158,
-      "TP3": 110,
-      "SL_AFTER_TP1": 49
+      "SL": 160,
+      "TP3": 111,
+      "SL_AFTER_TP1": 52
     }
   },
   "verified_final_outcomes_only": true,
