@@ -1,20 +1,20 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-22T13:47:23.517797+00:00",
+  "generated_at": "2026-12-22T14:36:56.100295+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 454,
-  "verified_completed": 444,
+  "total_records": 455,
+  "verified_completed": 450,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 153,
-  "tp3_rate_pct": 34.46,
+  "tp3_successes": 154,
+  "tp3_rate_pct": 34.22,
   "verified_outcomes": {
-    "TP3": 153,
-    "SL": 196,
-    "SL_AFTER_TP1": 70,
+    "TP3": 154,
+    "SL": 198,
+    "SL_AFTER_TP1": 73,
     "SL_AFTER_TP2": 25
   },
   "by_symbol": {
@@ -46,7 +46,7 @@
     "ZEC_USDT": {
       "TP3": 5,
       "SL_AFTER_TP1": 2,
-      "SL": 7,
+      "SL": 8,
       "SL_AFTER_TP2": 2
     },
     "SKHYNIX_USDT": {
@@ -75,7 +75,7 @@
       "SL_AFTER_TP2": 3
     },
     "XRP_USDT": {
-      "TP3": 4,
+      "TP3": 5,
       "SL": 6,
       "SL_AFTER_TP1": 1
     },
@@ -97,7 +97,8 @@
     },
     "SUI_USDT": {
       "TP3": 6,
-      "SL": 5
+      "SL": 5,
+      "SL_AFTER_TP1": 1
     },
     "QQQ_USDT": {
       "SL_AFTER_TP1": 4,
@@ -210,13 +211,14 @@
       "SL_AFTER_TP1": 1
     },
     "MU_USDT": {
-      "SL": 3,
+      "SL": 4,
       "TP3": 6,
       "SL_AFTER_TP1": 1
     },
     "BCH_USDT": {
       "SL": 5,
-      "TP3": 1
+      "TP3": 1,
+      "SL_AFTER_TP1": 1
     },
     "CL_USDT": {
       "SL": 5,
@@ -265,7 +267,7 @@
     },
     "ONDO_USDT": {
       "TP3": 2,
-      "SL_AFTER_TP1": 1,
+      "SL_AFTER_TP1": 2,
       "SL": 2
     }
   },
@@ -277,9 +279,9 @@
       "SL_AFTER_TP1": 39
     },
     "SHORT": {
-      "TP3": 82,
-      "SL": 83,
-      "SL_AFTER_TP1": 31,
+      "TP3": 83,
+      "SL": 85,
+      "SL_AFTER_TP1": 34,
       "SL_AFTER_TP2": 13
     }
   },
@@ -291,9 +293,9 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 25,
-      "SL": 172,
-      "TP3": 131,
-      "SL_AFTER_TP1": 59
+      "SL": 174,
+      "TP3": 132,
+      "SL_AFTER_TP1": 62
     }
   },
   "verified_final_outcomes_only": true,
