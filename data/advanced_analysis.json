@@ -1,6 +1,6 @@
 {
   "version": "V6.0",
-  "generated_at": "2026-12-22T21:44:16.122732+00:00",
+  "generated_at": "2026-12-22T22:27:06.972746+00:00",
   "mode": "ADVISORY_ANALYSIS_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
@@ -269,26 +269,26 @@
     "warning": "This is a descriptive time split, not proof of independent strategy profitability."
   },
   "data_quality": {
-    "input_signals": 464,
-    "input_evaluations": 464,
-    "merged_records": 464,
+    "input_signals": 466,
+    "input_evaluations": 466,
+    "merged_records": 466,
     "valid_completed_records": 463,
     "rejected_records": {
-      "NOT_COMPLETED": 1
+      "NOT_COMPLETED": 3
     },
     "outcome_counts": {
       "TP3": 156,
       "SL": 205,
       "SL_AFTER_TP1": 74,
       "SL_AFTER_TP2": 28,
-      "": 1
+      "": 3
     },
     "duplicates": {
       "duplicate_signal_ids": 0,
       "duplicate_result_ids": 0,
       "conflicting_duplicate_results": [],
-      "signals_without_evaluation": 464,
-      "evaluations_without_source_signal": 464
+      "signals_without_evaluation": 466,
+      "evaluations_without_source_signal": 466
     },
     "expired_excluded": true,
     "open_excluded": true,
