@@ -1,21 +1,21 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-23T03:10:20.418738+00:00",
+  "generated_at": "2026-12-23T04:16:02.785007+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 473,
-  "verified_completed": 467,
+  "total_records": 474,
+  "verified_completed": 470,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
   "tp3_successes": 156,
-  "tp3_rate_pct": 33.4,
+  "tp3_rate_pct": 33.19,
   "verified_outcomes": {
     "TP3": 156,
-    "SL": 208,
+    "SL": 210,
     "SL_AFTER_TP1": 75,
-    "SL_AFTER_TP2": 28
+    "SL_AFTER_TP2": 29
   },
   "by_symbol": {
     "PIEVERSE_USDT": {
@@ -88,7 +88,7 @@
     "ETH_USDT": {
       "TP3": 6,
       "SL_AFTER_TP2": 1,
-      "SL": 4,
+      "SL": 5,
       "SL_AFTER_TP1": 1
     },
     "NVDA_USDT": {
@@ -115,7 +115,7 @@
     },
     "BTC_USDT": {
       "TP3": 5,
-      "SL": 5,
+      "SL": 6,
       "SL_AFTER_TP1": 2,
       "SL_AFTER_TP2": 1
     },
@@ -257,7 +257,7 @@
     "SKYAI_USDT": {
       "TP3": 2,
       "SL_AFTER_TP1": 1,
-      "SL_AFTER_TP2": 1
+      "SL_AFTER_TP2": 2
     },
     "JELLYJELLY_USDT": {
       "SL": 1
@@ -280,8 +280,8 @@
   "by_side": {
     "LONG": {
       "TP3": 71,
-      "SL": 116,
-      "SL_AFTER_TP2": 13,
+      "SL": 118,
+      "SL_AFTER_TP2": 14,
       "SL_AFTER_TP1": 41
     },
     "SHORT": {
@@ -298,8 +298,8 @@
       "SL_AFTER_TP1": 11
     },
     "MUFFI_QUANT_V6": {
-      "SL_AFTER_TP2": 28,
-      "SL": 184,
+      "SL_AFTER_TP2": 29,
+      "SL": 186,
       "TP3": 134,
       "SL_AFTER_TP1": 64
     }
