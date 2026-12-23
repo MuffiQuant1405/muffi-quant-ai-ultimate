@@ -1,19 +1,19 @@
 {
   "version": "V6.0",
-  "generated_at": "2026-12-23T18:34:30.558628+00:00",
+  "generated_at": "2026-12-23T19:30:03.786662+00:00",
   "mode": "ADVISORY_ANALYSIS_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
   "scanner_changes_authorized": false,
   "global_status": "ANALYSIS_AVAILABLE_NOT_APPROVED",
   "global": {
-    "samples": 494,
-    "tp3_successes": 158,
-    "non_tp3_outcomes": 336,
-    "raw_tp3_rate_pct": 31.98,
-    "bayesian_tp3_rate_pct": 32.06,
-    "wilson_95_lower_pct": 28.02,
-    "wilson_95_upper_pct": 36.22,
+    "samples": 496,
+    "tp3_successes": 159,
+    "non_tp3_outcomes": 337,
+    "raw_tp3_rate_pct": 32.06,
+    "bayesian_tp3_rate_pct": 32.14,
+    "wilson_95_lower_pct": 28.1,
+    "wilson_95_upper_pct": 36.29,
     "prior": {
       "alpha": 2.0,
       "beta": 3.0
@@ -21,13 +21,13 @@
   },
   "by_side": {
     "LONG": {
-      "samples": 253,
-      "tp3_successes": 72,
-      "non_tp3_outcomes": 181,
-      "raw_tp3_rate_pct": 28.46,
-      "bayesian_tp3_rate_pct": 28.68,
-      "wilson_95_lower_pct": 23.25,
-      "wilson_95_upper_pct": 34.31,
+      "samples": 255,
+      "tp3_successes": 73,
+      "non_tp3_outcomes": 182,
+      "raw_tp3_rate_pct": 28.63,
+      "bayesian_tp3_rate_pct": 28.85,
+      "wilson_95_lower_pct": 23.43,
+      "wilson_95_upper_pct": 34.46,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -65,13 +65,13 @@
       "status": "WEAK_CONTEXT"
     },
     "70_79": {
-      "samples": 325,
-      "tp3_successes": 112,
-      "non_tp3_outcomes": 213,
-      "raw_tp3_rate_pct": 34.46,
-      "bayesian_tp3_rate_pct": 34.55,
-      "wilson_95_lower_pct": 29.5,
-      "wilson_95_upper_pct": 39.78,
+      "samples": 327,
+      "tp3_successes": 113,
+      "non_tp3_outcomes": 214,
+      "raw_tp3_rate_pct": 34.56,
+      "bayesian_tp3_rate_pct": 34.64,
+      "wilson_95_lower_pct": 29.61,
+      "wilson_95_upper_pct": 39.86,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -109,13 +109,13 @@
   },
   "by_volume_band": {
     "UNKNOWN": {
-      "samples": 494,
-      "tp3_successes": 158,
-      "non_tp3_outcomes": 336,
-      "raw_tp3_rate_pct": 31.98,
-      "bayesian_tp3_rate_pct": 32.06,
-      "wilson_95_lower_pct": 28.02,
-      "wilson_95_upper_pct": 36.22,
+      "samples": 496,
+      "tp3_successes": 159,
+      "non_tp3_outcomes": 337,
+      "raw_tp3_rate_pct": 32.06,
+      "bayesian_tp3_rate_pct": 32.14,
+      "wilson_95_lower_pct": 28.1,
+      "wilson_95_upper_pct": 36.29,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -139,13 +139,13 @@
       "status": "NEUTRAL_CONTEXT"
     },
     "LONG|70_79|UNKNOWN": {
-      "samples": 163,
-      "tp3_successes": 47,
-      "non_tp3_outcomes": 116,
-      "raw_tp3_rate_pct": 28.83,
-      "bayesian_tp3_rate_pct": 29.17,
-      "wilson_95_lower_pct": 22.43,
-      "wilson_95_upper_pct": 36.21,
+      "samples": 165,
+      "tp3_successes": 48,
+      "non_tp3_outcomes": 117,
+      "raw_tp3_rate_pct": 29.09,
+      "bayesian_tp3_rate_pct": 29.41,
+      "wilson_95_lower_pct": 22.7,
+      "wilson_95_upper_pct": 36.43,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -241,13 +241,13 @@
     "status": "DESCRIPTIVE_ONLY",
     "method": "CHRONOLOGICAL_70_30",
     "training": {
-      "samples": 345,
-      "tp3_successes": 110,
-      "non_tp3_outcomes": 235,
-      "raw_tp3_rate_pct": 31.88,
-      "bayesian_tp3_rate_pct": 32.0,
-      "wilson_95_lower_pct": 27.19,
-      "wilson_95_upper_pct": 36.98,
+      "samples": 347,
+      "tp3_successes": 111,
+      "non_tp3_outcomes": 236,
+      "raw_tp3_rate_pct": 31.99,
+      "bayesian_tp3_rate_pct": 32.1,
+      "wilson_95_lower_pct": 27.3,
+      "wilson_95_upper_pct": 37.07,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -269,26 +269,26 @@
     "warning": "This is a descriptive time split, not proof of independent strategy profitability."
   },
   "data_quality": {
-    "input_signals": 497,
-    "input_evaluations": 497,
-    "merged_records": 497,
-    "valid_completed_records": 494,
+    "input_signals": 498,
+    "input_evaluations": 498,
+    "merged_records": 498,
+    "valid_completed_records": 496,
     "rejected_records": {
-      "NOT_COMPLETED": 3
+      "NOT_COMPLETED": 2
     },
     "outcome_counts": {
-      "TP3": 158,
-      "SL": 223,
+      "TP3": 159,
+      "SL": 224,
       "SL_AFTER_TP1": 79,
       "SL_AFTER_TP2": 34,
-      "": 3
+      "": 2
     },
     "duplicates": {
       "duplicate_signal_ids": 0,
       "duplicate_result_ids": 0,
       "conflicting_duplicate_results": [],
-      "signals_without_evaluation": 497,
-      "evaluations_without_source_signal": 497
+      "signals_without_evaluation": 498,
+      "evaluations_without_source_signal": 498
     },
     "expired_excluded": true,
     "open_excluded": true,
