@@ -1,21 +1,21 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-23T14:03:59.326142+00:00",
+  "generated_at": "2026-12-23T14:58:15.413754+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 492,
-  "verified_completed": 486,
+  "total_records": 493,
+  "verified_completed": 491,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 157,
-  "tp3_rate_pct": 32.3,
+  "tp3_successes": 158,
+  "tp3_rate_pct": 32.18,
   "verified_outcomes": {
-    "TP3": 157,
-    "SL": 220,
+    "TP3": 158,
+    "SL": 222,
     "SL_AFTER_TP1": 78,
-    "SL_AFTER_TP2": 31
+    "SL_AFTER_TP2": 33
   },
   "by_symbol": {
     "PIEVERSE_USDT": {
@@ -39,7 +39,7 @@
       "TP3": 4
     },
     "XAG_USDT": {
-      "SL": 8,
+      "SL": 9,
       "SL_AFTER_TP1": 2,
       "SL_AFTER_TP2": 4,
       "TP3": 2
@@ -53,7 +53,8 @@
     "SKHYNIX_USDT": {
       "SL": 6,
       "TP3": 5,
-      "SL_AFTER_TP1": 1
+      "SL_AFTER_TP1": 1,
+      "SL_AFTER_TP2": 1
     },
     "SKHY_USDT": {
       "SL": 7,
@@ -137,7 +138,7 @@
       "SL_AFTER_TP2": 1
     },
     "XAU_USDT": {
-      "SL": 10,
+      "SL": 11,
       "TP3": 2,
       "SL_AFTER_TP1": 3
     },
@@ -178,7 +179,7 @@
     "SNDK_USDT": {
       "SL": 3,
       "SL_AFTER_TP2": 3,
-      "TP3": 5,
+      "TP3": 6,
       "SL_AFTER_TP1": 1
     },
     "SOXS_USDT": {
@@ -216,7 +217,8 @@
     "MU_USDT": {
       "SL": 4,
       "TP3": 6,
-      "SL_AFTER_TP1": 1
+      "SL_AFTER_TP1": 1,
+      "SL_AFTER_TP2": 1
     },
     "BCH_USDT": {
       "SL": 6,
@@ -287,10 +289,10 @@
       "SL_AFTER_TP1": 43
     },
     "SHORT": {
-      "TP3": 85,
-      "SL": 97,
+      "TP3": 86,
+      "SL": 99,
       "SL_AFTER_TP1": 35,
-      "SL_AFTER_TP2": 17
+      "SL_AFTER_TP2": 19
     }
   },
   "by_model": {
@@ -300,9 +302,9 @@
       "SL_AFTER_TP1": 11
     },
     "MUFFI_QUANT_V6": {
-      "SL_AFTER_TP2": 31,
-      "SL": 196,
-      "TP3": 135,
+      "SL_AFTER_TP2": 33,
+      "SL": 198,
+      "TP3": 136,
       "SL_AFTER_TP1": 67
     }
   },
