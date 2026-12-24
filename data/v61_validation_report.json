@@ -1,15 +1,15 @@
 {
   "version": "V6.1",
-  "generated_at": "2026-12-24T22:26:01.781948+00:00",
+  "generated_at": "2026-12-24T23:20:08.818957+00:00",
   "validation_type": "CHRONOLOGICAL_OUT_OF_SAMPLE",
-  "total_valid_samples": 562,
+  "total_valid_samples": 564,
   "train_samples": 394,
-  "test_samples": 168,
+  "test_samples": 170,
   "rejected_records": {
-    "NOT_FINAL_OUTCOME": 6
+    "NOT_FINAL_OUTCOME": 7
   },
   "outcome_counts": {
-    "TP3": 172,
+    "TP3": 174,
     "SL": 261,
     "SL_AFTER_TP1": 93,
     "SL_AFTER_TP2": 36
@@ -31,21 +31,21 @@
         }
       },
       "test": {
-        "samples": 168,
-        "average_r": -0.003,
-        "total_r": -0.5,
-        "positive": 54,
+        "samples": 170,
+        "average_r": 0.0176,
+        "total_r": 3.0,
+        "positive": 56,
         "negative": 81,
         "breakeven": 33,
-        "positive_rate_pct": 32.14,
-        "profit_factor": 0.9938,
+        "positive_rate_pct": 32.94,
+        "profit_factor": 1.037,
         "ci_95": {
-          "lower": -0.1801,
-          "upper": 0.1637
+          "lower": -0.1559,
+          "upper": 0.1897
         }
       },
       "checks": {
-        "positive_test_average": false,
+        "positive_test_average": true,
         "positive_test_ci_lower": false,
         "positive_in_at_least_two_segments": false
       },
@@ -68,17 +68,17 @@
         }
       },
       "test": {
-        "samples": 168,
-        "average_r": 0.1339,
-        "total_r": 22.5,
-        "positive": 87,
+        "samples": 170,
+        "average_r": 0.1559,
+        "total_r": 26.5,
+        "positive": 89,
         "negative": 81,
         "breakeven": 0,
-        "positive_rate_pct": 51.79,
-        "profit_factor": 1.2778,
+        "positive_rate_pct": 52.35,
+        "profit_factor": 1.3272,
         "ci_95": {
-          "lower": -0.0536,
-          "upper": 0.3125
+          "lower": -0.0382,
+          "upper": 0.35
         }
       },
       "checks": {
@@ -105,17 +105,17 @@
         }
       },
       "test": {
-        "samples": 168,
-        "average_r": -0.0476,
-        "total_r": -8.0,
-        "positive": 40,
+        "samples": 170,
+        "average_r": -0.0118,
+        "total_r": -2.0,
+        "positive": 42,
         "negative": 128,
         "breakeven": 0,
-        "positive_rate_pct": 23.81,
-        "profit_factor": 0.9375,
+        "positive_rate_pct": 24.71,
+        "profit_factor": 0.9844,
         "ci_95": {
-          "lower": -0.3095,
-          "upper": 0.2143
+          "lower": -0.2471,
+          "upper": 0.2471
         }
       },
       "checks": {
@@ -138,16 +138,16 @@
       },
       {
         "segment": 2,
-        "samples": 56,
-        "average_r": -0.3125,
+        "samples": 57,
+        "average_r": -0.307,
         "positive": 14,
         "negative": 33
       },
       {
         "segment": 3,
-        "samples": 56,
-        "average_r": -0.2143,
-        "positive": 12,
+        "samples": 57,
+        "average_r": -0.1491,
+        "positive": 14,
         "negative": 32
       }
     ],
@@ -161,16 +161,16 @@
       },
       {
         "segment": 2,
-        "samples": 56,
-        "average_r": -0.25,
-        "positive": 23,
+        "samples": 57,
+        "average_r": -0.2368,
+        "positive": 24,
         "negative": 33
       },
       {
         "segment": 3,
-        "samples": 56,
-        "average_r": -0.0625,
-        "positive": 24,
+        "samples": 57,
+        "average_r": 0.0,
+        "positive": 25,
         "negative": 32
       }
     ],
@@ -184,17 +184,17 @@
       },
       {
         "segment": 2,
-        "samples": 56,
-        "average_r": -0.6429,
+        "samples": 57,
+        "average_r": -0.6491,
         "positive": 5,
-        "negative": 51
+        "negative": 52
       },
       {
         "segment": 3,
-        "samples": 56,
-        "average_r": -0.2143,
-        "positive": 11,
-        "negative": 45
+        "samples": 57,
+        "average_r": -0.0877,
+        "positive": 13,
+        "negative": 44
       }
     ]
   },
