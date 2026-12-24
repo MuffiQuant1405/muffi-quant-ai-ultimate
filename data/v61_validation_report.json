@@ -1,47 +1,47 @@
 {
   "version": "V6.1",
-  "generated_at": "2026-12-24T04:58:11.675593+00:00",
+  "generated_at": "2026-12-24T05:55:18.939742+00:00",
   "validation_type": "CHRONOLOGICAL_OUT_OF_SAMPLE",
-  "total_valid_samples": 516,
-  "train_samples": 361,
+  "total_valid_samples": 518,
+  "train_samples": 363,
   "test_samples": 155,
   "rejected_records": {
-    "NOT_FINAL_OUTCOME": 13
+    "NOT_FINAL_OUTCOME": 14
   },
   "outcome_counts": {
     "TP3": 160,
-    "SL": 238,
-    "SL_AFTER_TP1": 83,
+    "SL": 239,
+    "SL_AFTER_TP1": 84,
     "SL_AFTER_TP2": 35
   },
   "models": {
     "A": {
       "train": {
-        "samples": 361,
-        "average_r": 0.1101,
-        "total_r": 39.75,
-        "positive": 133,
+        "samples": 363,
+        "average_r": 0.1191,
+        "total_r": 43.25,
+        "positive": 135,
         "negative": 172,
         "breakeven": 56,
-        "positive_rate_pct": 36.84,
-        "profit_factor": 1.2311,
+        "positive_rate_pct": 37.19,
+        "profit_factor": 1.2515,
         "ci_95": {
-          "lower": -0.0166,
-          "upper": 0.2431
+          "lower": -0.0048,
+          "upper": 0.2459
         }
       },
       "test": {
         "samples": 155,
-        "average_r": 0.1839,
-        "total_r": 28.5,
-        "positive": 62,
-        "negative": 66,
-        "breakeven": 27,
-        "positive_rate_pct": 40.0,
-        "profit_factor": 1.4318,
+        "average_r": 0.1548,
+        "total_r": 24.0,
+        "positive": 60,
+        "negative": 67,
+        "breakeven": 28,
+        "positive_rate_pct": 38.71,
+        "profit_factor": 1.3582,
         "ci_95": {
-          "lower": -0.0032,
-          "upper": 0.3742
+          "lower": -0.0339,
+          "upper": 0.3452
         }
       },
       "checks": {
@@ -54,31 +54,31 @@
     },
     "B": {
       "train": {
-        "samples": 361,
-        "average_r": 0.2507,
-        "total_r": 90.5,
-        "positive": 189,
+        "samples": 363,
+        "average_r": 0.2603,
+        "total_r": 94.5,
+        "positive": 191,
         "negative": 172,
         "breakeven": 0,
-        "positive_rate_pct": 52.35,
-        "profit_factor": 1.5262,
+        "positive_rate_pct": 52.62,
+        "profit_factor": 1.5494,
         "ci_95": {
-          "lower": 0.1136,
-          "upper": 0.392
+          "lower": 0.124,
+          "upper": 0.3967
         }
       },
       "test": {
         "samples": 155,
-        "average_r": 0.3258,
-        "total_r": 50.5,
-        "positive": 89,
-        "negative": 66,
+        "average_r": 0.2968,
+        "total_r": 46.0,
+        "positive": 88,
+        "negative": 67,
         "breakeven": 0,
-        "positive_rate_pct": 57.42,
-        "profit_factor": 1.7652,
+        "positive_rate_pct": 56.77,
+        "profit_factor": 1.6866,
         "ci_95": {
-          "lower": 0.1226,
-          "upper": 0.529
+          "lower": 0.0935,
+          "upper": 0.5
         }
       },
       "checks": {
@@ -91,31 +91,31 @@
     },
     "C": {
       "train": {
-        "samples": 361,
-        "average_r": 0.241,
-        "total_r": 87.0,
-        "positive": 112,
+        "samples": 363,
+        "average_r": 0.2562,
+        "total_r": 93.0,
+        "positive": 114,
         "negative": 249,
         "breakeven": 0,
-        "positive_rate_pct": 31.02,
-        "profit_factor": 1.3494,
+        "positive_rate_pct": 31.4,
+        "profit_factor": 1.3735,
         "ci_95": {
-          "lower": 0.0526,
-          "upper": 0.4404
+          "lower": 0.0689,
+          "upper": 0.4545
         }
       },
       "test": {
         "samples": 155,
-        "average_r": 0.2387,
-        "total_r": 37.0,
-        "positive": 48,
-        "negative": 107,
+        "average_r": 0.1871,
+        "total_r": 29.0,
+        "positive": 46,
+        "negative": 109,
         "breakeven": 0,
-        "positive_rate_pct": 30.97,
-        "profit_factor": 1.3458,
+        "positive_rate_pct": 29.68,
+        "profit_factor": 1.2661,
         "ci_95": {
-          "lower": -0.0452,
-          "upper": 0.5484
+          "lower": -0.0968,
+          "upper": 0.471
         }
       },
       "checks": {
@@ -139,16 +139,16 @@
       {
         "segment": 2,
         "samples": 52,
-        "average_r": 0.274,
-        "positive": 23,
-        "negative": 20
+        "average_r": 0.1683,
+        "positive": 21,
+        "negative": 22
       },
       {
         "segment": 3,
         "samples": 52,
-        "average_r": -0.399,
+        "average_r": -0.3798,
         "positive": 11,
-        "negative": 33
+        "negative": 32
       }
     ],
     "B": [
@@ -162,16 +162,16 @@
       {
         "segment": 2,
         "samples": 52,
-        "average_r": 0.4135,
-        "positive": 32,
-        "negative": 20
+        "average_r": 0.2981,
+        "positive": 30,
+        "negative": 22
       },
       {
         "segment": 3,
         "samples": 52,
-        "average_r": -0.3365,
-        "positive": 19,
-        "negative": 33
+        "average_r": -0.3077,
+        "positive": 20,
+        "negative": 32
       }
     ],
     "C": [
@@ -185,9 +185,9 @@
       {
         "segment": 2,
         "samples": 52,
-        "average_r": 0.3077,
-        "positive": 17,
-        "negative": 35
+        "average_r": 0.1538,
+        "positive": 15,
+        "negative": 37
       },
       {
         "segment": 3,
