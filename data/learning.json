@@ -1,19 +1,19 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-24T14:55:42.662942+00:00",
+  "generated_at": "2026-12-24T15:53:26.131996+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 556,
-  "verified_completed": 550,
+  "total_records": 557,
+  "verified_completed": 551,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
   "tp3_successes": 172,
-  "tp3_rate_pct": 31.27,
+  "tp3_rate_pct": 31.22,
   "verified_outcomes": {
     "TP3": 172,
-    "SL": 253,
+    "SL": 254,
     "SL_AFTER_TP1": 89,
     "SL_AFTER_TP2": 36
   },
@@ -113,7 +113,7 @@
       "SL_AFTER_TP1": 3,
       "SL_AFTER_TP2": 1,
       "TP3": 4,
-      "SL": 4
+      "SL": 5
     },
     "BTC_USDT": {
       "TP3": 7,
@@ -286,7 +286,7 @@
   "by_side": {
     "LONG": {
       "TP3": 86,
-      "SL": 148,
+      "SL": 149,
       "SL_AFTER_TP2": 15,
       "SL_AFTER_TP1": 52
     },
@@ -305,7 +305,7 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 36,
-      "SL": 229,
+      "SL": 230,
       "TP3": 150,
       "SL_AFTER_TP1": 78
     }
