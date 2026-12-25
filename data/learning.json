@@ -1,19 +1,19 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-25T22:27:03.501467+00:00",
+  "generated_at": "2026-12-25T23:13:14.619701+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
   "total_records": 628,
-  "verified_completed": 616,
+  "verified_completed": 622,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
   "tp3_successes": 187,
-  "tp3_rate_pct": 30.36,
+  "tp3_rate_pct": 30.06,
   "verified_outcomes": {
     "TP3": 187,
-    "SL": 286,
+    "SL": 292,
     "SL_AFTER_TP1": 103,
     "SL_AFTER_TP2": 40
   },
@@ -47,7 +47,7 @@
     "ZEC_USDT": {
       "TP3": 7,
       "SL_AFTER_TP1": 4,
-      "SL": 10,
+      "SL": 11,
       "SL_AFTER_TP2": 2
     },
     "SKHYNIX_USDT": {
@@ -65,7 +65,7 @@
     "BNB_USDT": {
       "SL_AFTER_TP1": 2,
       "TP3": 8,
-      "SL": 10
+      "SL": 11
     },
     "BTW_USDT": {
       "TP3": 1,
@@ -79,7 +79,7 @@
     },
     "XRP_USDT": {
       "TP3": 8,
-      "SL": 9,
+      "SL": 10,
       "SL_AFTER_TP1": 2
     },
     "LINK_USDT": {
@@ -90,7 +90,7 @@
     "ETH_USDT": {
       "TP3": 8,
       "SL_AFTER_TP2": 1,
-      "SL": 7,
+      "SL": 8,
       "SL_AFTER_TP1": 2
     },
     "NVDA_USDT": {
@@ -118,7 +118,7 @@
     },
     "BTC_USDT": {
       "TP3": 8,
-      "SL": 7,
+      "SL": 8,
       "SL_AFTER_TP1": 3,
       "SL_AFTER_TP2": 1
     },
@@ -224,7 +224,7 @@
       "SL_AFTER_TP2": 1
     },
     "BCH_USDT": {
-      "SL": 7,
+      "SL": 8,
       "TP3": 1,
       "SL_AFTER_TP1": 2
     },
@@ -289,7 +289,7 @@
   "by_side": {
     "LONG": {
       "TP3": 99,
-      "SL": 174,
+      "SL": 180,
       "SL_AFTER_TP2": 17,
       "SL_AFTER_TP1": 65
     },
@@ -308,7 +308,7 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 40,
-      "SL": 262,
+      "SL": 268,
       "TP3": 165,
       "SL_AFTER_TP1": 92
     }
