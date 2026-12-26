@@ -1,20 +1,20 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-26T01:59:47.518501+00:00",
+  "generated_at": "2026-12-26T02:51:20.343042+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 636,
-  "verified_completed": 625,
+  "total_records": 638,
+  "verified_completed": 629,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
   "tp3_successes": 187,
-  "tp3_rate_pct": 29.92,
+  "tp3_rate_pct": 29.73,
   "verified_outcomes": {
     "TP3": 187,
-    "SL": 293,
-    "SL_AFTER_TP1": 104,
+    "SL": 294,
+    "SL_AFTER_TP1": 107,
     "SL_AFTER_TP2": 41
   },
   "by_symbol": {
@@ -36,7 +36,8 @@
     },
     "PEPE_USDT": {
       "SL": 8,
-      "TP3": 5
+      "TP3": 5,
+      "SL_AFTER_TP1": 1
     },
     "XAG_USDT": {
       "SL": 10,
@@ -85,7 +86,7 @@
     },
     "LINK_USDT": {
       "TP3": 3,
-      "SL_AFTER_TP1": 2,
+      "SL_AFTER_TP1": 3,
       "SL": 10
     },
     "ETH_USDT": {
@@ -103,7 +104,7 @@
     "SUI_USDT": {
       "TP3": 7,
       "SL": 8,
-      "SL_AFTER_TP1": 1
+      "SL_AFTER_TP1": 2
     },
     "QQQ_USDT": {
       "SL_AFTER_TP1": 5,
@@ -259,7 +260,8 @@
       "SL": 1
     },
     "TAO_USDT": {
-      "SL_AFTER_TP1": 1
+      "SL_AFTER_TP1": 1,
+      "SL": 1
     },
     "SKYAI_USDT": {
       "TP3": 2,
@@ -290,9 +292,9 @@
   "by_side": {
     "LONG": {
       "TP3": 99,
-      "SL": 181,
+      "SL": 182,
       "SL_AFTER_TP2": 18,
-      "SL_AFTER_TP1": 65
+      "SL_AFTER_TP1": 68
     },
     "SHORT": {
       "TP3": 88,
@@ -309,9 +311,9 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 41,
-      "SL": 269,
+      "SL": 270,
       "TP3": 165,
-      "SL_AFTER_TP1": 93
+      "SL_AFTER_TP1": 96
     }
   },
   "verified_final_outcomes_only": true,
