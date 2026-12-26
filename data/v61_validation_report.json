@@ -1,12 +1,12 @@
 {
   "version": "V6.1",
-  "generated_at": "2026-12-26T11:38:52.991767+00:00",
+  "generated_at": "2026-12-26T12:22:56.192606+00:00",
   "validation_type": "CHRONOLOGICAL_OUT_OF_SAMPLE",
   "total_valid_samples": 648,
   "train_samples": 454,
   "test_samples": 194,
   "rejected_records": {
-    "NOT_FINAL_OUTCOME": 10
+    "NOT_FINAL_OUTCOME": 12
   },
   "outcome_counts": {
     "TP3": 192,
