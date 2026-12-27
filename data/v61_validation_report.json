@@ -1,47 +1,47 @@
 {
   "version": "V6.1",
-  "generated_at": "2026-12-27T10:40:40.075678+00:00",
+  "generated_at": "2026-12-27T11:26:33.180743+00:00",
   "validation_type": "CHRONOLOGICAL_OUT_OF_SAMPLE",
-  "total_valid_samples": 705,
-  "train_samples": 493,
-  "test_samples": 212,
+  "total_valid_samples": 707,
+  "train_samples": 494,
+  "test_samples": 213,
   "rejected_records": {
-    "NOT_FINAL_OUTCOME": 15
+    "NOT_FINAL_OUTCOME": 14
   },
   "outcome_counts": {
     "TP3": 202,
     "SL": 338,
-    "SL_AFTER_TP1": 118,
-    "SL_AFTER_TP2": 47
+    "SL_AFTER_TP1": 119,
+    "SL_AFTER_TP2": 48
   },
   "models": {
     "A": {
       "train": {
-        "samples": 493,
-        "average_r": 0.1623,
-        "total_r": 80.0,
+        "samples": 494,
+        "average_r": 0.1599,
+        "total_r": 79.0,
         "positive": 192,
-        "negative": 222,
+        "negative": 223,
         "breakeven": 79,
-        "positive_rate_pct": 38.95,
-        "profit_factor": 1.3604,
+        "positive_rate_pct": 38.87,
+        "profit_factor": 1.3543,
         "ci_95": {
-          "lower": 0.0532,
-          "upper": 0.2693
+          "lower": 0.0547,
+          "upper": 0.2667
         }
       },
       "test": {
-        "samples": 212,
-        "average_r": -0.138,
-        "total_r": -29.25,
-        "positive": 57,
-        "negative": 116,
-        "breakeven": 39,
-        "positive_rate_pct": 26.89,
-        "profit_factor": 0.7478,
+        "samples": 213,
+        "average_r": -0.1291,
+        "total_r": -27.5,
+        "positive": 58,
+        "negative": 115,
+        "breakeven": 40,
+        "positive_rate_pct": 27.23,
+        "profit_factor": 0.7609,
         "ci_95": {
-          "lower": -0.2889,
-          "upper": 0.0106
+          "lower": -0.277,
+          "upper": 0.0211
         }
       },
       "checks": {
@@ -54,31 +54,31 @@
     },
     "B": {
       "train": {
-        "samples": 493,
-        "average_r": 0.3053,
-        "total_r": 150.5,
+        "samples": 494,
+        "average_r": 0.3026,
+        "total_r": 149.5,
         "positive": 271,
-        "negative": 222,
+        "negative": 223,
         "breakeven": 0,
-        "positive_rate_pct": 54.97,
-        "profit_factor": 1.6779,
+        "positive_rate_pct": 54.86,
+        "profit_factor": 1.6704,
         "ci_95": {
-          "lower": 0.1897,
-          "upper": 0.4209
+          "lower": 0.1872,
+          "upper": 0.418
         }
       },
       "test": {
-        "samples": 212,
-        "average_r": -0.0094,
-        "total_r": -2.0,
-        "positive": 96,
-        "negative": 116,
+        "samples": 213,
+        "average_r": 0.0,
+        "total_r": 0.0,
+        "positive": 98,
+        "negative": 115,
         "breakeven": 0,
-        "positive_rate_pct": 45.28,
-        "profit_factor": 0.9828,
+        "positive_rate_pct": 46.01,
+        "profit_factor": 1.0,
         "ci_95": {
-          "lower": -0.1722,
-          "upper": 0.1533
+          "lower": -0.162,
+          "upper": 0.169
         }
       },
       "checks": {
@@ -91,31 +91,31 @@
     },
     "C": {
       "train": {
-        "samples": 493,
-        "average_r": 0.2819,
-        "total_r": 139.0,
+        "samples": 494,
+        "average_r": 0.2794,
+        "total_r": 138.0,
         "positive": 158,
-        "negative": 335,
+        "negative": 336,
         "breakeven": 0,
-        "positive_rate_pct": 32.05,
-        "profit_factor": 1.4149,
+        "positive_rate_pct": 31.98,
+        "profit_factor": 1.4107,
         "ci_95": {
-          "lower": 0.1116,
-          "upper": 0.4604
+          "lower": 0.1093,
+          "upper": 0.4494
         }
       },
       "test": {
-        "samples": 212,
-        "average_r": -0.1698,
-        "total_r": -36.0,
+        "samples": 213,
+        "average_r": -0.1737,
+        "total_r": -37.0,
         "positive": 44,
-        "negative": 168,
+        "negative": 169,
         "breakeven": 0,
-        "positive_rate_pct": 20.75,
-        "profit_factor": 0.7857,
+        "positive_rate_pct": 20.66,
+        "profit_factor": 0.7811,
         "ci_95": {
-          "lower": -0.3774,
-          "upper": 0.0566
+          "lower": -0.3991,
+          "upper": 0.0516
         }
       },
       "checks": {
@@ -131,70 +131,70 @@
     "A": [
       {
         "segment": 1,
-        "samples": 70,
-        "average_r": -0.1321,
+        "samples": 71,
+        "average_r": -0.1444,
         "positive": 17,
-        "negative": 37
+        "negative": 38
       },
       {
         "segment": 2,
         "samples": 71,
-        "average_r": -0.0634,
-        "positive": 22,
-        "negative": 36
+        "average_r": -0.0246,
+        "positive": 23,
+        "negative": 35
       },
       {
         "segment": 3,
         "samples": 71,
         "average_r": -0.2183,
         "positive": 18,
-        "negative": 43
+        "negative": 42
       }
     ],
     "B": [
       {
         "segment": 1,
-        "samples": 70,
-        "average_r": 0.0286,
+        "samples": 71,
+        "average_r": 0.0141,
         "positive": 33,
-        "negative": 37
+        "negative": 38
       },
       {
         "segment": 2,
         "samples": 71,
-        "average_r": 0.0563,
-        "positive": 35,
-        "negative": 36
+        "average_r": 0.0986,
+        "positive": 36,
+        "negative": 35
       },
       {
         "segment": 3,
         "samples": 71,
         "average_r": -0.1127,
-        "positive": 28,
-        "negative": 43
+        "positive": 29,
+        "negative": 42
       }
     ],
     "C": [
       {
         "segment": 1,
-        "samples": 70,
-        "average_r": -0.1429,
-        "positive": 15,
-        "negative": 55
-      },
-      {
-        "segment": 2,
         "samples": 71,
         "average_r": -0.1549,
         "positive": 15,
         "negative": 56
       },
       {
+        "segment": 2,
+        "samples": 71,
+        "average_r": -0.0986,
+        "positive": 16,
+        "negative": 55
+      },
+      {
         "segment": 3,
         "samples": 71,
-        "average_r": -0.2113,
-        "positive": 14,
-        "negative": 57
+        "average_r": -0.2676,
+        "positive": 13,
+        "negative": 58
       }
     ]
   },
