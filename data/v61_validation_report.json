@@ -1,47 +1,47 @@
 {
   "version": "V6.1",
-  "generated_at": "2026-12-27T03:26:56.085648+00:00",
+  "generated_at": "2026-12-27T04:30:24.084772+00:00",
   "validation_type": "CHRONOLOGICAL_OUT_OF_SAMPLE",
-  "total_valid_samples": 681,
-  "train_samples": 477,
+  "total_valid_samples": 683,
+  "train_samples": 479,
   "test_samples": 204,
   "rejected_records": {
-    "NOT_FINAL_OUTCOME": 17
+    "NOT_FINAL_OUTCOME": 16
   },
   "outcome_counts": {
-    "TP3": 196,
-    "SL": 327,
+    "TP3": 197,
+    "SL": 328,
     "SL_AFTER_TP1": 113,
     "SL_AFTER_TP2": 45
   },
   "models": {
     "A": {
       "train": {
-        "samples": 477,
-        "average_r": 0.1745,
-        "total_r": 83.25,
+        "samples": 479,
+        "average_r": 0.1696,
+        "total_r": 81.25,
         "positive": 187,
-        "negative": 213,
+        "negative": 215,
         "breakeven": 77,
-        "positive_rate_pct": 39.2,
-        "profit_factor": 1.3908,
+        "positive_rate_pct": 39.04,
+        "profit_factor": 1.3779,
         "ci_95": {
-          "lower": 0.0666,
-          "upper": 0.2835
+          "lower": 0.0626,
+          "upper": 0.2782
         }
       },
       "test": {
         "samples": 204,
-        "average_r": -0.1642,
-        "total_r": -33.5,
-        "positive": 54,
-        "negative": 114,
+        "average_r": -0.1507,
+        "total_r": -30.75,
+        "positive": 55,
+        "negative": 113,
         "breakeven": 36,
-        "positive_rate_pct": 26.47,
-        "profit_factor": 0.7061,
+        "positive_rate_pct": 26.96,
+        "profit_factor": 0.7279,
         "ci_95": {
-          "lower": -0.3125,
-          "upper": -0.0147
+          "lower": -0.3051,
+          "upper": 0.0025
         }
       },
       "checks": {
@@ -54,31 +54,31 @@
     },
     "B": {
       "train": {
-        "samples": 477,
-        "average_r": 0.3208,
-        "total_r": 153.0,
+        "samples": 479,
+        "average_r": 0.3152,
+        "total_r": 151.0,
         "positive": 264,
-        "negative": 213,
+        "negative": 215,
         "breakeven": 0,
-        "positive_rate_pct": 55.35,
-        "profit_factor": 1.7183,
+        "positive_rate_pct": 55.11,
+        "profit_factor": 1.7023,
         "ci_95": {
-          "lower": 0.2075,
-          "upper": 0.4403
+          "lower": 0.1994,
+          "upper": 0.4374
         }
       },
       "test": {
         "samples": 204,
-        "average_r": -0.0441,
-        "total_r": -9.0,
-        "positive": 90,
-        "negative": 114,
+        "average_r": -0.0294,
+        "total_r": -6.0,
+        "positive": 91,
+        "negative": 113,
         "breakeven": 0,
-        "positive_rate_pct": 44.12,
-        "profit_factor": 0.9211,
+        "positive_rate_pct": 44.61,
+        "profit_factor": 0.9469,
         "ci_95": {
-          "lower": -0.2059,
-          "upper": 0.1176
+          "lower": -0.1985,
+          "upper": 0.1324
         }
       },
       "checks": {
@@ -91,30 +91,30 @@
     },
     "C": {
       "train": {
-        "samples": 477,
-        "average_r": 0.3082,
-        "total_r": 147.0,
+        "samples": 479,
+        "average_r": 0.3027,
+        "total_r": 145.0,
         "positive": 156,
-        "negative": 321,
+        "negative": 323,
         "breakeven": 0,
-        "positive_rate_pct": 32.7,
-        "profit_factor": 1.4579,
+        "positive_rate_pct": 32.57,
+        "profit_factor": 1.4489,
         "ci_95": {
-          "lower": 0.1405,
-          "upper": 0.4843
+          "lower": 0.1357,
+          "upper": 0.4697
         }
       },
       "test": {
         "samples": 204,
-        "average_r": -0.2157,
-        "total_r": -44.0,
-        "positive": 40,
-        "negative": 164,
+        "average_r": -0.1961,
+        "total_r": -40.0,
+        "positive": 41,
+        "negative": 163,
         "breakeven": 0,
-        "positive_rate_pct": 19.61,
-        "profit_factor": 0.7317,
+        "positive_rate_pct": 20.1,
+        "profit_factor": 0.7546,
         "ci_95": {
-          "lower": -0.4314,
+          "lower": -0.4118,
           "upper": 0.0196
         }
       },
@@ -132,21 +132,21 @@
       {
         "segment": 1,
         "samples": 68,
-        "average_r": -0.114,
-        "positive": 19,
-        "negative": 36
+        "average_r": -0.0588,
+        "positive": 20,
+        "negative": 34
       },
       {
         "segment": 2,
         "samples": 68,
-        "average_r": -0.0846,
+        "average_r": -0.114,
         "positive": 19,
-        "negative": 36
+        "negative": 37
       },
       {
         "segment": 3,
         "samples": 68,
-        "average_r": -0.2941,
+        "average_r": -0.2794,
         "positive": 16,
         "negative": 42
       }
@@ -155,21 +155,21 @@
       {
         "segment": 1,
         "samples": 68,
-        "average_r": 0.0147,
-        "positive": 32,
-        "negative": 36
+        "average_r": 0.0809,
+        "positive": 34,
+        "negative": 34
       },
       {
         "segment": 2,
         "samples": 68,
-        "average_r": 0.0588,
-        "positive": 32,
-        "negative": 36
+        "average_r": 0.0147,
+        "positive": 31,
+        "negative": 37
       },
       {
         "segment": 3,
         "samples": 68,
-        "average_r": -0.2059,
+        "average_r": -0.1838,
         "positive": 26,
         "negative": 42
       }
@@ -178,23 +178,23 @@
       {
         "segment": 1,
         "samples": 68,
-        "average_r": -0.1765,
-        "positive": 14,
-        "negative": 54
+        "average_r": -0.1176,
+        "positive": 15,
+        "negative": 53
       },
       {
         "segment": 2,
         "samples": 68,
-        "average_r": -0.0588,
-        "positive": 16,
-        "negative": 52
+        "average_r": -0.1176,
+        "positive": 15,
+        "negative": 53
       },
       {
         "segment": 3,
         "samples": 68,
-        "average_r": -0.4118,
-        "positive": 10,
-        "negative": 58
+        "average_r": -0.3529,
+        "positive": 11,
+        "negative": 57
       }
     ]
   },
