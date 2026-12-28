@@ -1,10 +1,10 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-28T22:18:04.753072+00:00",
+  "generated_at": "2026-12-28T23:02:09.882264+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 806,
+  "total_records": 807,
   "verified_completed": 804,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
