@@ -1,20 +1,20 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-28T09:44:59.194579+00:00",
+  "generated_at": "2026-12-28T10:40:03.721467+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 778,
-  "verified_completed": 770,
+  "total_records": 785,
+  "verified_completed": 773,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
   "tp3_successes": 218,
-  "tp3_rate_pct": 28.31,
+  "tp3_rate_pct": 28.2,
   "verified_outcomes": {
     "TP3": 218,
-    "SL": 368,
-    "SL_AFTER_TP1": 129,
+    "SL": 370,
+    "SL_AFTER_TP1": 130,
     "SL_AFTER_TP2": 55
   },
   "by_symbol": {
@@ -35,7 +35,7 @@
       "SL_AFTER_TP1": 6
     },
     "PEPE_USDT": {
-      "SL": 12,
+      "SL": 13,
       "TP3": 5,
       "SL_AFTER_TP1": 1
     },
@@ -71,7 +71,7 @@
     "BTW_USDT": {
       "TP3": 3,
       "SL": 4,
-      "SL_AFTER_TP1": 1
+      "SL_AFTER_TP1": 2
     },
     "ANT_USDT": {
       "TP3": 6,
@@ -221,7 +221,7 @@
       "SL_AFTER_TP1": 3
     },
     "MU_USDT": {
-      "SL": 11,
+      "SL": 12,
       "TP3": 7,
       "SL_AFTER_TP1": 1,
       "SL_AFTER_TP2": 2
@@ -325,8 +325,8 @@
     },
     "SHORT": {
       "TP3": 102,
-      "SL": 152,
-      "SL_AFTER_TP1": 46,
+      "SL": 154,
+      "SL_AFTER_TP1": 47,
       "SL_AFTER_TP2": 28
     }
   },
@@ -338,9 +338,9 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 55,
-      "SL": 344,
+      "SL": 346,
       "TP3": 196,
-      "SL_AFTER_TP1": 118
+      "SL_AFTER_TP1": 119
     }
   },
   "verified_final_outcomes_only": true,
