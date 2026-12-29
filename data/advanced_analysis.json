@@ -1,19 +1,19 @@
 {
   "version": "V6.0",
-  "generated_at": "2026-12-29T14:35:17.296848+00:00",
+  "generated_at": "2026-12-29T15:30:16.348895+00:00",
   "mode": "ADVISORY_ANALYSIS_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
   "scanner_changes_authorized": false,
   "global_status": "ANALYSIS_AVAILABLE_NOT_APPROVED",
   "global": {
-    "samples": 833,
-    "tp3_successes": 222,
-    "non_tp3_outcomes": 611,
-    "raw_tp3_rate_pct": 26.65,
-    "bayesian_tp3_rate_pct": 26.73,
-    "wilson_95_lower_pct": 23.76,
-    "wilson_95_upper_pct": 29.75,
+    "samples": 836,
+    "tp3_successes": 223,
+    "non_tp3_outcomes": 613,
+    "raw_tp3_rate_pct": 26.67,
+    "bayesian_tp3_rate_pct": 26.75,
+    "wilson_95_lower_pct": 23.79,
+    "wilson_95_upper_pct": 29.77,
     "prior": {
       "alpha": 2.0,
       "beta": 3.0
@@ -21,13 +21,13 @@
   },
   "by_side": {
     "LONG": {
-      "samples": 460,
-      "tp3_successes": 119,
+      "samples": 461,
+      "tp3_successes": 120,
       "non_tp3_outcomes": 341,
-      "raw_tp3_rate_pct": 25.87,
-      "bayesian_tp3_rate_pct": 26.02,
-      "wilson_95_lower_pct": 22.08,
-      "wilson_95_upper_pct": 30.06,
+      "raw_tp3_rate_pct": 26.03,
+      "bayesian_tp3_rate_pct": 26.18,
+      "wilson_95_lower_pct": 22.23,
+      "wilson_95_upper_pct": 30.22,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -35,13 +35,13 @@
       "status": "WEAK_CONTEXT"
     },
     "SHORT": {
-      "samples": 373,
+      "samples": 375,
       "tp3_successes": 103,
-      "non_tp3_outcomes": 270,
-      "raw_tp3_rate_pct": 27.61,
-      "bayesian_tp3_rate_pct": 27.78,
-      "wilson_95_lower_pct": 23.32,
-      "wilson_95_upper_pct": 32.36,
+      "non_tp3_outcomes": 272,
+      "raw_tp3_rate_pct": 27.47,
+      "bayesian_tp3_rate_pct": 27.63,
+      "wilson_95_lower_pct": 23.2,
+      "wilson_95_upper_pct": 32.2,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -51,13 +51,13 @@
   },
   "by_score_band": {
     "60_69": {
-      "samples": 68,
+      "samples": 69,
       "tp3_successes": 19,
-      "non_tp3_outcomes": 49,
-      "raw_tp3_rate_pct": 27.94,
-      "bayesian_tp3_rate_pct": 28.77,
-      "wilson_95_lower_pct": 18.68,
-      "wilson_95_upper_pct": 39.56,
+      "non_tp3_outcomes": 50,
+      "raw_tp3_rate_pct": 27.54,
+      "bayesian_tp3_rate_pct": 28.38,
+      "wilson_95_lower_pct": 18.39,
+      "wilson_95_upper_pct": 39.05,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -65,13 +65,13 @@
       "status": "WEAK_CONTEXT"
     },
     "70_79": {
-      "samples": 552,
+      "samples": 553,
       "tp3_successes": 155,
-      "non_tp3_outcomes": 397,
-      "raw_tp3_rate_pct": 28.08,
-      "bayesian_tp3_rate_pct": 28.19,
-      "wilson_95_lower_pct": 24.49,
-      "wilson_95_upper_pct": 31.97,
+      "non_tp3_outcomes": 398,
+      "raw_tp3_rate_pct": 28.03,
+      "bayesian_tp3_rate_pct": 28.14,
+      "wilson_95_lower_pct": 24.45,
+      "wilson_95_upper_pct": 31.91,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -79,13 +79,13 @@
       "status": "WEAK_CONTEXT"
     },
     "80_89": {
-      "samples": 155,
-      "tp3_successes": 35,
+      "samples": 156,
+      "tp3_successes": 36,
       "non_tp3_outcomes": 120,
-      "raw_tp3_rate_pct": 22.58,
-      "bayesian_tp3_rate_pct": 23.12,
-      "wilson_95_lower_pct": 16.71,
-      "wilson_95_upper_pct": 29.78,
+      "raw_tp3_rate_pct": 23.08,
+      "bayesian_tp3_rate_pct": 23.6,
+      "wilson_95_lower_pct": 17.16,
+      "wilson_95_upper_pct": 30.29,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -109,13 +109,13 @@
   },
   "by_volume_band": {
     "UNKNOWN": {
-      "samples": 833,
-      "tp3_successes": 222,
-      "non_tp3_outcomes": 611,
-      "raw_tp3_rate_pct": 26.65,
-      "bayesian_tp3_rate_pct": 26.73,
-      "wilson_95_lower_pct": 23.76,
-      "wilson_95_upper_pct": 29.75,
+      "samples": 836,
+      "tp3_successes": 223,
+      "non_tp3_outcomes": 613,
+      "raw_tp3_rate_pct": 26.67,
+      "bayesian_tp3_rate_pct": 26.75,
+      "wilson_95_lower_pct": 23.79,
+      "wilson_95_upper_pct": 29.77,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -153,13 +153,13 @@
       "status": "WEAK_CONTEXT"
     },
     "LONG|80_89|UNKNOWN": {
-      "samples": 92,
-      "tp3_successes": 20,
+      "samples": 93,
+      "tp3_successes": 21,
       "non_tp3_outcomes": 72,
-      "raw_tp3_rate_pct": 21.74,
-      "bayesian_tp3_rate_pct": 22.68,
-      "wilson_95_lower_pct": 14.54,
-      "wilson_95_upper_pct": 31.21,
+      "raw_tp3_rate_pct": 22.58,
+      "bayesian_tp3_rate_pct": 23.47,
+      "wilson_95_lower_pct": 15.27,
+      "wilson_95_upper_pct": 32.07,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -181,13 +181,13 @@
       "status": "WEAK_CONTEXT"
     },
     "SHORT|60_69|UNKNOWN": {
-      "samples": 34,
+      "samples": 35,
       "tp3_successes": 7,
-      "non_tp3_outcomes": 27,
-      "raw_tp3_rate_pct": 20.59,
-      "bayesian_tp3_rate_pct": 23.08,
-      "wilson_95_lower_pct": 10.35,
-      "wilson_95_upper_pct": 36.8,
+      "non_tp3_outcomes": 28,
+      "raw_tp3_rate_pct": 20.0,
+      "bayesian_tp3_rate_pct": 22.5,
+      "wilson_95_lower_pct": 10.04,
+      "wilson_95_upper_pct": 35.89,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -195,13 +195,13 @@
       "status": "WEAK_CONTEXT"
     },
     "SHORT|70_79|UNKNOWN": {
-      "samples": 252,
+      "samples": 253,
       "tp3_successes": 77,
-      "non_tp3_outcomes": 175,
-      "raw_tp3_rate_pct": 30.56,
-      "bayesian_tp3_rate_pct": 30.74,
-      "wilson_95_lower_pct": 25.2,
-      "wilson_95_upper_pct": 36.5,
+      "non_tp3_outcomes": 176,
+      "raw_tp3_rate_pct": 30.43,
+      "bayesian_tp3_rate_pct": 30.62,
+      "wilson_95_lower_pct": 25.09,
+      "wilson_95_upper_pct": 36.36,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -241,26 +241,26 @@
     "status": "DESCRIPTIVE_ONLY",
     "method": "CHRONOLOGICAL_70_30",
     "training": {
-      "samples": 583,
-      "tp3_successes": 176,
-      "non_tp3_outcomes": 407,
-      "raw_tp3_rate_pct": 30.19,
-      "bayesian_tp3_rate_pct": 30.27,
-      "wilson_95_lower_pct": 26.6,
-      "wilson_95_upper_pct": 34.03,
+      "samples": 585,
+      "tp3_successes": 177,
+      "non_tp3_outcomes": 408,
+      "raw_tp3_rate_pct": 30.26,
+      "bayesian_tp3_rate_pct": 30.34,
+      "wilson_95_lower_pct": 26.67,
+      "wilson_95_upper_pct": 34.1,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
       }
     },
     "recent_unseen_period": {
-      "samples": 250,
+      "samples": 251,
       "tp3_successes": 46,
-      "non_tp3_outcomes": 204,
-      "raw_tp3_rate_pct": 18.4,
-      "bayesian_tp3_rate_pct": 18.82,
-      "wilson_95_lower_pct": 14.09,
-      "wilson_95_upper_pct": 23.67,
+      "non_tp3_outcomes": 205,
+      "raw_tp3_rate_pct": 18.33,
+      "bayesian_tp3_rate_pct": 18.75,
+      "wilson_95_lower_pct": 14.03,
+      "wilson_95_upper_pct": 23.58,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -269,26 +269,26 @@
     "warning": "This is a descriptive time split, not proof of independent strategy profitability."
   },
   "data_quality": {
-    "input_signals": 836,
-    "input_evaluations": 836,
-    "merged_records": 836,
-    "valid_completed_records": 833,
+    "input_signals": 840,
+    "input_evaluations": 840,
+    "merged_records": 840,
+    "valid_completed_records": 836,
     "rejected_records": {
-      "NOT_COMPLETED": 3
+      "NOT_COMPLETED": 4
     },
     "outcome_counts": {
-      "TP3": 222,
+      "TP3": 223,
       "SL": 411,
-      "SL_AFTER_TP1": 142,
+      "SL_AFTER_TP1": 144,
       "SL_AFTER_TP2": 58,
-      "": 3
+      "": 4
     },
     "duplicates": {
       "duplicate_signal_ids": 0,
       "duplicate_result_ids": 0,
       "conflicting_duplicate_results": [],
-      "signals_without_evaluation": 836,
-      "evaluations_without_source_signal": 836
+      "signals_without_evaluation": 840,
+      "evaluations_without_source_signal": 840
     },
     "expired_excluded": true,
     "open_excluded": true,
