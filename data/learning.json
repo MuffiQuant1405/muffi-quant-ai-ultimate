@@ -1,20 +1,20 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-30T18:19:36.075154+00:00",
+  "generated_at": "2026-12-30T19:23:47.939631+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 909,
-  "verified_completed": 892,
+  "total_records": 911,
+  "verified_completed": 903,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
   "tp3_successes": 237,
-  "tp3_rate_pct": 26.57,
+  "tp3_rate_pct": 26.25,
   "verified_outcomes": {
     "TP3": 237,
-    "SL": 441,
-    "SL_AFTER_TP1": 149,
+    "SL": 451,
+    "SL_AFTER_TP1": 150,
     "SL_AFTER_TP2": 65
   },
   "by_symbol": {
@@ -41,7 +41,7 @@
     },
     "XAG_USDT": {
       "SL": 12,
-      "SL_AFTER_TP1": 2,
+      "SL_AFTER_TP1": 3,
       "SL_AFTER_TP2": 5,
       "TP3": 4
     },
@@ -75,7 +75,7 @@
     },
     "ANT_USDT": {
       "TP3": 6,
-      "SL": 7,
+      "SL": 8,
       "SL_AFTER_TP1": 7,
       "SL_AFTER_TP2": 3
     },
@@ -88,7 +88,7 @@
     "LINK_USDT": {
       "TP3": 3,
       "SL_AFTER_TP1": 4,
-      "SL": 15
+      "SL": 16
     },
     "ETH_USDT": {
       "TP3": 9,
@@ -104,7 +104,7 @@
     },
     "SUI_USDT": {
       "TP3": 8,
-      "SL": 13,
+      "SL": 14,
       "SL_AFTER_TP1": 4
     },
     "QQQ_USDT": {
@@ -117,7 +117,7 @@
       "SL_AFTER_TP1": 5,
       "SL_AFTER_TP2": 2,
       "TP3": 5,
-      "SL": 13
+      "SL": 14
     },
     "BTC_USDT": {
       "TP3": 9,
@@ -127,7 +127,7 @@
     },
     "DOGE_USDT": {
       "TP3": 8,
-      "SL": 14,
+      "SL": 15,
       "SL_AFTER_TP1": 3,
       "SL_AFTER_TP2": 1
     },
@@ -143,7 +143,7 @@
       "SL_AFTER_TP2": 2
     },
     "XAU_USDT": {
-      "SL": 11,
+      "SL": 12,
       "TP3": 4,
       "SL_AFTER_TP1": 8,
       "SL_AFTER_TP2": 1
@@ -169,7 +169,7 @@
       "SL_AFTER_TP2": 2
     },
     "HYPE_USDT": {
-      "SL": 11,
+      "SL": 12,
       "TP3": 8,
       "SL_AFTER_TP1": 3,
       "SL_AFTER_TP2": 3
@@ -182,11 +182,11 @@
     },
     "SPCX_USDT": {
       "TP3": 4,
-      "SL": 7,
+      "SL": 8,
       "SL_AFTER_TP1": 2
     },
     "SNDK_USDT": {
-      "SL": 9,
+      "SL": 10,
       "SL_AFTER_TP2": 3,
       "TP3": 6,
       "SL_AFTER_TP1": 1
@@ -224,7 +224,7 @@
       "SL_AFTER_TP1": 4
     },
     "MU_USDT": {
-      "SL": 15,
+      "SL": 16,
       "TP3": 7,
       "SL_AFTER_TP1": 1,
       "SL_AFTER_TP2": 2
@@ -337,8 +337,8 @@
     },
     "SHORT": {
       "TP3": 112,
-      "SL": 206,
-      "SL_AFTER_TP1": 58,
+      "SL": 216,
+      "SL_AFTER_TP1": 59,
       "SL_AFTER_TP2": 35
     }
   },
@@ -350,9 +350,9 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 65,
-      "SL": 417,
+      "SL": 427,
       "TP3": 215,
-      "SL_AFTER_TP1": 138
+      "SL_AFTER_TP1": 139
     }
   },
   "verified_final_outcomes_only": true,
