@@ -1,21 +1,21 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2026-12-30T14:02:47.333500+00:00",
+  "generated_at": "2026-12-30T14:57:20.357351+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 891,
-  "verified_completed": 883,
+  "total_records": 894,
+  "verified_completed": 888,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 235,
-  "tp3_rate_pct": 26.61,
+  "tp3_successes": 237,
+  "tp3_rate_pct": 26.69,
   "verified_outcomes": {
-    "TP3": 235,
-    "SL": 438,
+    "TP3": 237,
+    "SL": 440,
     "SL_AFTER_TP1": 149,
-    "SL_AFTER_TP2": 61
+    "SL_AFTER_TP2": 62
   },
   "by_symbol": {
     "PIEVERSE_USDT": {
@@ -46,7 +46,7 @@
       "TP3": 4
     },
     "ZEC_USDT": {
-      "TP3": 12,
+      "TP3": 13,
       "SL_AFTER_TP1": 5,
       "SL": 13,
       "SL_AFTER_TP2": 2
@@ -109,7 +109,7 @@
     },
     "QQQ_USDT": {
       "SL_AFTER_TP1": 5,
-      "SL": 9,
+      "SL": 10,
       "SL_AFTER_TP2": 2,
       "TP3": 5
     },
@@ -123,7 +123,7 @@
       "TP3": 9,
       "SL": 11,
       "SL_AFTER_TP1": 4,
-      "SL_AFTER_TP2": 2
+      "SL_AFTER_TP2": 3
     },
     "DOGE_USDT": {
       "TP3": 8,
@@ -139,7 +139,7 @@
     "NEAR_USDT": {
       "SL": 11,
       "SL_AFTER_TP1": 3,
-      "TP3": 7,
+      "TP3": 8,
       "SL_AFTER_TP2": 2
     },
     "XAU_USDT": {
@@ -181,7 +181,7 @@
     },
     "SPCX_USDT": {
       "TP3": 4,
-      "SL": 6,
+      "SL": 7,
       "SL_AFTER_TP1": 2
     },
     "SNDK_USDT": {
@@ -329,9 +329,9 @@
   },
   "by_side": {
     "LONG": {
-      "TP3": 123,
-      "SL": 232,
-      "SL_AFTER_TP2": 28,
+      "TP3": 125,
+      "SL": 234,
+      "SL_AFTER_TP2": 29,
       "SL_AFTER_TP1": 91
     },
     "SHORT": {
@@ -348,9 +348,9 @@
       "SL_AFTER_TP1": 11
     },
     "MUFFI_QUANT_V6": {
-      "SL_AFTER_TP2": 61,
-      "SL": 414,
-      "TP3": 213,
+      "SL_AFTER_TP2": 62,
+      "SL": 416,
+      "TP3": 215,
       "SL_AFTER_TP1": 138
     }
   },
