@@ -1,19 +1,19 @@
 {
   "version": "V6.0",
-  "generated_at": "2026-12-31T17:25:53.402444+00:00",
+  "generated_at": "2026-12-31T18:19:14.227961+00:00",
   "mode": "ADVISORY_ANALYSIS_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
   "scanner_changes_authorized": false,
   "global_status": "ANALYSIS_AVAILABLE_NOT_APPROVED",
   "global": {
-    "samples": 962,
-    "tp3_successes": 259,
+    "samples": 963,
+    "tp3_successes": 260,
     "non_tp3_outcomes": 703,
-    "raw_tp3_rate_pct": 26.92,
-    "bayesian_tp3_rate_pct": 26.99,
-    "wilson_95_lower_pct": 24.22,
-    "wilson_95_upper_pct": 29.81,
+    "raw_tp3_rate_pct": 27.0,
+    "bayesian_tp3_rate_pct": 27.07,
+    "wilson_95_lower_pct": 24.29,
+    "wilson_95_upper_pct": 29.89,
     "prior": {
       "alpha": 2.0,
       "beta": 3.0
@@ -35,13 +35,13 @@
       "status": "WEAK_CONTEXT"
     },
     "SHORT": {
-      "samples": 452,
-      "tp3_successes": 120,
+      "samples": 453,
+      "tp3_successes": 121,
       "non_tp3_outcomes": 332,
-      "raw_tp3_rate_pct": 26.55,
-      "bayesian_tp3_rate_pct": 26.7,
-      "wilson_95_lower_pct": 22.69,
-      "wilson_95_upper_pct": 30.8,
+      "raw_tp3_rate_pct": 26.71,
+      "bayesian_tp3_rate_pct": 26.86,
+      "wilson_95_lower_pct": 22.84,
+      "wilson_95_upper_pct": 30.97,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -93,13 +93,13 @@
       "status": "WEAK_CONTEXT"
     },
     "90_PLUS": {
-      "samples": 67,
-      "tp3_successes": 14,
+      "samples": 68,
+      "tp3_successes": 15,
       "non_tp3_outcomes": 53,
-      "raw_tp3_rate_pct": 20.9,
-      "bayesian_tp3_rate_pct": 22.22,
-      "wilson_95_lower_pct": 12.88,
-      "wilson_95_upper_pct": 32.07,
+      "raw_tp3_rate_pct": 22.06,
+      "bayesian_tp3_rate_pct": 23.29,
+      "wilson_95_lower_pct": 13.85,
+      "wilson_95_upper_pct": 33.26,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -109,13 +109,13 @@
   },
   "by_volume_band": {
     "UNKNOWN": {
-      "samples": 962,
-      "tp3_successes": 259,
+      "samples": 963,
+      "tp3_successes": 260,
       "non_tp3_outcomes": 703,
-      "raw_tp3_rate_pct": 26.92,
-      "bayesian_tp3_rate_pct": 26.99,
-      "wilson_95_lower_pct": 24.22,
-      "wilson_95_upper_pct": 29.81,
+      "raw_tp3_rate_pct": 27.0,
+      "bayesian_tp3_rate_pct": 27.07,
+      "wilson_95_lower_pct": 24.29,
+      "wilson_95_upper_pct": 29.89,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -223,13 +223,13 @@
       "status": "WEAK_CONTEXT"
     },
     "SHORT|90_PLUS|UNKNOWN": {
-      "samples": 31,
-      "tp3_successes": 5,
+      "samples": 32,
+      "tp3_successes": 6,
       "non_tp3_outcomes": 26,
-      "raw_tp3_rate_pct": 16.13,
-      "bayesian_tp3_rate_pct": 19.44,
-      "wilson_95_lower_pct": 7.09,
-      "wilson_95_upper_pct": 32.63,
+      "raw_tp3_rate_pct": 18.75,
+      "bayesian_tp3_rate_pct": 21.62,
+      "wilson_95_lower_pct": 8.89,
+      "wilson_95_upper_pct": 35.31,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -241,13 +241,13 @@
     "status": "DESCRIPTIVE_ONLY",
     "method": "CHRONOLOGICAL_70_30",
     "training": {
-      "samples": 673,
-      "tp3_successes": 193,
+      "samples": 674,
+      "tp3_successes": 194,
       "non_tp3_outcomes": 480,
-      "raw_tp3_rate_pct": 28.68,
-      "bayesian_tp3_rate_pct": 28.76,
-      "wilson_95_lower_pct": 25.39,
-      "wilson_95_upper_pct": 32.21,
+      "raw_tp3_rate_pct": 28.78,
+      "bayesian_tp3_rate_pct": 28.87,
+      "wilson_95_lower_pct": 25.49,
+      "wilson_95_upper_pct": 32.31,
       "prior": {
         "alpha": 2.0,
         "beta": 3.0
@@ -272,16 +272,16 @@
     "input_signals": 964,
     "input_evaluations": 964,
     "merged_records": 964,
-    "valid_completed_records": 962,
+    "valid_completed_records": 963,
     "rejected_records": {
-      "NOT_COMPLETED": 2
+      "NOT_COMPLETED": 1
     },
     "outcome_counts": {
-      "TP3": 259,
+      "TP3": 260,
       "SL": 466,
       "SL_AFTER_TP1": 163,
       "SL_AFTER_TP2": 74,
-      "": 2
+      "": 1
     },
     "duplicates": {
       "duplicate_signal_ids": 0,
