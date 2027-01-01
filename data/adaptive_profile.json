@@ -1,9 +1,9 @@
 {
   "version": "V6.0",
-  "generated_at": "2027-01-01T21:14:46.467404+00:00",
+  "generated_at": "2027-01-01T21:55:57.631506+00:00",
   "learning_status": "ADVISORY_ANALYSIS_READY",
-  "global_samples": 1019,
-  "global_tp3_rate_pct": 26.3,
+  "global_samples": 1025,
+  "global_tp3_rate_pct": 26.54,
   "minimum_global_samples": 30,
   "minimum_context_samples": 20,
   "eligible_contexts": {
@@ -15,11 +15,11 @@
       "wilson_95_upper_pct": 32.54
     },
     "LONG|80_89|UNKNOWN": {
-      "samples": 108,
-      "bayesian_tp3_rate_pct": 23.01,
+      "samples": 109,
+      "bayesian_tp3_rate_pct": 22.81,
       "status": "WEAK_CONTEXT",
-      "wilson_95_lower_pct": 15.41,
-      "wilson_95_upper_pct": 30.94
+      "wilson_95_lower_pct": 15.27,
+      "wilson_95_upper_pct": 30.68
     },
     "LONG|90_PLUS|UNKNOWN": {
       "samples": 39,
@@ -29,32 +29,32 @@
       "wilson_95_upper_pct": 38.34
     },
     "SHORT|60_69|UNKNOWN": {
-      "samples": 42,
-      "bayesian_tp3_rate_pct": 19.15,
+      "samples": 43,
+      "bayesian_tp3_rate_pct": 18.75,
       "status": "WEAK_CONTEXT",
-      "wilson_95_lower_pct": 8.32,
-      "wilson_95_upper_pct": 30.6
+      "wilson_95_lower_pct": 8.12,
+      "wilson_95_upper_pct": 29.97
     },
     "SHORT|70_79|UNKNOWN": {
-      "samples": 326,
-      "bayesian_tp3_rate_pct": 27.79,
+      "samples": 327,
+      "bayesian_tp3_rate_pct": 28.01,
       "status": "WEAK_CONTEXT",
-      "wilson_95_lower_pct": 23.04,
-      "wilson_95_upper_pct": 32.7
+      "wilson_95_lower_pct": 23.25,
+      "wilson_95_upper_pct": 32.92
     },
     "SHORT|80_89|UNKNOWN": {
-      "samples": 82,
-      "bayesian_tp3_rate_pct": 26.44,
+      "samples": 83,
+      "bayesian_tp3_rate_pct": 27.27,
       "status": "WEAK_CONTEXT",
-      "wilson_95_lower_pct": 17.4,
-      "wilson_95_upper_pct": 36.0
+      "wilson_95_lower_pct": 18.2,
+      "wilson_95_upper_pct": 36.89
     },
     "SHORT|90_PLUS|UNKNOWN": {
-      "samples": 33,
-      "bayesian_tp3_rate_pct": 21.05,
+      "samples": 35,
+      "bayesian_tp3_rate_pct": 25.0,
       "status": "WEAK_CONTEXT",
-      "wilson_95_lower_pct": 8.61,
-      "wilson_95_upper_pct": 34.39
+      "wilson_95_lower_pct": 12.07,
+      "wilson_95_upper_pct": 39.02
     }
   },
   "automatic_parameter_changes": false,

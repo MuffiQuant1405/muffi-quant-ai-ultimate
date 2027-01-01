@@ -1,19 +1,19 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2027-01-01T21:14:46.391912+00:00",
+  "generated_at": "2027-01-01T21:55:57.538217+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 1028,
-  "verified_completed": 1019,
+  "total_records": 1031,
+  "verified_completed": 1025,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 268,
-  "tp3_rate_pct": 26.3,
+  "tp3_successes": 272,
+  "tp3_rate_pct": 26.54,
   "verified_outcomes": {
-    "TP3": 268,
-    "SL": 504,
+    "TP3": 272,
+    "SL": 506,
     "SL_AFTER_TP1": 170,
     "SL_AFTER_TP2": 77
   },
@@ -53,7 +53,7 @@
     },
     "SKHYNIX_USDT": {
       "SL": 15,
-      "TP3": 7,
+      "TP3": 8,
       "SL_AFTER_TP1": 4,
       "SL_AFTER_TP2": 2
     },
@@ -71,7 +71,7 @@
     },
     "BTW_USDT": {
       "TP3": 3,
-      "SL": 4,
+      "SL": 5,
       "SL_AFTER_TP1": 2
     },
     "ANT_USDT": {
@@ -127,7 +127,7 @@
       "SL_AFTER_TP2": 3
     },
     "DOGE_USDT": {
-      "TP3": 8,
+      "TP3": 9,
       "SL": 18,
       "SL_AFTER_TP1": 3,
       "SL_AFTER_TP2": 1
@@ -189,7 +189,7 @@
     "SNDK_USDT": {
       "SL": 12,
       "SL_AFTER_TP2": 3,
-      "TP3": 7,
+      "TP3": 8,
       "SL_AFTER_TP1": 1
     },
     "SOXS_USDT": {
@@ -226,7 +226,7 @@
     },
     "MU_USDT": {
       "SL": 17,
-      "TP3": 8,
+      "TP3": 9,
       "SL_AFTER_TP1": 1,
       "SL_AFTER_TP2": 4
     },
@@ -236,7 +236,7 @@
       "SL_AFTER_TP1": 3
     },
     "CL_USDT": {
-      "SL": 11,
+      "SL": 12,
       "SL_AFTER_TP2": 3,
       "SL_AFTER_TP1": 5,
       "TP3": 2
@@ -340,13 +340,13 @@
   "by_side": {
     "LONG": {
       "TP3": 144,
-      "SL": 259,
+      "SL": 260,
       "SL_AFTER_TP2": 34,
       "SL_AFTER_TP1": 99
     },
     "SHORT": {
-      "TP3": 124,
-      "SL": 245,
+      "TP3": 128,
+      "SL": 246,
       "SL_AFTER_TP1": 71,
       "SL_AFTER_TP2": 43
     }
@@ -359,8 +359,8 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 77,
-      "SL": 480,
-      "TP3": 246,
+      "SL": 482,
+      "TP3": 250,
       "SL_AFTER_TP1": 159
     }
   },
