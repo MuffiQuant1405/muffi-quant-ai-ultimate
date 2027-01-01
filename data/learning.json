@@ -1,20 +1,20 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2027-01-01T12:24:59.940630+00:00",
+  "generated_at": "2027-01-01T13:39:13.412487+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 999,
-  "verified_completed": 993,
+  "total_records": 1002,
+  "verified_completed": 998,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 262,
-  "tp3_rate_pct": 26.38,
+  "tp3_successes": 263,
+  "tp3_rate_pct": 26.35,
   "verified_outcomes": {
-    "TP3": 262,
-    "SL": 489,
-    "SL_AFTER_TP1": 166,
+    "TP3": 263,
+    "SL": 491,
+    "SL_AFTER_TP1": 168,
     "SL_AFTER_TP2": 76
   },
   "by_symbol": {
@@ -32,12 +32,12 @@
     "SOL_USDT": {
       "TP3": 9,
       "SL": 17,
-      "SL_AFTER_TP1": 7
+      "SL_AFTER_TP1": 8
     },
     "PEPE_USDT": {
       "SL": 17,
       "TP3": 6,
-      "SL_AFTER_TP1": 1
+      "SL_AFTER_TP1": 2
     },
     "XAG_USDT": {
       "SL": 12,
@@ -48,7 +48,7 @@
     "ZEC_USDT": {
       "TP3": 16,
       "SL_AFTER_TP1": 6,
-      "SL": 13,
+      "SL": 14,
       "SL_AFTER_TP2": 2
     },
     "SKHYNIX_USDT": {
@@ -151,7 +151,7 @@
     },
     "UNI_USDT": {
       "SL": 17,
-      "TP3": 7,
+      "TP3": 8,
       "SL_AFTER_TP1": 4
     },
     "WLD_USDT": {
@@ -236,7 +236,7 @@
       "SL_AFTER_TP1": 3
     },
     "CL_USDT": {
-      "SL": 10,
+      "SL": 11,
       "SL_AFTER_TP2": 3,
       "SL_AFTER_TP1": 5,
       "TP3": 2
@@ -332,15 +332,15 @@
   },
   "by_side": {
     "LONG": {
-      "TP3": 141,
-      "SL": 246,
+      "TP3": 142,
+      "SL": 248,
       "SL_AFTER_TP2": 33,
-      "SL_AFTER_TP1": 97
+      "SL_AFTER_TP1": 98
     },
     "SHORT": {
       "TP3": 121,
       "SL": 243,
-      "SL_AFTER_TP1": 69,
+      "SL_AFTER_TP1": 70,
       "SL_AFTER_TP2": 43
     }
   },
@@ -352,9 +352,9 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 76,
-      "SL": 465,
-      "TP3": 240,
-      "SL_AFTER_TP1": 155
+      "SL": 467,
+      "TP3": 241,
+      "SL_AFTER_TP1": 157
     }
   },
   "verified_final_outcomes_only": true,
