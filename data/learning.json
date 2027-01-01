@@ -1,20 +1,20 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2027-01-01T16:29:07.661424+00:00",
+  "generated_at": "2027-01-01T17:21:40.302580+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 1010,
-  "verified_completed": 1004,
+  "total_records": 1017,
+  "verified_completed": 1008,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
   "tp3_successes": 264,
-  "tp3_rate_pct": 26.29,
+  "tp3_rate_pct": 26.19,
   "verified_outcomes": {
     "TP3": 264,
-    "SL": 495,
-    "SL_AFTER_TP1": 169,
+    "SL": 498,
+    "SL_AFTER_TP1": 170,
     "SL_AFTER_TP2": 76
   },
   "by_symbol": {
@@ -94,7 +94,7 @@
     "ETH_USDT": {
       "TP3": 10,
       "SL_AFTER_TP2": 3,
-      "SL": 12,
+      "SL": 13,
       "SL_AFTER_TP1": 3
     },
     "NVDA_USDT": {
@@ -225,7 +225,7 @@
       "SL_AFTER_TP1": 5
     },
     "MU_USDT": {
-      "SL": 16,
+      "SL": 17,
       "TP3": 8,
       "SL_AFTER_TP1": 1,
       "SL_AFTER_TP2": 4
@@ -320,7 +320,7 @@
       "SL_AFTER_TP1": 1
     },
     "STRK_USDT": {
-      "SL": 1
+      "SL": 2
     },
     "SAMSUNG_USDT": {
       "SL": 1
@@ -328,18 +328,21 @@
     "PENGU_USDT": {
       "SL": 1,
       "TP3": 1
+    },
+    "VVV_USDT": {
+      "SL_AFTER_TP1": 1
     }
   },
   "by_side": {
     "LONG": {
       "TP3": 142,
-      "SL": 252,
+      "SL": 254,
       "SL_AFTER_TP2": 33,
-      "SL_AFTER_TP1": 98
+      "SL_AFTER_TP1": 99
     },
     "SHORT": {
       "TP3": 122,
-      "SL": 243,
+      "SL": 244,
       "SL_AFTER_TP1": 71,
       "SL_AFTER_TP2": 43
     }
@@ -352,9 +355,9 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 76,
-      "SL": 471,
+      "SL": 474,
       "TP3": 242,
-      "SL_AFTER_TP1": 158
+      "SL_AFTER_TP1": 159
     }
   },
   "verified_final_outcomes_only": true,
