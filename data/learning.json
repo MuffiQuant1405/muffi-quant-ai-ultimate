@@ -1,20 +1,20 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2027-01-02T07:57:55.936465+00:00",
+  "generated_at": "2027-01-02T08:48:51.976772+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
   "total_records": 1066,
-  "verified_completed": 1052,
+  "verified_completed": 1057,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 288,
-  "tp3_rate_pct": 27.38,
+  "tp3_successes": 289,
+  "tp3_rate_pct": 27.34,
   "verified_outcomes": {
-    "TP3": 288,
-    "SL": 516,
-    "SL_AFTER_TP1": 170,
+    "TP3": 289,
+    "SL": 519,
+    "SL_AFTER_TP1": 171,
     "SL_AFTER_TP2": 78
   },
   "by_symbol": {
@@ -48,7 +48,7 @@
     "ZEC_USDT": {
       "TP3": 16,
       "SL_AFTER_TP1": 6,
-      "SL": 14,
+      "SL": 15,
       "SL_AFTER_TP2": 2
     },
     "SKHYNIX_USDT": {
@@ -81,7 +81,7 @@
       "SL_AFTER_TP2": 3
     },
     "XRP_USDT": {
-      "TP3": 11,
+      "TP3": 12,
       "SL": 13,
       "SL_AFTER_TP1": 3,
       "SL_AFTER_TP2": 2
@@ -94,7 +94,7 @@
     "ETH_USDT": {
       "TP3": 10,
       "SL_AFTER_TP2": 3,
-      "SL": 13,
+      "SL": 14,
       "SL_AFTER_TP1": 3
     },
     "NVDA_USDT": {
@@ -166,7 +166,7 @@
     "AAVE_USDT": {
       "SL": 10,
       "TP3": 4,
-      "SL_AFTER_TP1": 8,
+      "SL_AFTER_TP1": 9,
       "SL_AFTER_TP2": 2
     },
     "HYPE_USDT": {
@@ -178,7 +178,7 @@
     "LTC_USDT": {
       "SL_AFTER_TP1": 5,
       "TP3": 3,
-      "SL": 15,
+      "SL": 16,
       "SL_AFTER_TP2": 3
     },
     "SPCX_USDT": {
@@ -350,9 +350,9 @@
       "SL_AFTER_TP1": 99
     },
     "SHORT": {
-      "TP3": 142,
-      "SL": 256,
-      "SL_AFTER_TP1": 71,
+      "TP3": 143,
+      "SL": 259,
+      "SL_AFTER_TP1": 72,
       "SL_AFTER_TP2": 44
     }
   },
@@ -364,9 +364,9 @@
     },
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 78,
-      "SL": 492,
-      "TP3": 266,
-      "SL_AFTER_TP1": 159
+      "SL": 495,
+      "TP3": 267,
+      "SL_AFTER_TP1": 160
     }
   },
   "verified_final_outcomes_only": true,
