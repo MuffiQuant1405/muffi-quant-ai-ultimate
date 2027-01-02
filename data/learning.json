@@ -1,18 +1,18 @@
 {
   "version": "V6.3.2",
-  "generated_at": "2027-01-02T05:22:49.439080+00:00",
+  "generated_at": "2027-01-02T06:07:20.609557+00:00",
   "mode": "SIGNAL_ONLY",
   "real_orders_enabled": false,
   "automatic_parameter_changes": false,
-  "total_records": 1053,
-  "verified_completed": 1035,
+  "total_records": 1055,
+  "verified_completed": 1044,
   "unverified_final_outcomes_excluded": 0,
   "open_outcomes": 0,
   "verified_expired": 0,
-  "tp3_successes": 277,
-  "tp3_rate_pct": 26.76,
+  "tp3_successes": 286,
+  "tp3_rate_pct": 27.39,
   "verified_outcomes": {
-    "TP3": 277,
+    "TP3": 286,
     "SL": 510,
     "SL_AFTER_TP1": 170,
     "SL_AFTER_TP2": 78
@@ -36,7 +36,7 @@
     },
     "PEPE_USDT": {
       "SL": 17,
-      "TP3": 7,
+      "TP3": 8,
       "SL_AFTER_TP1": 2
     },
     "XAG_USDT": {
@@ -53,7 +53,7 @@
     },
     "SKHYNIX_USDT": {
       "SL": 15,
-      "TP3": 8,
+      "TP3": 9,
       "SL_AFTER_TP1": 4,
       "SL_AFTER_TP2": 2
     },
@@ -87,7 +87,7 @@
       "SL_AFTER_TP2": 2
     },
     "LINK_USDT": {
-      "TP3": 4,
+      "TP3": 5,
       "SL_AFTER_TP1": 4,
       "SL": 18
     },
@@ -117,11 +117,11 @@
     "SOXL_USDT": {
       "SL_AFTER_TP1": 5,
       "SL_AFTER_TP2": 3,
-      "TP3": 6,
+      "TP3": 7,
       "SL": 16
     },
     "BTC_USDT": {
-      "TP3": 10,
+      "TP3": 11,
       "SL": 12,
       "SL_AFTER_TP1": 4,
       "SL_AFTER_TP2": 3
@@ -135,7 +135,7 @@
     "BZ_USDT": {
       "SL_AFTER_TP1": 7,
       "SL": 11,
-      "TP3": 8
+      "TP3": 9
     },
     "NEAR_USDT": {
       "SL": 14,
@@ -151,7 +151,7 @@
     },
     "UNI_USDT": {
       "SL": 18,
-      "TP3": 8,
+      "TP3": 9,
       "SL_AFTER_TP1": 4
     },
     "WLD_USDT": {
@@ -239,7 +239,7 @@
       "SL": 12,
       "SL_AFTER_TP2": 3,
       "SL_AFTER_TP1": 5,
-      "TP3": 2
+      "TP3": 3
     },
     "XLM_USDT": {
       "SL_AFTER_TP1": 2,
@@ -302,7 +302,8 @@
       "SL_AFTER_TP1": 2
     },
     "ADA_USDT": {
-      "SL": 2
+      "SL": 2,
+      "TP3": 1
     },
     "HBAR_USDT": {
       "SL_AFTER_TP2": 1,
@@ -340,13 +341,13 @@
   },
   "by_side": {
     "LONG": {
-      "TP3": 144,
+      "TP3": 146,
       "SL": 260,
       "SL_AFTER_TP2": 34,
       "SL_AFTER_TP1": 99
     },
     "SHORT": {
-      "TP3": 133,
+      "TP3": 140,
       "SL": 250,
       "SL_AFTER_TP1": 71,
       "SL_AFTER_TP2": 44
@@ -361,7 +362,7 @@
     "MUFFI_QUANT_V6": {
       "SL_AFTER_TP2": 78,
       "SL": 486,
-      "TP3": 255,
+      "TP3": 264,
       "SL_AFTER_TP1": 159
     }
   },
